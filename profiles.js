@@ -83,9 +83,9 @@
   function add(p){ if (!writeP([...readP(),p])) throw new Error('save'); sel=p; enter(); }
   /* Skyen: hvad den må se, og hvad der sker, når der kommer noget nyt fra en anden telefon. */
   const typing=()=>{ const a=document.activeElement; return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#app')&&!/^f-(kg|reps)$/.test(a.id)&&a.type!=='checkbox'); };
-  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); },
+  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||sheetMode==='fix'||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); else autoWeek(); },
     applied(){
-      ensureDefaults(STATE); const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
+      ensureDefaults(STATE); const top=STATE.log.reduce((m,e)=>Math.max(m,e.w),0); if (top>STATE.currentWeek) STATE.currentWeek=top; const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
       persistAsync(); if (hooks.busy()) return; if (setupShown&&!setupMode()) currentTab=defaultTabForToday();   // programmet kom fra kontoen
       applyTheme(); document.documentElement.lang=lang(); const d=STATE.program.find(x=>x.day===currentTab); if (!d&&!PAGES.includes(currentTab)) currentTab=defaultTabForToday(); if (!d||!d.exercises[focus.ex]) focus.day=null;
       const k=$('#f-kg'), r=$('#f-reps'), o=k&&[k.value,r.value,document.activeElement&&document.activeElement.id]; render();
@@ -102,8 +102,9 @@
     if (x.s==='sync') return T('Synkroniserer…','Syncing…'); if (x.s==='offline') return T('Ingen forbindelse. Loggen er gemt på telefonen og sendes senere.','No connection. Your log is saved on this phone and will be sent later.');
     if (x.s==='error') return T('Synkroniseringen lykkedes ikke. Loggen er gemt på telefonen, og appen prøver igen.','Sync failed. Your log is saved on this phone and the app will try again.');
     return at?T('Sidst synkroniseret ','Last synced ')+at:T('Venter på at synkronisere.','Waiting to sync.'); };
+  let opened=Date.now(); document.addEventListener('visibilitychange',()=>{ if (!document.hidden) opened=Date.now(); });
   let begin=null, upNext=false;   // upNext: der blev trykket Upload under testdata
-  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
+  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
   window.Profiles={
     start(cb){
       begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); upNext=N.load('aabn-upload')==='1'; if (upNext) N.remove('aabn-upload'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
@@ -111,6 +112,9 @@
       if (!P.length) go(C?'join':'new'); else if (P.length===1) go('login',P[0].id); else go('list');
     },
     demo:()=>demo,
+    /* Må ugen starte selv? Er profilen på en konto, kan en anden telefon være længere fremme. Derfor skal kontoen være hentet, siden appen blev åbnet,
+       eller i hvert fald siden den gamle uge begyndte (mon), så den anden telefon højst kan være nået til den samme nye uge. */
+    weekOk(mon){ if (!C||!me||!me.uid) return true; const x=C.status(); if (!x.joined) return false; return x.s==='ok'&&x.last>=opened || x.last>=dateOf(mon).getTime()-432e5&&todayISO()<plusDays(mon,14); },
     /* Logget ind på en konto, der ikke er hentet endnu: vent med spørgsmålene, for kontoen har nok et program */
     fetching:()=>!!(C&&me&&me.uid&&!me.fresh&&!C.status().joined),
     fetchState:()=>C.status().s,
