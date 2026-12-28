@@ -9,21 +9,22 @@
   const normRec=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const mk=(v)=>{ const salt=hex(rnd(16)); return {salt,h:N.hash(v,salt)}; }, ok=(v,x)=>N.hash(v,x.salt)===x.h;
   const key=k=>me.id+(k.endsWith('-rest')?'-rest':'-data');
-  /* Testdata: to ugers eksempler oven på profilens eget program. Findes kun i hukommelsen: intet gemmes på telefonen eller i skyen,
+  /* Testdata: fem ugers eksempler oven på profilens eget program. Findes kun i hukommelsen: intet gemmes på telefonen eller i skyen,
      og næste start af appen viser altid den rigtige log. */
   let demo=false;
   function demoState(){
     let st=null; try { st=JSON.parse(N.load(me.id+'-data')); } catch(e){}
     if (!st||!Array.isArray(st.program)||!st.program.some(d=>d.exercises.length)) st={...JSON.parse(document.getElementById('state-data').textContent),settings:st&&st.settings||{language:en()?'en':'da'}};
     const KG={'squat':70,'benchpress':60,'hip thrust':80,'romanian deadlift':70,'single leg rdl':16,'leg extension':45,'leg curl':35,'lat pulldown':50,'shoulder press':18,'lateral raise':8,'bent over rows':50,'seatet rows':50,'triceps pushdown':25,'incline dumbbells':22,'chest flyes':14,'face pull':20,'skullcrusher':20,'preacher curl':20,'hammer curls':12,'bicep curl cable':20,'rear delt fly':8,'cable crunch':30,'calv raise':60,'adduktor':50,'abduktor':50};
-    const EQ0={bar:40,db:12,cable:20,machine:40,kb:16,bw:0}, today=todayISO(), monday=plusDays(today,-wdIndex(today));
-    Object.assign(st,{log:[],goals:[],measures:[],currentWeek:3,bodyweight:[{week:1,kg:78},{week:2,kg:78.4}]}); delete st.week; restoreSwaps(st,true);
-    for (let w=1;w<=3;w++) st.program.forEach((d,di)=>{
-      const date=plusDays(monday,(w-3)*7+ALL_WEEKDAYS.indexOf(d.day)); if (date>=today) return;
+    const WEEKS=5, EQ0={bar:40,db:12,cable:20,machine:40,kb:16,bw:0}, today=todayISO(), monday=plusDays(today,-wdIndex(today));
+    Object.assign(st,{log:[],goals:[],measures:[],currentWeek:WEEKS+1,bodyweight:[78,78.4,78.3,78.9,79.2].map((kg,i)=>({week:i+1,kg}))}); delete st.week; restoreSwaps(st,true);
+    for (let w=1;w<=WEEKS+1;w++) st.program.forEach((d,di)=>{
+      const date=plusDays(monday,(w-WEEKS-1)*7+ALL_WEEKDAYS.indexOf(d.day)); if (date>=today) return;
       d.exercises.forEach((x,xi)=>{
         const lib=findLib(x.name), kind=x.kind||guessKind(x.name), k0=kind==='bw'?0:KG[x.name.toLowerCase()]??(lib?EQ0[lib.eq]:20)??20, top=x.target||8;
         const step=k0>=40?2.5:k0>=16?2:1, flat=(di+xi)%4===3, up=k0&&!flat&&(di+xi)%2===0;   // nogle øvelser stiger i vægt, nogle i reps, og nogle står stille
-        for (let s=1;s<=(x.sets||3);s++) st.log.push({w,day:d.day,ex:x.name,s,r:Math.max(1,top+2-s+(up||flat?0:w-1)),k:k0+(up?step*(w-1):0),t:top,p:d.title,date});
+        const n=w-1, kg=k0+(up?step*(k0>=40?n:Math.floor(n/2)):0), more=flat?[0,1,0,0,1,1][n]:up?(k0>=40?[0,0,0,-1,0,0][n]:n%2):[0,1,1,2,3,3][n];   // uge 4 er lidt tungere
+        for (let s=1;s<=(x.sets||3);s++) st.log.push({w,day:d.day,ex:x.name,s,r:Math.max(1,top+2-s+more),k:kg,t:top,p:d.title,date});
       });
     });
     st.updatedAt=new Date().toISOString(); return JSON.stringify(st);
@@ -86,7 +87,7 @@
     applied(){
       ensureDefaults(STATE); const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
       persistAsync(); if (hooks.busy()) return;
-      applyTheme(); document.documentElement.lang=lang(); logEditDraft=null; const d=STATE.program.find(x=>x.day===currentTab); if (!d&&!PAGES.includes(currentTab)) currentTab=defaultTabForToday(); if (!d||!d.exercises[focus.ex]) focus.day=null;
+      applyTheme(); document.documentElement.lang=lang(); const d=STATE.program.find(x=>x.day===currentTab); if (!d&&!PAGES.includes(currentTab)) currentTab=defaultTabForToday(); if (!d||!d.exercises[focus.ex]) focus.day=null;
       const k=$('#f-kg'), r=$('#f-reps'), o=k&&[k.value,r.value,document.activeElement&&document.activeElement.id]; render();
       if (o&&d&&$('#f-kg')&&(o[2]==='f-kg'||o[2]==='f-reps')){ $('#f-kg').value=o[0]; $('#f-reps').value=o[1]; $('#'+o[2]).focus(); paintBar(); } } };
   function link(){
@@ -111,7 +112,7 @@
     },
     demo:()=>demo,
     banner(){ return !demo?'':`<div class="demo-bar" role="status"><span>${T('Testdata. Din egen log er ikke rørt.','Test data. Your own log is untouched.')}</span><button type="button" data-app="demo-off">${T('Afslut','Exit')}</button></div>`; },
-    demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med to ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with two weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
+    demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med fem ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with five weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
     html(){
       if (demo) return '';
       const B=JSON.parse(N.backups(me.id)||'[]');

@@ -2232,10 +2232,6 @@ let resetConfirming = false;
 let dayDeleteConfirming = null;
 let chartSelection = null;
 let chartColorOrder = [];
-let bwSelectedWeek = null;
-let logEditExercise = null;
-let logEditWeek = null;
-let logEditDraft = null;
 let restTimerEndAt = null;
 let importPending = null;
 let pickerOpen = false;
@@ -2508,50 +2504,6 @@ function renderSettingsPanel(){
   const langToggle = ['da','en'].map(l => `
     <button type="button" class="${curLang===l ? 'active' : ''}" data-action="set-language" data-lang-value="${l}">${l==='da'?t('langDanish'):t('langEnglish')}</button>`).join('');
 
-  const bwByWeek = {};
-  (STATE.bodyweight || []).forEach(e => bwByWeek[e.week] = e.kg);
-  if (!bwSelectedWeek || bwSelectedWeek < 1 || bwSelectedWeek > STATE.currentWeek) bwSelectedWeek = STATE.currentWeek;
-  const bwWeekOptions = Array.from({length: STATE.currentWeek}, (_,i)=>STATE.currentWeek-i)
-    .map(w => `<option value="${w}" ${w===bwSelectedWeek?'selected':''}>${t('weekHeading', w)}${bwByWeek[w]!=null ? ' — '+fmtNum(bwByWeek[w])+' kg' : ''}</option>`).join('');
-  const bwCurrentVal = bwByWeek[bwSelectedWeek];
-
-  const logExNames = allExerciseNames();
-  if (!logExNames.length){
-    logEditExercise = null;
-  } else if (!logEditExercise || !logExNames.includes(logEditExercise)){
-    logEditExercise = logExNames[0];
-    logEditDraft = null;
-  }
-  if (!logEditWeek || logEditWeek < 1 || logEditWeek > STATE.currentWeek) logEditWeek = STATE.currentWeek;
-  let logEditorHtml = `<p class="empty">${t('noExercisesYet')}</p>`;
-  if (logEditExercise){
-    if (!logEditDraft){
-      const existing = STATE.log.filter(e=>e.ex===logEditExercise && e.w===logEditWeek).sort((a,b)=>a.s-b.s);
-      logEditDraft = existing.length ? existing.map(e=>({r:e.r, k:e.k, day:e.day, s:e.s, date:e.date, rir:e.rir, t:e.t, dl:e.dl, p:e.p})) : [{r:'',k:''},{r:'',k:''},{r:'',k:''}];
-    }
-    const logExOptions = logExNames.map(n => `<option value="${escAttr(n)}" ${n===logEditExercise?'selected':''}>${n}</option>`).join('');
-    const logWeekOptions = Array.from({length: STATE.currentWeek}, (_,i)=>STATE.currentWeek-i)
-      .map(w => `<option value="${w}" ${w===logEditWeek?'selected':''}>${t('weekHeading', w)}</option>`).join('');
-    const logRows = logEditDraft.map((row,i) => `
-      <div class="log-edit-row" data-idx="${i}">
-        <span class="log-edit-num">${i+1}</span>
-        <input type="number" class="log-edit-reps" inputmode="numeric" min="0" placeholder="${t('colReps')}" value="${row.r !== '' && row.r != null ? row.r : ''}">
-        <input type="number" class="log-edit-kg" inputmode="decimal" step="0.5" min="0" placeholder="${t('colKg')}" value="${row.k !== '' && row.k != null ? row.k : ''}">
-        <button type="button" class="edit-remove" data-action="remove-log-set-row" data-idx="${i}" aria-label="${t('removeExAria')}">×</button>
-      </div>`).join('');
-    logEditorHtml = `
-    <div class="log-editor" data-log-editor>
-      <div class="log-editor-selects">
-        <label class="meta-field"><span>${t('fieldExercise')}</span><select class="log-edit-ex-select">${logExOptions}</select></label>
-        <label class="meta-field"><span>${t('fieldWeek')}</span><select class="log-edit-week-select">${logWeekOptions}</select></label>
-      </div>
-      <div class="log-edit-rows">${logRows}</div>
-      <button type="button" class="btn-add-exercise" data-action="add-log-set-row">${t('addSetBtn')}</button>
-      <button type="button" class="btn-primary" data-action="save-log-edit">${t('saveLogBtn')}</button>
-      <p class="edit-note">${t('logEditNote')}</p>
-    </div>`;
-  }
-
   return `
   <section class="settings-panel">
     ${Profiles.html()}
@@ -2588,20 +2540,8 @@ function renderSettingsPanel(){
       <button type="button" class="btn-primary" data-action="save-settings">${t('saveSettingsBtn')}</button>
     </div>
 
-    <h2 class="settings-subhead">${t('bodyweightHeading')}</h2>
-    <p class="lede-small">${t('bodyweightSettingsLede')}</p>
-    <div class="bw-picker" data-bw-form>
-      <select class="bw-week-select">${bwWeekOptions}</select>
-      <input type="number" step="0.1" min="0" class="bw-week-input" placeholder="${t('bwNotLogged')}" value="${bwCurrentVal != null ? bwCurrentVal : ''}">
-      <button type="button" class="btn-primary" data-action="save-bodyweight-week">${t('saveBtn')}</button>
-    </div>
-
-    <h2 class="settings-subhead">${t('logEditHeading')}</h2>
-    <p class="lede-small">${t('logEditLede')}</p>
-    ${logEditorHtml}
-
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 10</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 11</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -2827,47 +2767,7 @@ function syncNoteDraftFromDOM(){
   });
 }
 
-function syncLogEditDraftFromDOM(){
-  if (!logEditDraft) return;
-  document.querySelectorAll('.log-edit-row').forEach(row => {
-    const idx = Number(row.dataset.idx);
-    if (!logEditDraft[idx]) return;
-    logEditDraft[idx].r = row.querySelector('.log-edit-reps').value;
-    logEditDraft[idx].k = row.querySelector('.log-edit-kg').value;
-  });
-}
-
-function findDayForExercise(name){
-  const anyLog = STATE.log.find(e=>e.ex===name);
-  if (anyLog) return anyLog.day;
-  const dayObj = STATE.program.find(d=>d.exercises.some(e=>e.name===name));
-  return dayObj ? dayObj.day : '';
-}
-
 function handleInput(e){ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); }
-
-function handleChange(e){
-  const bwSel = e.target.closest('.bw-week-select');
-  if (bwSel){
-    bwSelectedWeek = Number(bwSel.value);
-    render();
-    return;
-  }
-  const logExSel = e.target.closest('.log-edit-ex-select');
-  if (logExSel){
-    logEditExercise = logExSel.value;
-    logEditDraft = null;
-    render();
-    return;
-  }
-  const logWeekSel = e.target.closest('.log-edit-week-select');
-  if (logWeekSel){
-    logEditWeek = Number(logWeekSel.value);
-    logEditDraft = null;
-    render();
-    return;
-  }
-}
 
 function handleClick(e){
   if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
@@ -3037,65 +2937,6 @@ function handleClick(e){
     persistAsync();
     return;
   }
-  const saveBwWeekBtn = e.target.closest('[data-action="save-bodyweight-week"]');
-  if (saveBwWeekBtn){
-    const form = document.querySelector('[data-bw-form]');
-    const week = Number(form.querySelector('.bw-week-select').value);
-    const raw = form.querySelector('.bw-week-input').value;
-    if (!STATE.bodyweight) STATE.bodyweight = [];
-    const idx = STATE.bodyweight.findIndex(e=>e.week===week);
-    if (raw === '' || raw == null){
-      if (idx >= 0) STATE.bodyweight.splice(idx, 1);
-    } else {
-      const kg = parseFloat(raw);
-      if (isNaN(kg) || kg <= 0){ toast(t('enterValidWeight')); return; }
-      const existing = idx >= 0 ? STATE.bodyweight[idx] : null;
-      const entry = { week, kg, date: existing ? existing.date : todayISO() };
-      if (idx >= 0) STATE.bodyweight[idx] = entry; else STATE.bodyweight.push(entry);
-    }
-    bwSelectedWeek = week;
-    STATE.updatedAt = new Date().toISOString();
-    render();
-    toast(t('bodyweightSavedWeek', week));
-    persistAsync();
-    return;
-  }
-  const addLogSetBtn = e.target.closest('[data-action="add-log-set-row"]');
-  if (addLogSetBtn){
-    syncLogEditDraftFromDOM();
-    logEditDraft.push({r:'', k:''});
-    render();
-    return;
-  }
-  const removeLogSetBtn = e.target.closest('[data-action="remove-log-set-row"]');
-  if (removeLogSetBtn){
-    syncLogEditDraftFromDOM();
-    logEditDraft.splice(Number(removeLogSetBtn.dataset.idx), 1);
-    render();
-    return;
-  }
-  const saveLogEditBtn = e.target.closest('[data-action="save-log-edit"]');
-  if (saveLogEditBtn){
-    syncLogEditDraftFromDOM();
-    const cleaned = logEditDraft
-      .map(row => ({ ...row, r: parseFloat(row.r), k: parseFloat(row.k) }))
-      .filter(row => !isNaN(row.r) && !isNaN(row.k) && row.r > 0 && row.k >= 0);
-    STATE.log = STATE.log.filter(e => !(e.ex === logEditExercise && e.w === logEditWeek));
-    const day = findDayForExercise(logEditExercise);
-    cleaned.forEach(row => {
-      const dd = row.day || day;
-      const s = row.s || Math.max(0, ...STATE.log.filter(e=>e.ex===logEditExercise && e.w===logEditWeek && e.day===dd).map(e=>e.s)) + 1;
-      STATE.log.push({ w: logEditWeek, day: dd, ex: logEditExercise, s, r: row.r, k: row.k, date: row.date || todayISO(), rir: row.rir, t: row.t, dl: row.dl, p: row.p });
-    });
-    logEditDraft = null; focus.day = null;
-    STATE.updatedAt = new Date().toISOString();
-    render();
-    toast(cleaned.length
-      ? t('logSavedForExWeek', logEditExercise, logEditWeek, cleaned.length)
-      : t('logClearedForExWeek', logEditExercise, logEditWeek));
-    persistAsync();
-    return;
-  }
   const saveSettingsBtn = e.target.closest('[data-action="save-settings"]');
   if (saveSettingsBtn){
     const form = document.querySelector('[data-settings-form]');
@@ -3119,7 +2960,6 @@ function handleClick(e){
     importPending = null;
     editingDay = null; editDraft = null; noteDraft = null;
     chartSelection = null; chartColorOrder = [];
-    bwSelectedWeek = null; logEditExercise = null; logEditWeek = null; logEditDraft = null;
     csvExportVisible = false; backupExportVisible = false; backupImportVisible = false;
     currentTab = defaultTabForToday();
     render();
@@ -3161,7 +3001,6 @@ function init(saved){
   render();
   if (saved.vals && document.getElementById('f-kg')){ document.getElementById('f-kg').value = saved.vals[0]; document.getElementById('f-reps').value = saved.vals[1]; paintBar(); }
   document.getElementById('app').addEventListener('click', handleClick);
-  document.getElementById('app').addEventListener('change', handleChange);
   document.getElementById('app').addEventListener('input', handleInput);
   setInterval(tickRestTimer, 250);
   let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w){ w = innerWidth; if (currentTab === 'Fremgang') render(); } });
