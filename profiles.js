@@ -8,7 +8,7 @@
   const newRec=()=>{ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789', out=[]; while (out.length<12) for (const b of rnd(24)) if (b<A.length*8 && out.length<12) out.push(A[b%A.length]); return out.join('').replace(/(....)(?=.)/g,'$1-'); };
   const normRec=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const mk=(v)=>{ const salt=hex(rnd(16)); return {salt,h:N.hash(v,salt)}; }, ok=(v,x)=>N.hash(v,x.salt)===x.h;
-  const key=k=>me.id+(k.endsWith('-rest')?'-rest':'-data');
+  const key=k=>me.id+((/-(rest|typed)$/.exec(k)||['-data'])[0]);
   /* Testdata: fem ugers eksempler oven på profilens eget program. Findes kun i hukommelsen: intet gemmes på telefonen eller i skyen,
      og næste start af appen viser altid den rigtige log. */
   let demo=false;
@@ -30,7 +30,7 @@
     st.updatedAt=new Date().toISOString(); return JSON.stringify(st);
   }
   window.AppStore={
-    getItem:k=>demo?(k.endsWith('-rest')||!k.startsWith('workoutmaxing-kopi')?null:demoState()):me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
+    getItem:k=>demo?(/-(rest|typed)$/.test(k)||!k.startsWith('workoutmaxing-kopi')?null:demoState()):me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
     setItem:(k,v)=>{ if (demo) return; if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
     removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
@@ -175,7 +175,7 @@
   document.addEventListener('submit',e=>{
     const f=e.target.closest('[data-konto]'); if (!f) return; e.preventDefault(); const a=f.dataset.konto, er=m=>{ $('.err',f).textContent=m; }, v=id=>{ const x=$('#'+id,f); return x?x.value:''; };
     const c=v('x-1'), old=v('x-old'), m=mail(v('x-m')), p=me; if (c||a==='link-new'||a==='code'){ const x=pwOk(c,v('x-2')); if (x){ $('#x-1',f).focus(); return er(x); } }
-    const gone=()=>{ writeP(readP().filter(x=>x.id!==p.id)); me=null; N.wipe(p.id); N.remove(p.id+'-foerkonto'); Profiles.logout(); };
+    const gone=()=>{ writeP(readP().filter(x=>x.id!==p.id)); me=null; (N.remove(p.id+'-typed'),N.wipe(p.id)); N.remove(p.id+'-foerkonto'); Profiles.logout(); };
     net(er,async()=>{
       if (a==='link-new'||a==='link-old'){
         if (readP().some(x=>x.email===m)) return er(T('Kontoen er allerede på denne telefon som en anden profil.','That account is already on this phone as another profile.'));
@@ -191,7 +191,7 @@
     const f=e.target.closest('[data-appform]'); if (!f) return; e.preventDefault(); const er=m=>{ $('.err',f).textContent=m; };
     const left=Math.ceil((lockUntil-Date.now())/1000); if (left>0) return er(T(`Vent ${left} sekunder.`,`Wait ${left} seconds.`));
     if (!ok($('#x-old',f).value,me.code)){ if (++tries>=5){ tries=0; lockUntil=Date.now()+30000; } return er(T('Forkert kode.','Wrong code.')); } tries=0;
-    if (f.dataset.appform==='del'){ const id=me.id; writeP(readP().filter(p=>p.id!==id)); me=null; N.wipe(id); Profiles.logout(); return; }
+    if (f.dataset.appform==='del'){ const id=me.id; writeP(readP().filter(p=>p.id!==id)); me=null; (N.remove(id+'-typed'),N.wipe(id)); Profiles.logout(); return; }
     const c=$('#x-1',f).value; if (c.length<4) return er(T('Koden skal være på mindst 4 tegn.','The code must be at least 4 characters.')); if (c!==$('#x-2',f).value) return er(T('De to koder er ikke ens.','The two codes do not match.'));
     me.code=mk(c); writeP(readP().map(p=>p.id===me.id?me:p)); sheet.close(); toast(T('Koden er skiftet.','Code changed.'));
   });

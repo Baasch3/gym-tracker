@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DoeZAfuW5Pee6Ryx01rdaPPenB0NsZIBys/LlPOQ0bE=' 'sha256-8gPkus+2+z7eHAW1E+zL5BhntIV9QChF7WrN53rKwxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DoeZAfuW5Pee6Ryx01rdaPPenB0NsZIBys/LlPOQ0bE=' 'sha256-DbWgy6c3QOF/lSGiB+HxKUTM7J4ZDI9O0TPuv82nc/Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -842,6 +842,18 @@
 /* Version 26 */
 .toast.up{bottom:auto;top:8px;left:auto;right:12px;max-width:calc(100vw - 24px);transform:translate(0,-12px)}.toast.up.show{transform:none}
 .link-btn[data-action=deload-on]{min-height:44px}
+/* Version 27 */
+html{-webkit-tap-highlight-color:transparent}html.locked{overflow:hidden}
+dialog.sheet{overscroll-behavior:contain}
+button{user-select:none;-webkit-user-select:none}
+button:not(:disabled):active,summary:active{opacity:.55}.go:active,.step div button:active,.srow:active{opacity:1!important}
+.kb.kbopen .dock{display:none}
+.days button i{font-style:normal}.days.many{gap:4px}.days.many button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:.88rem;letter-spacing:-.01em}.days.many button i{font-size:.75rem}.days.many span{max-width:100%;overflow:hidden}
+.dayp>*>span{min-width:0;overflow-wrap:anywhere}.dayp>*>span:last-child{overflow-wrap:normal}.phead>span{min-width:0;overflow-wrap:anywhere}.hbtn{overflow-wrap:anywhere;max-width:100%}
+.subtabs{overflow-x:auto;overscroll-behavior-x:contain}
+.settings-panel button{max-width:100%;white-space:normal}
+.days.m7 button{font-size:clamp(.7rem,3.5vw,.88rem);padding:0}
+.toast{width:max-content;max-width:min(90vw,420px)}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -901,13 +913,13 @@ const STRINGS = {
     exNamePlaceholder: 'Øvelsesnavn', repsPlaceholder: 'Reps', setsPlaceholder: 'Sæt', coreLabel: 'Core',
     removeExAria: 'Fjern øvelse',
     editNote: rangeWidth => `Reps-tallet er bunden af rep-rangen (toppen bliver automatisk +${rangeWidth}). Sæt styrer hvor mange sæt-rækker du ser på dagens fane. Omdøbning af en øvelse eller en ugedag mister forbindelsen til den tidligere log og vægtforslag — historikken i Log og Øvelseslog bliver stående under det gamle navn.`,
-    addExerciseBtn: '+ Skriv en øvelse selv', cancelBtn: 'Annuller', saveDayBtn: 'Gem dag',
+    addExerciseBtn: '+ Skriv en øvelse selv', cancelBtn: 'Annuller', saveDayBtn: 'Gem dagen',
     deleteDayConfirm: 'Sikker? Tryk igen for at slette dagen', deleteDayBtn: 'Slet dagen',
     ovelseslogEyebrow: 'Oversigt', ovelseslogTitle: 'Øvelseslog',
     ovelseslogEmpty: 'Ingen log endnu — når du har logget et par uger, samler denne side hver øvelse på tværs af ugerne.',
     ovelseslogLede: 'Opdateres automatisk fra loggen. Sæt = antal sæt · Reps = gennemsnit pr. sæt · Kg = tungeste vægt den uge.',
     colExercise: 'Øvelse', colWeekN: w => `Uge ${w}`, colSets: 'Sæt',
-    logLedeSmall: 'Din fulde log, uge for uge.', exportLogBtn: 'Eksportér til regneark (CSV)',
+    logLedeSmall: 'Din fulde log, uge for uge.', exportLogBtn: 'Kopiér loggen til et regneark',
     logEmpty: 'Ingen log endnu.', setsCountLabel: n => `${n} sæt`, colDay: 'Dag', colVolume: 'Volumen',
     settingsEyebrow: 'Indstillinger', dataHeading: 'Nulstil',
     exportBackupBtn: 'Download fuld backup (JSON)', importBackupBtn: 'Gendan fra backup…',
@@ -935,7 +947,7 @@ const STRINGS = {
     progressEyebrow: 'Fremgang', chooseExercisesHeading: 'Vælg øvelser',
     chartPickerNote: 'Vælg de øvelser du vil sammenligne — en ny øvelse ændrer ikke farven på dem du allerede har valgt. Flere end 8 kan blive svære at skelne i grafen.',
     pickAtLeastOne: 'Vælg mindst én øvelse ovenfor',
-    noChartData: 'Ingen data endnu til grafen — log de valgte øvelser for at se fremgang.',
+    noChartData: 'Ingen data endnu til grafen. Log de valgte øvelser for at se fremgang.',
     chartAriaLabel: 'Estimeret 1RM over tid for de valgte øvelser',
     epleyNote: 'Estimeret 1RM pr. uge (Epley: kg × (1 + reps/30)), højeste sæt den uge.',
     weekAxisAbbrev: w => `U${w}`,
@@ -945,8 +957,8 @@ const STRINGS = {
     fillAtLeastOneSet: 'Udfyld mindst ét sæt med reps og kg først.',
     newPr: names => `Ny PR i ${names}!`, dayLogged: (day,n) => `${day} logget — ${n} sæt gemt.`,
     weekStarted: w => `Uge ${w} startet.`,
-    localSaveFailed: 'Kunne ikke gemme lokalt i denne browser (er du i privat browsing-tilstand?).',
-    invalidBackupFile: 'Dette ligner ikke en gyldig Workoutmaxing-backup.',
+    localSaveFailed: 'Det blev ikke gemt. Telefonen er måske fuld. Slet noget på den, og prøv igen.',
+    invalidBackupFile: 'Filen er ikke fra Workoutmaxing. Vælg en fil, du har lavet med Download data.',
     couldNotReadFileJson: 'Kunne ikke læse den indsatte tekst — er det gyldig JSON?',
     logUndone: day => `${day} log fortrudt.`,
     weekdayTaken: wd => `${wd} er allerede en træningsdag — vælg en anden ugedag.`,
@@ -1002,13 +1014,13 @@ const STRINGS = {
     exNamePlaceholder: 'Exercise name', repsPlaceholder: 'Reps', setsPlaceholder: 'Sets', coreLabel: 'Core',
     removeExAria: 'Remove exercise',
     editNote: rangeWidth => `The reps number is the bottom of the rep range (the top becomes +${rangeWidth} automatically). Sets controls how many set rows you see on the day's tab. Renaming an exercise or weekday loses the link to its earlier log and weight suggestion — the history in Log and Exercise log stays under the old name.`,
-    addExerciseBtn: '+ Add exercise', cancelBtn: 'Cancel', saveDayBtn: 'Save day',
+    addExerciseBtn: '+ Add exercise', cancelBtn: 'Cancel', saveDayBtn: 'Save the day',
     deleteDayConfirm: 'Sure? Tap again to delete the day', deleteDayBtn: 'Delete the day',
     ovelseslogEyebrow: 'Overview', ovelseslogTitle: 'Exercise log',
     ovelseslogEmpty: "No log yet — once you've logged a few weeks, this page collects each exercise across the weeks.",
     ovelseslogLede: 'Updates automatically from the log. Sets = number of sets · Reps = average per set · Kg = heaviest weight that week.',
     colExercise: 'Exercise', colWeekN: w => `Week ${w}`, colSets: 'Sets',
-    logLedeSmall: 'Your full log, week by week.', exportLogBtn: 'Export to spreadsheet (CSV)',
+    logLedeSmall: 'Your full log, week by week.', exportLogBtn: 'Copy the log to a spreadsheet',
     logEmpty: 'No log yet.', setsCountLabel: n => `${n} sets`, colDay: 'Day', colVolume: 'Volume',
     settingsEyebrow: 'Settings', dataHeading: 'Reset',
     exportBackupBtn: 'Download full backup (JSON)', importBackupBtn: 'Restore from backup…',
@@ -1046,8 +1058,8 @@ const STRINGS = {
     fillAtLeastOneSet: 'Fill in at least one set with reps and kg first.',
     newPr: names => `New PR in ${names}!`, dayLogged: (day,n) => `${day} logged — ${n} sets saved.`,
     weekStarted: w => `Week ${w} started.`,
-    localSaveFailed: 'Could not save locally in this browser (are you in private browsing mode?).',
-    invalidBackupFile: "This doesn't look like a valid Workoutmaxing backup.",
+    localSaveFailed: 'It was not saved. Your phone may be full. Delete something on it and try again.',
+    invalidBackupFile: 'This file is not from Workoutmaxing. Choose a file you made with Download data.',
     couldNotReadFileJson: 'Could not read the pasted text — is it valid JSON?',
     logUndone: day => `${day} log undone.`,
     weekdayTaken: wd => `${wd} is already a training day — pick a different weekday.`,
@@ -1166,7 +1178,7 @@ function renderHeader(){
   const short = d => (d.label && d.label.trim()) ? d.label.trim().slice(0,6) : dayLabel(ALL_WEEKDAYS[wdIndex(planned(d.day))]).slice(0,3);
   return `<header><div class="top"><h1>${t('weekHeading', STATE.currentWeek)}<small>${t('daysDone',doneCount,days.length)}</small></h1>
     ${weekButton()?`<button class="btn-ghost ${weekConfirming?'confirming':''}" data-action="new-week" type="button">${weekConfirming?t('newWeekConfirm',STATE.currentWeek+1):t('newWeekBtn')}</button>`:''}</div>
-    <nav class="days">${days.map((d,i)=>`<button type="button" data-tab="${d.day}" class="${done[i]?'done':isLogged(d.day)?'half':dayOff(d.day)?'skip':''} ${wk().moves[d.day]?'moved':''} ${d.day===currentTab?'active':''}" aria-label="${escAttr(dayDisplayName(d.day))}${done[i]?' ✓':isLogged(d.day)?', '+L('i gang','in progress'):''}" ${d.day===currentTab?'aria-current="true"':''}>${done[i]?'✓ ':''}${escHtml(short(d))}</button>`).join('')}</nav></header>`;
+    <nav class="days ${days.length>5?'many':''} ${days.length>6?'m7':''}">${days.map((d,i)=>`<button type="button" data-tab="${d.day}" class="${done[i]?'done':isLogged(d.day)?'half':dayOff(d.day)?'skip':''} ${wk().moves[d.day]?'moved':''} ${d.day===currentTab?'active':''}" aria-label="${escAttr(dayDisplayName(d.day))}${done[i]?' ✓':isLogged(d.day)?', '+L('i gang','in progress'):''}" ${d.day===currentTab?'aria-current="true"':''}>${done[i]?'<i>✓</i> ':''}<span>${escHtml(short(d))}</span></button>`).join('')}</nav></header>`;
 }
 
 const ICONS = {
@@ -1270,8 +1282,8 @@ function renderDayPanel(d){
     ${exNote(ex.name)?`<button type="button" class="exnote" data-action="open-set">${escHtml(exNote(ex.name))}</button>`:''}${dayNotes}${(d.notes||[]).filter(n=>n.target===ex.name).map(noteHtml).join('')}
     ${ex.kind==='bar'?`<div class="bar-pic" id="bar-pic">${barbell(num(kg),ex.name)}</div>`:''}
     <div class="steps">
-      <div class="step"><label for="f-kg">${t(bw?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
-      <div class="step"><label for="f-reps">${sec?L('Sekunder','Seconds'):t('repsLabel')}</label><input id="f-reps" type="text" inputmode="numeric" autocomplete="off" value="${fmtLoad(reps)}"><div><button type="button" data-step="reps" data-by="${sec?-5:-1}" aria-label="${sec?L('−5 sekunder','−5 seconds'):'−1 rep'}">${sec?'−5':'−1'}</button><button type="button" data-step="reps" data-by="${sec?5:1}" aria-label="${sec?L('+5 sekunder','+5 seconds'):'+1 rep'}">${sec?'+5':'+1'}</button></div></div>
+      <div class="step"><label for="f-kg">${t(bw?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
+      <div class="step"><label for="f-reps">${sec?L('Sekunder','Seconds'):t('repsLabel')}</label><input id="f-reps" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${fmtLoad(reps)}"><div><button type="button" data-step="reps" data-by="${sec?-5:-1}" aria-label="${sec?L('−5 sekunder','−5 seconds'):'−1 rep'}">${sec?'−5':'−1'}</button><button type="button" data-step="reps" data-by="${sec?5:1}" aria-label="${sec?L('+5 sekunder','+5 seconds'):'+1 rep'}">${sec?'+5':'+1'}</button></div></div>
     </div>
     <div class="chips">${chips}</div>
     <button type="button" class="go" data-action="finish-set" data-set="${s}">${cur?t('saveSet',s):t('setDone',s)}</button>
@@ -1282,6 +1294,7 @@ function renderDayPanel(d){
 function touch(){ STATE.updatedAt = new Date().toISOString(); persistAsync(); }
 function dayNow(){ return STATE.program.find(d=>d.day===currentTab); }
 function handleFocusClick(e){
+  if (e.timeStamp-setDoneAt<TAPGAP) return true;
   const st = e.target.closest('[data-step]');
   if (st){
     const el = document.getElementById(st.dataset.step==='kg'?'f-kg':'f-reps');
@@ -1315,7 +1328,7 @@ function handleFocusClick(e){
     const old=loggedSet(d.day,ex.name,s);
     if (old){ old.k=k; old.r=r; focus.set=null; touch(); render(); return true; }
     const entry={w:STATE.currentWeek, day:d.day, ex:ex.name, s, r, k, t:goalOf(ex), ...(ex.st?{st:ex.st}:{}), ...(isTimed(ex.name)?{u:'s'}:{}), p:d.title, date:sessionDate(), ...(isDeload()?{dl:true}:{})};
-    STATE.log.push(entry); keepPlan(); lastSet=entry; focus.set=null; wk().at=[Date.now(),entry.date,d.day]; delete wk().was; delete ex.undone;
+    STATE.log.push(entry); setDoneAt=e.timeStamp; saveTyped(); keepPlan(); lastSet=entry; focus.set=null; wk().at=[Date.now(),entry.date,d.day]; delete wk().was; delete ex.undone;
     if (isRecord(entry,STATE.log)) toast(t('newPr',ex.name));
     rirAsk = null;
     touch();
@@ -1738,7 +1751,7 @@ function renderLibrary(){
 const sheet = document.createElement('dialog'); sheet.className='sheet'; document.body.appendChild(sheet);
 function openSheet(title, html){
   sheet.innerHTML=`<div class="bar"><b>${title}</b><button type="button" class="btn-ghost" data-action="close-sheet">${t('closeBtn')}</button></div><div class="in">${html}</div>`;
-  if (!sheet.open) sheet.showModal(); sheet.scrollTop=0;
+  if (!sheet.open) sheet.showModal(); sheet.scrollTop=0; lockPage();
 }
 function detailSheet(x){
   sheetMode='detail';
@@ -2324,6 +2337,7 @@ const typedKey=(day,ex,s)=>[STATE.currentWeek,day,ex,s].join('|');
 function rememberTyped(){
   const d=dayNow(), k=document.getElementById('f-kg'), r=document.getElementById('f-reps'), go=document.querySelector('[data-action="finish-set"]');
   if (d&&k&&r&&go&&d.exercises[focus.ex]) typed[typedKey(d.day,d.exercises[focus.ex].name,Number(go.dataset.set))]={k:k.value,r:r.value};
+  saveTyped();
 }
 
 /* En ændret træning i Kalender lukkes ikke uden at spørge */
@@ -2700,6 +2714,39 @@ function placeToast(el){
   el.classList.toggle('up',!!h); el.style.top=h?Math.max(8,y-4)+'px':'';
 }
 
+/* ---------- Version 27: rettelser fra gennemgangen af 26 ---------- */
+
+/* Et dobbelttryk på Sæt færdigt må kun gemme ét sæt */
+let TAPGAP=500, setDoneAt=-1e9;
+
+/* Tal, der er skrevet, men ikke gemt, overlever, at appen bliver lukket. De gælder kun samme dag */
+function saveTyped(){ try { Object.keys(typed).length?AppStore.setItem(STORE+'-typed',JSON.stringify([todayISO(),typed])):AppStore.removeItem(STORE+'-typed'); } catch(e){} }
+function loadTyped(){ try { const x=JSON.parse(AppStore.getItem(STORE+'-typed')); if (x&&x[0]===todayISO()&&x[1]&&typeof x[1]==='object') typed=x[1]; } catch(e){} }
+
+/* Loggen til et regneark: kolonnerne er delt med tabulator, så de lander rigtigt, når de sættes ind.
+   Udklipsholderen kan kun tage cirka 1 MB, så en meget lang log bliver kortet af fra den ældste ende */
+function copyLog(){
+  const lines=buildCsvText().split('\r\n'), head=lines.shift(), out=[]; let n=head.length;
+  for (let i=lines.length-1;i>=0&&(n+=lines[i].length+2)<300000;i--) out.unshift(lines[i]);
+  Native.copy([head,...out].join('\r\n'));
+  toast(out.length<lines.length?L(`De seneste ${out.length} sæt er kopieret. Sæt dem ind i et tomt regneark.`,`The latest ${out.length} sets are copied. Paste them into an empty spreadsheet.`):L('Loggen er kopieret. Sæt den ind i et tomt regneark.','The log is copied. Paste it into an empty spreadsheet.'));
+}
+
+/* Siden bag en rude står stille */
+const lockPage=()=>document.documentElement.classList.toggle('locked',sheet.open);
+sheet.addEventListener('close',lockPage);
+
+/* Tastaturet: Næste går fra kg til reps, og Færdig lukker det. Menu og pauseur viger, mens det er åbent */
+document.addEventListener('keydown',e=>{
+  if (e.key!=='Enter'||e.isComposing) return;
+  if (e.target.id==='f-kg'){ e.preventDefault(); const r=document.getElementById('f-reps'); r.focus(); r.select(); }
+  else if (e.target.id==='f-reps'){ e.preventDefault(); e.target.blur(); }
+});
+let fullH=innerHeight, fullW=innerWidth;
+addEventListener('resize',()=>{ if (innerWidth!==fullW){ fullW=innerWidth; fullH=innerHeight; } fullH=Math.max(fullH,innerHeight); document.documentElement.classList.toggle('kbopen',innerHeight<fullH-150); });
+/* Skriftstørrelsen kan være ændret i telefonens indstillinger, mens appen var væk */
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden){ tabFit={}; fitTabs(); } });
+
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -3040,7 +3087,7 @@ function maxSheet(name){
   const M=maxesOf(name).sort((a,b)=>b.date.localeCompare(a.date)); sheetMode='max';
   openSheet(L('1-rep PR','1-rep PR')+': '+escHtml(name), `<div class="form2"><label for="mx-kg">Kg<input class="field" id="mx-kg" type="text" inputmode="decimal" autocomplete="off"></label><label for="mx-date">${L('Dato','Date')}<input class="field" id="mx-date" type="date" value="${todayISO()}" max="${todayISO()}"></label></div>
     <button type="button" class="btn-primary" data-action="max-save" data-ex="${escAttr(name)}">${L('Gem PR','Save PR')}</button>
-    ${M.length?`<h3>${L('Dine PR\'er','Your PRs')}</h3><ul class="plain">${M.map(m=>`<li style="align-items:center"><span>${shortDate(m.date)}</span><span><b>${fmtLoad(m.kg)} kg</b> <button type="button" class="link-btn" style="min-height:44px;margin-left:12px" data-action="max-del" data-i="${STATE.maxes.indexOf(m)}">${L('Fjern','Remove')}</button></span></li>`).join('')}</ul>`:''}`);
+    ${M.length?`<h3>${L('Dine PR\'er','Your PRs')}</h3><ul class="plain">${M.map(m=>`<li style="align-items:center"><span>${shortDate(m.date)}</span><span><b>${fmtLoad(m.kg)} kg</b> <button type="button" class="link-btn" style="min-height:44px;margin-left:12px" data-action="max-del" data-i="${STATE.maxes.indexOf(m)}">${L('Slet','Delete')}</button></span></li>`).join('')}</ul>`:''}`);
 }
 function goalNote(g,x){ return !x.hit&&x.cur>=x.need&&!isCompound(g.ex)?L('Du er tæt på. Prøv løftet, når du er frisk.','You are close. Try it when you are fresh.'):x.text; }
 function strengthNames(){
@@ -3108,7 +3155,7 @@ function strengthList(names){
 }
 function otherGoals(){
   const own=(STATE.goals||[]).findIndex(q=>q.ex===strEx&&!goalHit(q)), G=(STATE.goals||[]).map((g,i)=>({g,i})).filter(o=>o.i!==own);
-  return G.length?`<h2>${own>=0?L('Dine andre mål','Your other goals'):L('Dine mål','Your goals')}</h2>${G.map(({g,i})=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Fjern','Remove')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${goalNote(g,x)}</p></div>`; }).join('')}`:'';
+  return G.length?`<h2>${own>=0?L('Dine andre mål','Your other goals'):L('Dine mål','Your goals')}</h2>${G.map(({g,i})=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Slet','Delete')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${goalNote(g,x)}</p></div>`; }).join('')}`:'';
 }
 function renderStrength(){
   const names=strengthNames();
@@ -3370,15 +3417,6 @@ function renderDayPanelEdit(dayObj){
 
 function renderSettingsPanel(){
   const exportBtn = STATE.log.length ? `<button type="button" class="btn-ghost export-btn" data-action="toggle-csv-export">${t('exportLogBtn')}</button>` : '';
-  const csvBox = csvExportVisible ? `
-    <div class="copy-box">
-      <p class="edit-note">${t('copyBoxNote')}</p>
-      <textarea class="copy-textarea" readonly rows="6">${escHtml(buildCsvText())}</textarea>
-      <div class="edit-actions">
-        <button type="button" class="btn-secondary" data-action="copy-csv-text">${t('copyBtn')}</button>
-        <button type="button" class="btn-secondary" data-action="close-csv-export">${t('closeBtn')}</button>
-      </div>
-    </div>` : '';
   const theme = STATE.settings.theme || 'system';
   const themeToggle = ['system','light','dark'].map(th => `
     <button type="button" class="${theme===th ? 'active' : ''}" data-action="set-theme" data-theme-value="${th}">${th==='system'?t('themeSystem'):(th==='light'?t('themeLight'):t('themeDark'))}</button>`).join('');
@@ -3389,7 +3427,7 @@ function renderSettingsPanel(){
   return `
   <section class="settings-panel">
     ${Profiles.data()}
-    ${Profiles.demo()?'':exportBtn+csvBox}
+    ${Profiles.demo()?'':exportBtn}
     ${importPending ? `
     <div class="import-confirm">
       <p><strong>${t('importConfirmTitle')}</strong> ${t('importConfirmBody')}</p>${Profiles.compare(importPending.parsed)}${importPending.lost?`<p>${L(`${importPending.lost} ${importPending.lost===1?'linje':'linjer'} i filen er ødelagt og kommer ikke med.`,`${importPending.lost} broken ${importPending.lost===1?'line':'lines'} in the file will be left out.`)}</p>`:''}
@@ -3416,7 +3454,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 26</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 27</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -3595,17 +3633,17 @@ async function persistAsync(){
 
 function csvEscape(v){
   const s = String(v == null ? '' : v);
-  if (/[";\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+  if (/["\t\n]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
   return s;
 }
 
 function buildCsvText(){
   const header = t('csvHeaders');
   const sorted = [...STATE.log].sort((a,b)=> a.w - b.w || String(a.date||'').localeCompare(String(b.date||'')));
-  const lines = [header.join(';')];
+  const lines = [header.join('\t')];
   sorted.forEach(e => {
     const row = [e.date || '', e.w, dayDisplayName(e.day), e.ex, e.s, fmtNum(e.r)+(e.u==='s'?' '+SEK():''), fmtNum(e.k), fmtNum(e.u==='s'?0:e.r*e.k)];
-    lines.push(row.map(csvEscape).join(';'));
+    lines.push(row.map(csvEscape).join('\t'));
   });
   return lines.join('\r\n');
 }
@@ -3644,7 +3682,7 @@ function handleClick(e){
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
   if (tabBtn){ progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
   const toggleCsvExportBtn = e.target.closest('[data-action="toggle-csv-export"]');
-  if (toggleCsvExportBtn){ csvExportVisible = !csvExportVisible; render(); return; }
+  if (toggleCsvExportBtn){ copyLog(); return; }
   const closeCsvExportBtn = e.target.closest('[data-action="close-csv-export"]');
   if (closeCsvExportBtn){ csvExportVisible = false; render(); return; }
   const copyCsvBtn = e.target.closest('[data-action="copy-csv-text"]');
@@ -3840,6 +3878,7 @@ function init(saved){
   applyTheme();
   document.documentElement.lang = lang();
   try { const r = JSON.parse(AppStore.getItem(STORE+'-rest')); if (r && r[0] > Date.now()){ restTimerEndAt = r[0]; restTotal = r[1]; } } catch(e){}
+  loadTyped();
   currentTab = saved.tab || defaultTabForToday();
   if (saved.edit){ editingDay = saved.edit.day; editDraft = saved.edit.ex; noteDraft = saved.edit.notes; }
   if (saved.focus) Object.assign(focus, saved.focus);
