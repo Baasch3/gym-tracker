@@ -836,7 +836,7 @@
   .optlist button{display:block;width:100%;min-height:68px;padding:10px 0;text-align:left;border-bottom:1px solid var(--border)}.optlist button:last-child{border-bottom:0}
   .optlist b{display:block;font-size:1.1rem}.optlist small{display:block;margin-top:2px;font-size:.95rem;color:var(--ink-soft)}
   .ctitle{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0 0 8px;line-height:1.35}.ctitle b{font-weight:600}.ctitle span{color:var(--ink-soft)}
-  .mval{fill:var(--ink);font:600 13px "Barlow",sans-serif}.sinfo{margin-top:14px}.shero .bar-pic{margin:12px 0 4px}
+  .mval{fill:var(--ink);font:600 13px "Barlow",sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}.sinfo{margin-top:14px}.shero .bar-pic{margin:12px 0 4px}
   .edit-remove,.note-row-head .edit-remove{width:44px;height:44px}.edit-row,.edit-row-header{grid-template-columns:minmax(0,1fr) 58px 54px 44px}.btn-add-exercise{min-height:46px}
 </style></head><body>
 <div id="app">Indlæser…</div>
@@ -1382,6 +1382,8 @@ function stepSetting(ex){
    Planke og lignende logges i sekunder: samme felt r, men sættet har u:'s'. Gamle sæt uden u er reps og bliver stående som reps. */
 const isTimed = n => { n=String(n||'').toLowerCase(); return /plank|wall ?sit|dead ?hang|hollow hold|l-?sit\b/.test(n) && !/plank (row|jack|up|tap)/.test(n); };
 const secTarget = v => v>=15 ? v : 30;                       // et gammelt mål på fx 12 reps bliver til 30 sekunder
+/* Det samme mål i alle sæt: lidt mere end det svageste sæt, og aldrig mindre i alt end sidst */
+const evenAim=(last,by)=>{ const r=last.map(e=>e.r); return Math.max(Math.min(...r)+by,Math.ceil(r.reduce((a,b)=>a+b,0)/r.length/by)*by); };
 const goalOf = ex => ex.st ? stNow(ex).reps : isTimed(ex.name) ? secTarget(ex.target) : ex.target;
 const rangeOf = n => isTimed(n) ? 15 : STATE.settings.rangeWidth;
 const SEK = () => L('sek.','sec');
@@ -1393,9 +1395,9 @@ function timedSuggestion(name,target,day){
   if (!x) return {weight:null,trend:'new',status:'new',detail:L('Hold, så længe du kan med god form.','Hold as long as you can with good form.'),last:[],goal:[]};
   const last=x.sets.filter(e=>e.u==='s'), min=Math.min(...last.map(e=>e.r)), planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
   const g=Array.from({length:Math.max(planned,last.length)},(_,i)=>(last[i]||last[last.length-1]).r), base={last,kg:x.kg,weight:x.kg,trend:'flat',next:x.kg};
-  if (min>=Math.max(60,aim+15)) return {...base,status:'time',goal:g,detail:L('Du holder længe nu. Læg lidt vægt på, eller vælg en sværere øvelse.','You hold it for long now. Add a little weight or choose a harder exercise.')};
-  g[g.indexOf(Math.min(...g))]+=5;
-  return {...base,status:'time',goal:g,detail:L('Hold det korteste sæt 5 sekunder længere end sidst.','Hold your shortest set 5 seconds longer than last time.')};
+  if (min>=Math.max(60,aim+15)) return {...base,status:'time',goal:g.map(()=>min),detail:L('Du holder længe nu. Læg lidt vægt på, eller vælg en sværere øvelse.','You hold it for long now. Add a little weight or choose a harder exercise.')};
+  g.fill(evenAim(last,5));
+  return {...base,status:'time',goal:g,detail:L(`Prøv at holde ${g[0]} sekunder i alle sæt.`,`Try to hold ${g[0]} seconds on every set.`)};
 }
 /* Tidligere træninger, nyeste sidst. Ligger øvelsen på flere dage, sammenlignes samme dag. */
 function sessionsOf(name, day){
@@ -1428,7 +1430,7 @@ function rawSuggestion(name, target, day){
   const even=last.every(e=>e.k===kg), enough=last.length>=Math.min(2,planned);
   const big=!bw && kg>0 && step/kg>.1;   // et stort hop i procent kræver flere reps først
   const need=top+(big?2:0);
-  const goalUp=()=>{ const g=Array.from({length:Math.max(planned,last.length)},(_,i)=>(last[i]||last[last.length-1]).r); const lo=Math.min(...g); g[g.indexOf(lo)]=lo+1; return g.map(r=>Math.min(need,Math.max(target,r))); };
+  const same=Math.min(need,Math.max(target,evenAim(last,1))), goalUp=()=>Array(20).fill(x.min<target?target:same);
   if (enough && even && x.min>=need && loose) return {...out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt. Tag den mindste ekstra vægt, du har.`,`Go up! You got at least ${need} reps on every set. Use the smallest extra weight you have.`),[]),small:true};
   if (enough && even && x.min>=need) return out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`,`Go up! You got at least ${need} reps on every set.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`),[]);
   if (enough && even && !big && rir>=3 && x.min>=target+1) return out(plus,'up','up',L('Op i vægt! Du havde 3 eller flere reps tilbage sidst.','Go up! You had 3 or more reps left last time.'),[]);
@@ -1437,9 +1439,9 @@ function rawSuggestion(name, target, day){
     if (run.length>=2 && run[run.length-2].min<target && kg>0) return out(lower(name,kg,.93),'down','miss',L(`Under ${target} reps to gange i træk. Gå lidt ned, og byg op igen.`,`Below ${target} reps twice in a row. Drop a little and build back up.`));
     return out(kg,'flat','hold',L(`Bliv på vægten, til alle sæt når ${target} reps.`,`Stay at this weight until every set reaches ${target} reps.`),goalUp());
   }
-  if (run.length>=4 && Math.max(...run.slice(-3).map(s=>s.sum))<=Math.max(...run.slice(0,-3).map(s=>s.sum)) && kg>0) return out(lower(name,kg,.9),'down','stall',L('Du er gået i stå i tre træninger. Gå 10 % ned og tag flere reps, så kommer du videre.','You have stalled for three sessions. Drop 10% and do more reps to move on.'),Array(planned).fill(top));
-  if (!even) return out(kg,'flat','reps',L(`Få alle sæt op på ${kgText(name,kg)}, før du lægger mere på.`,`Get every set up to ${kgText(name,kg)} before adding more.`));
-  return {...out(kg,'flat','reps',L(`Samme vægt, én rep mere end sidst. ${upText}, når alle sæt når ${need}.`,`Same weight, one more rep than last time. ${upText} when every set hits ${need}.`),goalUp()), note:L(`${upText}, når alle sæt når ${need} reps.`,`${upText} when every set hits ${need} reps.`)};
+  if (run.length>=4 && Math.max(...run.slice(-3).map(s=>s.sum))<=Math.max(...run.slice(0,-3).map(s=>s.sum)) && kg>0) return out(lower(name,kg,.9),'down','stall',L('Du er gået i stå i tre træninger. Gå 10 % ned og tag flere reps, så kommer du videre.','You have stalled for three sessions. Drop 10% and do more reps to move on.'),Array(20).fill(top));
+  if (!even) return out(kg,'flat','reps',L(`Få alle sæt op på ${kgText(name,kg)}, før du lægger mere på.`,`Get every set up to ${kgText(name,kg)} before adding more.`),Array(20).fill(target));
+  return {...out(kg,'flat','reps',L(`Samme vægt. Tag ${same} reps i alle sæt. ${upText}, når alle sæt når ${need}.`,`Same weight. Do ${same} reps on every set. ${upText} when every set hits ${need}.`),goalUp()), note:L(`${upText}, når alle sæt når ${need} reps.`,`${upText} when every set hits ${need} reps.`)};
 }
 /* ---------- Styrkeprogrammer (version 20) ----------
    En øvelse med feltet st følger sine egne regler: 'lin' = 3 × 5, 't1' og 't2' = det tunge og det mellemtunge løft i GZCLP.
@@ -2420,14 +2422,15 @@ const barOf=name=>(STATE.bars||{})[name]||20;
 function platesFor(kg,bar){ let rest=(kg-bar)/2; const S=[]; for (const p of PLATES) while (rest>=p[0]-1e-6&&S.length<40){ S.push(p); rest-=p[0]; } return {S,real:round2(bar+2*S.reduce((a,p)=>a+p[0],0))}; }
 function barbell(kg,name){
   if (isNaN(kg)) return '';
-  const bar=barOf(name), {S,real}=platesFor(kg,bar), low=kg<bar; let x=236, g='';
-  S.slice(0,9).forEach(([v,c,h])=>{ const w=v>=10?15:9;
-    for (const X of [x,400-x-w]) g+=`<rect x="${X}" y="${38-h/2}" width="${w}" height="${h}" rx="3" fill="${c}" stroke="#0a1c4d" stroke-width="1.5"/>`;
-    x+=w+1; });
+  // Som en rigtig stang: langt greb i midten, en krave på hver side og skiverne på de korte ender. Mange skiver gøres smallere, så de altid kan være der
+  const bar=barOf(name), {S,real}=platesFor(kg,bar), low=kg<bar, wide=([v])=>v>=10?14:9, f=Math.min(1,78/S.reduce((a,p)=>a+wide(p)+1,0)); let x=307, g='';
+  S.forEach(p=>{ const w=wide(p)*f, h=p[2];
+    for (const X of [x,400-x-w]) g+=`<rect x="${X.toFixed(1)}" y="${38-h/2}" width="${w.toFixed(1)}" height="${h}" rx="${Math.min(3,w/3).toFixed(1)}" fill="${p[1]}" stroke="#0a1c4d" stroke-width="${f<.6?1:1.5}"/>`;
+    x+=w+f; });
   const n=new Map(); S.forEach(p=>n.set(p[0],(n.get(p[0])||0)+1));
   const label=low?L(`Lettere end stangen på ${fmtLoad(bar)} kg`,`Lighter than the ${fmtLoad(bar)} kg bar`):!S.length?L(`Kun stangen, ${fmtLoad(bar)} kg`,`Just the bar, ${fmtLoad(bar)} kg`):t('perSide',[...n].map(([v,c])=>(c>2?c+' × ':c>1?fmtLoad(v)+' + ':'')+fmtLoad(v)).join(' + '));
   const off=!low&&Math.abs(real-kg)>.01?`<br>${L(`${fmtLoad(kg)} kg går ikke op med skiverne. Det tætteste er ${fmtLoad(real)} kg.`,`Plates cannot make ${fmtLoad(kg)} kg. The closest is ${fmtLoad(real)} kg.`)}`:'';
-  return `<svg viewBox="0 0 400 76" aria-hidden="true"><rect x="20" y="35" width="360" height="6" rx="3" fill="#c9d0de"/><rect x="226" y="29" width="9" height="18" rx="2" fill="#eef1f7"/><rect x="165" y="29" width="9" height="18" rx="2" fill="#eef1f7"/>${g}</svg>${label}${off}`;
+  return `<svg viewBox="0 0 400 76" aria-hidden="true"><rect x="100" y="36" width="200" height="4" fill="#c9d0de"/>${[12,300].map(X=>`<rect x="${X}" y="33.5" width="88" height="9" rx="2.5" fill="#c9d0de"/>`).join('')}${[94,299].map(X=>`<rect x="${X}" y="28" width="7" height="20" rx="2" fill="#eef1f7"/>`).join('')}${g}</svg>${label}${off}`;
 }
 
 /* Ekstra vægt på kropsvægtsøvelser: STATE.extra = {øvelse: 'db'|'plate'|'kb'}, ellers gættet ud fra det loggede. null = ved det ikke */
@@ -2502,7 +2505,7 @@ function applyKept(){ for (const k of Object.keys(kept)){ const [id]=k.split('|'
 const dropKept=re=>Object.keys(kept).forEach(k=>{ if (re.test(k)) delete kept[k]; });
 
 /* Mål, 1-rep PR og vejning i en rude: spørg, før det skrevne forsvinder */
-const FORMS={goal:'goal-save',max:'max-save',bw:'bw-save'};
+const FORMS={goal:'goal-save',max:'max-save',bw:'bw-save',meas:'mf-save'};
 let heldForm=null;
 const formDirty=()=>!!FORMS[sheetMode]&&[...sheet.querySelectorAll('input.field')].some(f=>f.value!==f.defaultValue&&f.value.trim()!==''&&!(f.id==='g-reps'&&['1','60'].includes(f.value)));
 function holdForm(){
@@ -2572,15 +2575,32 @@ function cleanBackup(p){
   return lost&&!p.log.length&&!p.program.length?null:{p,lost};
 }
 
-/* Akser med hele tal. Kropsvægt går 1 kg op ad gangen, så længe linjerne kan være der */
-function wholeScale(lo,hi,most){
-  for (const q of [1,2,5,10,20,50,100,200,500,1000,5000]){ const a=Math.max(0,Math.floor(lo/q-.1)*q), b=Math.max(a+q,Math.ceil(hi/q+.1)*q); if ((b-a)/q<=most) return {lo:a,hi:b,V:Array.from({length:Math.round((b-a)/q)+1},(_,i)=>a+i*q)}; }
+/* Akser med runde tal. Kropsvægt går 1 kg op ad gangen, kropsmål ned til 0,2 cm, så længe linjerne kan være der */
+function wholeScale(lo,hi,most,fine){
+  for (const q of [...(fine?[.2,.5]:[]),1,2,5,10,20,50,100,200,500,1000,5000]){ const a=Math.max(0,Math.floor(round2(lo/q)-.1)), b=Math.max(a+1,Math.ceil(round2(hi/q)+.1)); if (b-a<=most) return {lo:round2(a*q),hi:round2(b*q),V:Array.from({length:b-a+1},(_,i)=>round2((a+i)*q))}; }
   return {lo:0,hi,V:[0,hi]};
 }
 function measChart(P,sd){
-  const m=MEAS.find(m=>m[0]===measPick), nm=L(m[1],m[2]), S=wholeScale(Math.min(...P.map(p=>p.v)),Math.max(...P.map(p=>p.v)),6), W=Math.max(280,Math.min(640,innerWidth-58)), H=216, x0=58, x1=W-34, y0=14, y1=H-30, z=P[P.length-1], sp=z.x-P[0].x;
+  const m=MEAS.find(m=>m[0]===measPick), nm=L(m[1],m[2]), S=wholeScale(Math.min(...P.map(p=>p.v)),Math.max(...P.map(p=>p.v)),8,true), W=Math.max(280,Math.min(640,innerWidth-58)), H=236, x0=66, x1=W-34, y0=14, y1=H-30, z=P[P.length-1], sp=z.x-P[0].x;
   const X=p=>sp?x0+(x1-x0)*(p.x-P[0].x)/sp:(x0+x1)/2, Y=v=>y1-(y1-y0)*(v-S.lo)/(S.hi-S.lo), d=round2(z.v-P[0].v), few=P.every((p,i)=>!i||X(p)-X(P[i-1])>=40);
-  return `<div class="chart-wrap"><p class="ctitle"><b>${L(`${nm} i cm`,`${nm} in cm`)}</b>${sp?`<span>${d>0?'+':d<0?'−':''}${fmtLoad(Math.abs(d))} cm ${L('siden','since')} ${sd(P[0].d)}</span>`:''}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(`${nm} i cm`,`${nm} in cm`)}: ${P.map(p=>`${sd(p.d)} ${fmtLoad(p.v)}`).join(', ')}">${S.V.map(v=>`<line class="grid-line" x1="${x0-10}" x2="${W-8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis-label" x="${x0-16}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${v} cm</text>`).join('')}<path class="mline" d="${P.map((p,i)=>`${i?'L':'M'}${X(p).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}"/>${P.map((p,i)=>`<circle class="mdot" cx="${X(p).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"/>${few||!i||p===z?`<text class="mval" x="${X(p).toFixed(1)}" y="${(Y(p.v)-10).toFixed(1)}" text-anchor="middle">${fmtLoad(p.v)}</text>`:''}`).join('')}<text class="axis-label" x="${X(P[0]).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(P[0].d)}</text>${sp?`<text class="axis-label" x="${X(z).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(z.d)}</text>`:''}</svg></div>`;
+  return `<div class="chart-wrap"><p class="ctitle"><b>${L(`${nm} i cm`,`${nm} in cm`)}</b>${sp?`<span>${d>0?'+':d<0?'−':''}${fmtLoad(Math.abs(d))} cm ${L('siden','since')} ${sd(P[0].d)}</span>`:''}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(`${nm} i cm`,`${nm} in cm`)}: ${P.map(p=>`${sd(p.d)} ${fmtLoad(p.v)}`).join(', ')}">${S.V.map(v=>`<line class="grid-line" x1="${x0-10}" x2="${W-8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis-label" x="${x0-16}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fmtLoad(v)} cm</text>`).join('')}<path class="mline" d="${P.map((p,i)=>`${i?'L':'M'}${X(p).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}"/>${P.map((p,i)=>`<circle class="mdot" cx="${X(p).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"/>${few||!i||p===z?`<text class="mval" x="${X(p).toFixed(1)}" y="${(Y(p.v)-10).toFixed(1)}" text-anchor="middle">${fmtLoad(p.v)}</text>`:''}`).join('')}<text class="axis-label" x="${X(P[0]).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(P[0].d)}</text>${sp?`<text class="axis-label" x="${X(z).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(z.d)}</text>`:''}</svg></div>`;
+}
+
+/* Tidligere kropsmål ligger i en rude, hvor de kan rettes og slettes */
+const measWhen=m=>dateOf(m.date).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{day:'numeric',month:'short',year:'numeric'});
+function measSheet(){
+  const M=[...(STATE.measures||[])].sort((a,b)=>b.date.localeCompare(a.date)); sheetMode='meas';
+  openSheet(L('Dine tidligere mål','Your earlier measurements'),M.length?`<ul class="plain bwlist">${M.map(m=>`<li><span><b>${measWhen(m)}</b><br><span class="muted">${MEAS.filter(q=>m[q[0]]!=null).map(q=>`${L(q[1],q[2])} ${fmtLoad(m[q[0]])}`).join(' · ')}</span></span><button type="button" class="link-btn" data-action="mf-edit" data-v="${m.date}">${L('Ret','Edit')}</button></li>`).join('')}</ul>`:`<p class="muted">${L('Ingen målinger endnu.','No measurements yet.')}</p>`);
+}
+function measEdit(date){
+  const m=(STATE.measures||[]).find(x=>x.date===date); if (!m) return measSheet(); sheetMode='meas';
+  openSheet(measWhen(m),`<div class="form2">${MEAS.map(q=>`<label for="mf-${q[0]}">${L(q[1],q[2])} (cm)<input class="field" id="mf-${q[0]}" type="text" inputmode="decimal" autocomplete="off" value="${m[q[0]]!=null?fmtLoad(m[q[0]]):''}"></label>`).join('')}</div><button type="button" class="btn-primary" data-action="mf-save" data-v="${date}" style="margin-top:12px">${t('saveBtn')}</button><button type="button" class="btn-danger-ghost" data-action="meas-del" data-v="${date}">${L('Slet målingen','Delete this measurement')}</button>`);
+}
+/* Læser de fire felter. null: et tal er forkert, og beskeden er vist */
+function readMeas(pre,m){
+  for (const q of MEAS){ const s=document.getElementById(pre+q[0]).value.trim(); if (!s) continue; const n=num(s); if (isNaN(n)||n<=0||n>300){ toast(L(`Tjek tallet for ${q[1].toLowerCase()}.`,`Check the number for ${q[2].toLowerCase()}.`)); return null; } m[q[0]]=n; }
+  if (Object.keys(m).length<2){ toast(L('Skriv mindst ét mål.','Enter at least one measurement.')); return null; }
+  return m;
 }
 
 /* Den ene knap under sættet: indstil, byt eller spring over */
@@ -2591,6 +2611,9 @@ function optSheet(){
 
 function handle23(e){
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v, d=dayNow(), ex=d&&d.exercises[focus.ex];
+  if (a==='mf-list'){ measSheet(); return true; }
+  if (a==='mf-edit'){ measEdit(v); return true; }
+  if (a==='mf-save'){ const m=readMeas('mf-',{date:v}); if (!m) return true; STATE.measures=STATE.measures.map(x=>x.date===v?m:x); touch(); render(); measSheet(); toast(L('Målingen er rettet.','Measurement updated.')); return true; }
   if (a==='open-opt'){ optSheet(); return true; }
   if (a==='skip-ex'){ if (!ex) return true; ex.skipW=STATE.currentWeek; focus.set=null; focus.warm=false; focus.ex=nextOpen(d,focus.ex); touch(); sheet.close(); render(); scrollTo(0,0); toast(L(`${ex.name} er sprunget over i dag.`,`${ex.name} is skipped today.`)); return true; }
   if (a==='skip-undo'){ delete ex.skipW; touch(); render(); return true; }
@@ -2923,7 +2946,7 @@ function renderMeasures(){
   return `<h2>${L('Kropsmål','Body measurements')}</h2><p class="muted">${L('Mål samme sted og på samme tid af dagen. Hver 4. uge er nok.','Measure the same spot at the same time of day. Every 4 weeks is enough.')}</p>
     <div class="form2">${MEAS.map(m=>`<label for="m-${m[0]}">${L(m[1],m[2])} (cm)<input class="field" id="m-${m[0]}" type="text" inputmode="decimal" autocomplete="off" value="${today[m[0]]!=null?fmtLoad(today[m[0]]):''}"></label>`).join('')}</div><button type="button" class="btn-primary" data-action="meas-save" style="margin:12px 0 18px">${L('Gem dagens mål',"Save today's measurements")}</button>
     ${M.length?`<div class="opts">${MEAS.map(m=>`<button type="button" data-action="meas-pick" data-v="${m[0]}" aria-pressed="${measPick===m[0]}">${L(m[1],m[2])}</button>`).join('')}</div>${chart||`<p class="muted">${L('Ingen målinger af det endnu.','No measurements of this yet.')}</p>`}
-    <ul class="plain">${[...M].reverse().map(m=>`<li><span><b>${sd(m.date)}</b><br><span class="muted">${MEAS.filter(q=>m[q[0]]!=null).map(q=>`${L(q[1],q[2])} ${fmtLoad(m[q[0]])}`).join(' · ')}</span></span><button type="button" class="link-btn" data-action="meas-del" data-v="${m.date}">${L('Slet','Delete')}</button></li>`).join('')}</ul>`:''}`;
+    <button type="button" class="btn-ghost bwbtn" data-action="mf-list">${L('Ret tidligere mål','Edit earlier measurements')}</button>`:''}`;
 }
 /* ---------- Styrke-fanen: ét løft ad gangen, og hvor meget hver øvelse er vokset ---------- */
 let strEx=null, strAll=false;
@@ -3069,10 +3092,9 @@ function handleMoreClick(e){
   if (a==='sum-week'){ sumWeek=Number(v); render(); return true; }
   if (a==='prog-tab'){ progTab=v; render(); scrollTo(0,0); return true; }
   if (a==='meas-pick'){ measPick=v; render(); return true; }
-  if (a==='meas-del'){ askDelete(L('Slet målingen?','Delete the measurement?'),`${longDate(v)}. ${NOUNDO()}`,L('Slet målingen','Delete it'),()=>{ STATE.measures=STATE.measures.filter(m=>m.date!==v); touch(); render(); toast(L('Målingen er slettet.','Measurement deleted.')); }); return true; }
+  if (a==='meas-del'){ askDelete(L('Slet målingen?','Delete the measurement?'),`${longDate(v)}. ${NOUNDO()}`,L('Slet målingen','Delete it'),()=>{ STATE.measures=STATE.measures.filter(m=>m.date!==v); touch(); render(); toast(L('Målingen er slettet.','Measurement deleted.')); },measSheet); return true; }
   if (a==='meas-save'){
-    const m={date:todayISO()}; for (const q of MEAS){ const s=document.getElementById('m-'+q[0]).value.trim(); if (!s) continue; const n=num(s); if (isNaN(n)||n<=0||n>300){ toast(L(`Tjek tallet for ${q[1].toLowerCase()}.`,`Check the number for ${q[2].toLowerCase()}.`)); return true; } m[q[0]]=n; }
-    if (Object.keys(m).length<2){ toast(L('Skriv mindst ét mål.','Enter at least one measurement.')); return true; }
+    const m=readMeas('m-',{date:todayISO()}); if (!m) return true;
     dropKept(/^m-/); STATE.measures=[...(STATE.measures||[]).filter(x=>x.date!==m.date),m]; if (m[measPick]==null) measPick=Object.keys(m)[1]; touch(); render(); toast(L('Målene er gemt.','Measurements saved.')); return true; }
   return false;
 }
@@ -3328,7 +3350,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 23</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 24</p>
     ${Profiles.update()}
   </section>`;
 }
