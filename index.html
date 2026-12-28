@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="da"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DoeZAfuW5Pee6Ryx01rdaPPenB0NsZIBys/LlPOQ0bE=' 'sha256-8gPkus+2+z7eHAW1E+zL5BhntIV9QChF7WrN53rKwxk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -838,9 +839,12 @@
   .ctitle{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;margin:0 0 8px;line-height:1.35}.ctitle b{font-weight:600}.ctitle span{color:var(--ink-soft)}
   .mval{fill:var(--ink);font:600 13px "Barlow",sans-serif;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}.sinfo{margin-top:14px}.shero .bar-pic{margin:12px 0 4px}
   .edit-remove,.note-row-head .edit-remove{width:44px;height:44px}.edit-row,.edit-row-header{grid-template-columns:minmax(0,1fr) 58px 54px 44px}.btn-add-exercise{min-height:46px}
+/* Version 26 */
+.toast.up{bottom:auto;top:8px;left:auto;right:12px;max-width:calc(100vw - 24px);transform:translate(0,-12px)}.toast.up.show{transform:none}
+.link-btn[data-action=deload-on]{min-height:44px}
 </style></head><body>
 <div id="app">Indlæser…</div>
-<script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
+<script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
 <script src="img.js"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js"></script>
@@ -874,7 +878,7 @@ const STRINGS = {
     infoSame: 'Samme vægt – prøv en rep mere', infoSameDesc: '— du var i range, men ikke i toppen.',
     infoRepeat: 'Samme vægt – gentag', infoRepeatDesc: '— du missede bunden af rangen på mindst ét sæt.',
     restIdle: 'Hvil', restFinished: 'Færdig!', restFinishedToast: 'Hvil færdig!', restStop: 'Stop',
-    editBtn: 'Rediger', goalLabel: (target,top) => `Mål ${target}–${top} reps`,
+    editBtn: 'Ret', goalLabel: (target,top) => `Mål ${target}–${top} reps`,
     prLabel: (kg,reps,week) => `PR: ${kg} kg × ${reps} (uge ${week})`, newExercise: 'Ny øvelse',
     colReps: 'Reps', colKg: 'Kg', logDayBtn: day => `Log ${day}`,
     deltaUnchanged: week => `Uændret siden uge ${week}`, deltaChange: (sign,kg,week) => `${sign}${kg} kg siden uge ${week}`,
@@ -885,7 +889,7 @@ const STRINGS = {
     sugUp: top => `Ny vægt — du ramte ${top}+ reps på alle sæt sidste uge.`,
     sugSameTry: 'Samme vægt — prøv en rep mere på det laveste sæt.',
     sugSameRepeat: 'Samme vægt — du missede reps på mindst ét sæt, gentag ugen.',
-    editDayTitle: 'Rediger træningsdag', dayFallback: 'Dag',
+    editDayTitle: 'Ret dagen', dayFallback: 'Dag',
     fieldWeekday: 'Ugedag', fieldTitle: 'Overskrift', fieldSubtitle: 'Undertekst',
     titlePlaceholder: 'fx Push, Skulder...', subtitlePlaceholder: 'fx Bryst, Skulder, Triceps',
     fieldDayLabel: 'Eget navn til dagen', dayLabelPlaceholder: 'fx Dag 2 (valgfrit)',
@@ -898,7 +902,7 @@ const STRINGS = {
     removeExAria: 'Fjern øvelse',
     editNote: rangeWidth => `Reps-tallet er bunden af rep-rangen (toppen bliver automatisk +${rangeWidth}). Sæt styrer hvor mange sæt-rækker du ser på dagens fane. Omdøbning af en øvelse eller en ugedag mister forbindelsen til den tidligere log og vægtforslag — historikken i Log og Øvelseslog bliver stående under det gamle navn.`,
     addExerciseBtn: '+ Skriv en øvelse selv', cancelBtn: 'Annuller', saveDayBtn: 'Gem dag',
-    deleteDayConfirm: 'Sikker? Tryk igen for at slette dagen', deleteDayBtn: 'Slet denne træningsdag',
+    deleteDayConfirm: 'Sikker? Tryk igen for at slette dagen', deleteDayBtn: 'Slet dagen',
     ovelseslogEyebrow: 'Oversigt', ovelseslogTitle: 'Øvelseslog',
     ovelseslogEmpty: 'Ingen log endnu — når du har logget et par uger, samler denne side hver øvelse på tværs af ugerne.',
     ovelseslogLede: 'Opdateres automatisk fra loggen. Sæt = antal sæt · Reps = gennemsnit pr. sæt · Kg = tungeste vægt den uge.',
@@ -999,7 +1003,7 @@ const STRINGS = {
     removeExAria: 'Remove exercise',
     editNote: rangeWidth => `The reps number is the bottom of the rep range (the top becomes +${rangeWidth} automatically). Sets controls how many set rows you see on the day's tab. Renaming an exercise or weekday loses the link to its earlier log and weight suggestion — the history in Log and Exercise log stays under the old name.`,
     addExerciseBtn: '+ Add exercise', cancelBtn: 'Cancel', saveDayBtn: 'Save day',
-    deleteDayConfirm: 'Sure? Tap again to delete the day', deleteDayBtn: 'Delete this training day',
+    deleteDayConfirm: 'Sure? Tap again to delete the day', deleteDayBtn: 'Delete the day',
     ovelseslogEyebrow: 'Overview', ovelseslogTitle: 'Exercise log',
     ovelseslogEmpty: "No log yet — once you've logged a few weeks, this page collects each exercise across the weeks.",
     ovelseslogLede: 'Updates automatically from the log. Sets = number of sets · Reps = average per set · Kg = heaviest weight that week.',
@@ -1085,9 +1089,9 @@ Object.assign(STRINGS.da, {
   undoSet:'Fortryd sidste sæt', setUndone:'Sættet er fortrudt.', nextEx:'Næste øvelse', restAria:'Resterende pause', restSkip:'Stop',
   lastTime:(w,x)=>`Sidst (uge ${w}): ${x}`, needKg:'Skriv vægten i kg først.', needReps:'Skriv antal reps først.',
   perSide:x=>`Pr. side: ${x} kg`, onlyBar:'Kun stangen, 20 kg', belowBar:'Under stangens 20 kg', bwShort:'kropsvægt',
-  dayDone:x=>`${x} er i hus`, sumSets:'sæt', sumLift:'kg løftet', sumPr:'rekorder', prsHeading:'Dine rekorder', prsEmpty:'Dine bedste sæt dukker op her, når du har logget.',
+  dayDone:x=>`${x} er i hus`, sumSets:'sæt', sumLift:'kg løftet', sumPr:'PR\'er', prsHeading:'Dine PR\'er', prsEmpty:'Dine bedste sæt dukker op her, når du har logget.',
   strengthHeading:'Styrke over tid', kindLoad:'Vægt eller maskine', kindBar:'Stang', kindBw:'Kropsvægt + ekstra',
-  restHeading:'Pause mellem sæt', restLede:'Pausen starter selv, når du afslutter et sæt. Automatisk giver længere pause ved tunge øvelser. Slår du den fra, kommer der hverken ur eller alarm.', dayEmpty:'Dagen har ingen øvelser endnu. Tryk Rediger for at tilføje dem.',
+  restHeading:'Pause mellem sæt', restLede:'Pausen starter selv, når du afslutter et sæt. Automatisk giver længere pause ved tunge øvelser. Slår du den fra, kommer der hverken ur eller alarm.', dayEmpty:'Dagen har ingen øvelser endnu. Tryk Ret for at tilføje dem.',
   sugOlder:w=>`Samme vægt som i uge ${w}, hvor du sidst lavede øvelsen.`, sugThisWeek:'Samme vægt som tidligere på ugen.',
   sugNoHistory:'Ingen historik endnu. Vælg din egen startvægt.', restFinishedToast:'Pausen er slut. Næste sæt!',
   epleyNote:'Estimeret 1RM pr. uge (kg × (1 + reps/30)) ud fra ugens bedste sæt. Ved kropsvægtøvelser lægges din loggede kropsvægt til.',
@@ -1100,7 +1104,7 @@ Object.assign(STRINGS.en, {
   undoSet:'Undo last set', setUndone:'Set undone.', nextEx:'Next exercise', restAria:'Rest remaining', restSkip:'Stop',
   lastTime:(w,x)=>`Last (week ${w}): ${x}`, needKg:'Enter the weight in kg first.', needReps:'Enter the reps first.',
   perSide:x=>`Per side: ${x} kg`, onlyBar:'Empty bar, 20 kg', belowBar:'Below the 20 kg bar', bwShort:'bodyweight',
-  dayDone:x=>`${x} is done`, sumSets:'sets', sumLift:'kg lifted', sumPr:'records', prsHeading:'Your records', prsEmpty:'Your best sets show up here once you have logged.',
+  dayDone:x=>`${x} is done`, sumSets:'sets', sumLift:'kg lifted', sumPr:'PRs', prsHeading:'Your PRs', prsEmpty:'Your best sets show up here once you have logged.',
   strengthHeading:'Strength over time', kindLoad:'Weight or machine', kindBar:'Barbell', kindBw:'Bodyweight + extra',
   restHeading:'Rest between sets', restLede:'Rest starts by itself when you finish a set. Automatic gives heavy exercises longer rest. Turn it off and there is no timer or alarm.', dayEmpty:'No exercises on this day yet. Press Edit to add some.',
   sugOlder:w=>`Same weight as in week ${w}, when you last did this.`, sugThisWeek:'Same weight as earlier this week.',
@@ -1151,7 +1155,7 @@ function syncFocus(dayObj){
 }
 function isRecord(entry, all){
   const prior = all.filter(e=>e!==entry && e.ex===entry.ex && e.u===entry.u);
-  return prior.length>0 && prior.every(e=> entry.k>e.k || (entry.k===e.k && entry.r>e.r));
+  return prior.length>0 && prior.every(e=>beats(entry,e));
 }
 
 
@@ -1742,7 +1746,7 @@ function detailSheet(x){
   const days=[...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day));
   openSheet(escHtml(x.n), `${x.img?picHtml(x,'big'):''}
     <div class="maps"><span class="pic">${bodySvg(x,2)}</span><div><div class="key">${musNames(x.m1)}</div>${x.m2.length?`<div class="key k2">${musNames(x.m2)}</div>`:''}<div class="muted">${L(...EQ[x.eq])}</div></div></div>
-    <p>${L(...CUE[x.p])}</p>${pr?`<p><b>${L('Din rekord','Your record')}:</b> ${setText(pr)}</p><button type="button" class="btn-ghost" data-action="show-hist" data-ex="${escAttr(ownName(x))}">${L('Se historik','See history')}</button>`:''}
+    <p>${L(...CUE[x.p])}</p>${pr?`<p><b>${L('Din PR','Your PR')}:</b> ${setText(pr)}</p><button type="button" class="btn-ghost" data-action="show-hist" data-ex="${escAttr(ownName(x))}">${L('Se historik','See history')}</button>`:''}
     <p class="q">${L('Læg ind på en dag','Add to a day')}</p><div class="opts">${days.map(d=>{ const has=d.exercises.some(e=>findLib(e.name)===x); return `<button type="button" data-action="add-to-day" data-day="${d.day}" data-name="${escAttr(x.n)}" ${has?'disabled':''}>${has?'✓ ':''}${escHtml(dayDisplayName(d.day))}</button>`; }).join('')}</div>`);
 }
 /* ---------- Byt kun i dag: originalen gemmes på vikaren og kommer tilbage i næste uge ---------- */
@@ -2060,7 +2064,7 @@ function planPage(){
   const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
   return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>
     ${dayRows(plan.program,false)}
-    <div class="answer"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p>${L('Din log og dine rekorder bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and records stay. Your current program is saved so you can switch back.')}</p></div>
+    <div class="answer"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p>${L('Din log og dine PR\'er bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and PRs stay. Your current program is saved so you can switch back.')}</p></div>
     <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
     <details class="wp"><summary><b>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</b></summary><section>${volumeHtml(why.v)}</section></details>`;
 }
@@ -2663,6 +2667,39 @@ function prList(P){
   const row=p=>`<li><span>${escHtml(p.n)}</span><b>${setText(p.a)}</b></li>`, S=topPrs(P), n=S.length>6?5:S.length, rest=S.slice(n);
   return `<ul class="plain">${S.slice(0,n).map(row).join('')}</ul>${rest.length?`<details class="picker"><summary>${L(`Vis ${rest.length} mere`,`Show ${rest.length} more`)}</summary><ul class="plain">${rest.map(row).join('')}</ul></details>`:''}`;
 }
+/* ---------- Version 26: rettelser fra gennemgangen af 25 ---------- */
+
+/* En PR er mere vægt end før. Uden vægt (kropsvægt og tid) tæller flere reps eller sekunder */
+const beats=(a,b)=>a.k>b.k||(a.k===b.k&&(!(a.k>0)||a.u==='s')&&a.r>b.r);
+
+/* Navne, der var stavet forkert i startprogrammet. De rettes alle steder på én gang: program, log, mål, noter og gemte programmer */
+const RENAMED={'Seatet rows':'Seated rows','Calv raise':'Calf raise'};
+const misspelt=x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(RENAMED,x);
+let namesFixed=false;
+function fixNames(state){
+  const seen=new Set(), id=e=>[e.w,e.day,e.ex,e.s,e.r,e.k,e.date].join('|');
+  if (Array.isArray(state.log)&&state.log.some(e=>e&&misspelt(e.ex))){
+    state.log.forEach(e=>{ if (e&&!misspelt(e.ex)) seen.add(id(e)); });
+    // Er det samme sæt allerede hentet fra kontoen under det rigtige navn, skal det ikke stå der to gange
+    state.log=state.log.filter(e=>!e||!misspelt(e.ex)||!seen.has(id({...e,ex:RENAMED[e.ex]}))); namesFixed=true;
+  }
+  const walk=o=>{
+    for (const k of Object.keys(o)){
+      const v=o[k];
+      if (misspelt(v)){ o[k]=RENAMED[v]; namesFixed=true; }
+      else if (v&&typeof v==='object') walk(v);
+      if (!Array.isArray(o)&&misspelt(k)&&!(RENAMED[k] in o)){ o[RENAMED[k]]=o[k]; delete o[k]; namesFixed=true; }
+    }
+  };
+  walk(state);
+}
+
+/* Under en træning står beskeden over ugens overskrift, så den ikke dækker knapperne */
+function placeToast(el){
+  const h=!sheet.open&&!PAGES.includes(currentTab)&&document.querySelector('#app h1'), y=h?h.getBoundingClientRect().top:0;
+  el.classList.toggle('up',!!h); el.style.top=h?Math.max(8,y-4)+'px':'';
+}
+
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -2721,7 +2758,8 @@ sheet.addEventListener('close',()=>{ fix=null; heldForm=null; });
 let calMonth=null, calDay=null;
 function recordDates(){
   const best={}, out=new Set(), id=e=>e.ex+(e.u||'');
-  [...STATE.log].sort((a,b)=>a.w-b.w||String(a.date).localeCompare(String(b.date))||a.s-b.s).forEach(e=>{ const b=best[id(e)]; if (!b||e.k>b.k||(e.k===b.k&&e.r>b.r)){ if (b&&e.date) out.add(e.date); best[id(e)]=e; } });
+  const at=e=>String(e.date||''), cmp=(a,b)=>a<b?-1:a>b?1:0;
+  [...STATE.log].sort((a,b)=>a.w-b.w||cmp(at(a),at(b))||a.s-b.s).forEach(e=>{ const b=best[id(e)]; if (b&&beats(e,b)&&e.date) out.add(e.date); if (heavier(e,b)) best[id(e)]=e; });
   return out;
 }
 const longDate = s => dateOf(s).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{weekday:'long',day:'numeric',month:'long'});
@@ -2732,11 +2770,11 @@ function renderCalendar(){
   const mk=k=>{ const d=new Date(y,m-1+k,1,12); return isoOf(d).slice(0,7); }, title=dateOf(first).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{month:'long',year:'numeric'});
   const cells=Array(wdIndex(first)).fill('<div></div>').concat(Array.from({length:n},(_,i)=>{
     const s=`${ym}-${String(i+1).padStart(2,'0')}`, E=by[s], pl=!E&&plannedOn(s).length, c=(E?(E.every(e=>e.dl)?'lt':'tr'):pl?'pl':'')+(rec.has(s)?' pr':'')+(s===todayISO()?' td':'')+(s===calDay?' on':'');
-    return !E&&!pl&&canAdd(s)?`<button type="button" class="${c}" data-action="cal-day" data-v="${s}" aria-label="${longDate(s)}, ${L('ikke trænet','not trained')}">${i+1}</button>`:E||pl?`<button type="button" class="${c}" data-action="cal-day" data-v="${s}" aria-label="${longDate(s)}, ${E?L('trænet','trained'):L('planlagt','planned')}${rec.has(s)?', '+L('ny rekord','new record'):''}">${i+1}</button>`:`<div class="${c}">${i+1}</div>`; }));
+    return !E&&!pl&&canAdd(s)?`<button type="button" class="${c}" data-action="cal-day" data-v="${s}" aria-label="${longDate(s)}, ${L('ikke trænet','not trained')}">${i+1}</button>`:E||pl?`<button type="button" class="${c}" data-action="cal-day" data-v="${s}" aria-label="${longDate(s)}, ${E?L('trænet','trained'):L('planlagt','planned')}${rec.has(s)?', '+L('ny PR','new PR'):''}">${i+1}</button>`:`<div class="${c}">${i+1}</div>`; }));
   const days=Object.keys(by).filter(s=>s.startsWith(ym)).length;
   return `<div class="weekpick"><button type="button" data-action="cal-month" data-v="${mk(-1)}" aria-label="${L('Forrige måned','Previous month')}">‹</button><h2>${title[0].toUpperCase()+title.slice(1)}</h2><button type="button" data-action="cal-month" data-v="${mk(1)}" aria-label="${L('Næste måned','Next month')}">›</button></div>
     <div class="cal">${ALL_WEEKDAYS.map(d=>`<span>${dayLabel(d).slice(0,3)}</span>`).join('')}${cells.join('')}</div>
-    <p class="muted">${days} ${days===1?L('træningsdag','training day'):L('træningsdage','training days')} ${L('i måneden. Stiplet er planlagt, og gul prik er en ny rekord.','this month. Dashed is planned, and a yellow dot is a new record.')}</p>${(n=>n>1?`<p class="calstreak"><span class="streak-badge">${t('streakWeeks',n)}</span></p>`:'')(trainingStreakWeeks())}
+    <p class="muted">${days} ${days===1?L('træningsdag','training day'):L('træningsdage','training days')} ${L('i måneden. Stiplet er planlagt, og gul prik er en ny PR.','this month. Dashed is planned, and a yellow dot is a new PR.')}</p>${(n=>n>1?`<p class="calstreak"><span class="streak-badge">${t('streakWeeks',n)}</span></p>`:'')(trainingStreakWeeks())}
     <div id="cal-detail">${calDay&&calDay.startsWith(ym)?dayDetail(calDay,by[calDay]):`<p class="muted">${L('Tryk på en dag for at se træningen.','Tap a day to see the session.')}</p>`}</div>`;
 }
 function dayDetail(s,E){
@@ -2760,7 +2798,7 @@ function histSheet(n){
   const d=STATE.program.find(d=>d.exercises.some(e=>e.name===n)), ex=d&&d.exercises.find(e=>e.name===n), g=(STATE.goals||[]).filter(g=>g.ex===n);
   const sg=ex?suggestion(n,ex.target,d.day):null;
   sheetMode='hist';
-  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${pr.u==='s'&&!pr.k?fmtLoad(pr.r):(kindOf(n)==='bw'?'+':'')+fmtLoad(pr.k)}</b><span>${pr.u==='s'&&!pr.k?L('sek. i rekord','sec record'):L('kg i rekord','kg record')}<br>${fmtLoad(pr.r)} ${pr.u==='s'?SEK():'reps'}</span></div>${isCompound(n)&&W.length?`<div><b>${fmtLoad(Math.round(Math.max(...W.map(p=>p.v))))}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div>`:(G=>`<div><b>${G.gain>0?'+'+fmtLoad(G.gain):G.gain===0?'0':'–'}</b><span>${G.gu||'kg'} ${L('siden første uge','since first week')}</span></div>`)(growth(n))}<div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
+  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${pr.u==='s'&&!pr.k?fmtLoad(pr.r):(kindOf(n)==='bw'?'+':'')+fmtLoad(pr.k)}</b><span>${pr.u==='s'&&!pr.k?L('sek. i PR','sec PR'):L('kg i PR','kg PR')}<br>${fmtLoad(pr.r)} ${pr.u==='s'?SEK():'reps'}</span></div>${isCompound(n)&&W.length?`<div><b>${fmtLoad(Math.round(Math.max(...W.map(p=>p.v))))}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div>`:(G=>`<div><b>${G.gain>0?'+'+fmtLoad(G.gain):G.gain===0?'0':'–'}</b><span>${G.gu||'kg'} ${L('siden første uge','since first week')}</span></div>`)(growth(n))}<div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
     <h3>${growth(n).unit==='kg'?L('Tungeste sæt pr. uge, kg','Heaviest set per week, kg'):growth(n).sec?L('Sekunder i ugens bedste sæt','Seconds in the best set each week'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</h3><div class="chart-wrap">${buildChartSVG([{name:n,data:weeklyBestForExercise(n)}])}</div>`:`<p>${L('Du har ikke logget øvelsen endnu.','You have not logged this exercise yet.')}</p>`}
     ${sg&&sg.weight!=null?`<h3>${L('Næste gang','Next time')}: ${kgText(n,sg.weight)}</h3><p>${sg.detail}</p>`:''}
     ${g.map(q=>`<h3>${L('Mål','Goal')}: ${goalText(q)}</h3><p>${goalNote(q,goalInfo(q))}</p>`).join('')}
@@ -2928,7 +2966,7 @@ function liftKg(e){ if (e.u==='s') return 0; const x=findLib(e.ex)||{}; return e
 function weekStats(w){
   const S=STATE.log.filter(e=>e.w===w), before=STATE.log.filter(e=>e.w<w), better=(e,m)=>e.k>m.k||(e.k===m.k&&e.r>m.r);
   const names=[...new Set(S.map(e=>e.ex))], best=(A,n)=>A.filter(e=>e.ex===n).reduce((m,e)=>!m||better(e,m)?e:m,null);
-  const prs=names.map(n=>{ const a=best(sameUnit(S.filter(e=>e.ex===n)),n); return {n,a,b:best(before.filter(e=>e.u===a.u),n)}; }).filter(x=>x.b && better(x.a,x.b));
+  const prs=names.map(n=>{ const a=best(sameUnit(S.filter(e=>e.ex===n)),n); return {n,a,b:best(before.filter(e=>e.u===a.u),n)}; }).filter(x=>x.b && beats(x.a,x.b));
   return {S,days:[...new Set(S.map(e=>e.day))].filter(k=>{ const d=w===STATE.currentWeek&&STATE.program.find(d=>d.day===k); return !d||dayDone(d); }).length,sets:S.length,lift:Math.round(S.reduce((s,e)=>s+liftKg(e),0)),prs};
 }
 function weekTips(w,st){
@@ -2953,7 +2991,7 @@ function weekSummary(w){
   return `<div class="nums"><div><b>${st.days}</b><span>${L('træninger','sessions')}</span></div><div><b>${st.sets}</b><span>${L('sæt','sets')}</span></div><div><b>${nf(st.lift)}</b><span>${L('kg løftet','kg lifted')}${diff!=null&&w<STATE.currentWeek?`<br>${diff>0?'+':diff<0?'−':''}${Math.abs(diff)} % ${L('fra uge','from week')} ${w-1}`:''}</span></div></div>
     <h3>${L('Det har du ramt','What you trained')}</h3>${heatMap('w'+w)}
     <h3>${L('Fokus','Focus')}</h3><ul class="plain">${weekTips(w,st).map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${w===STATE.currentWeek?renderWeak():''}
-    <h3>${L('Nye rekorder','New records')}</h3>${prList(st.prs)}`;
+    <h3>${L('Nye PR\'er','New PRs')}</h3>${prList(st.prs)}`;
 }
 function renderWeekTab(){
   const w=Math.min(STATE.currentWeek,Math.max(1,sumWeek||STATE.currentWeek));
@@ -3019,7 +3057,7 @@ function strengthChart(g,goal){
   const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), kg=g.unit==='kg', H=kg?216:200, x0=18, x1=W-20, y0=46, y1=H-(kg?44:26), V=P.map(p=>p.v);
   const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goal.kg>hi&&goal.kg<=hi*1.35?goal.kg:null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
   const X=w=>x0+(x1-x0)*(w-P[0].w)/(P[P.length-1].w-P[0].w), Y=v=>y1-(y1-y0)*(v-lo+pad)/(top-lo+pad), f=v=>v.toFixed(1), at=p=>`${f(X(p.w))} ${f(Y(p.v))}`;
-  let best=null; const rec=P.map(p=>{ const r=heavier(p.e,best); if (r) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=(kg?38:22));
+  let best=null; const rec=P.map(p=>{ const r=!best||beats(p.e,best); if (heavier(p.e,best)) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=(kg?38:22));
   const last=P.length-1, tight=(x1-x0)/last<11, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
   const every=Math.ceil((P[last].w-P[0].w+1)/7), ticks=P.filter((p,i)=>i===last||((p.w-P[0].w)%every===0&&P[last].w-p.w>=every));
   const mid=i=>i<0?0:i>=last?W:(X(P[i].w)+X(P[i+1].w))/2;
@@ -3038,7 +3076,7 @@ function nextTarget(name,g){
   if (i>=0){ const q=STATE.goals[i], x=goalInfo(q); return {g:q,own:true,i,pct:x.pct,text:goalNote(q,x)}; }
   if (g.gain==null||kindOf(name)==='bw'||!g.rec.k) return null;
   const mx=isCompound(name)&&realMax(name), k=Math.max(g.rec.k,mx?mx.kg:0), s=k<20?2.5:k<50?5:10, db=gear(name)==='db', kg=db?nextLoad(name,nextLoad(name,k,1),1):(Math.floor(k/s+1e-6)+1)*s, a=Math.min(g.P[0].e.k,kg-s);
-  return {g:{ex:name,kg,reps:1},pct:Math.max(3,(k-a)/(kg-a)*100),text:L(`${fmtLoad(kg-k)} kg mere end din rekord.`,`${fmtLoad(kg-k)} kg more than your record.`)};
+  return {g:{ex:name,kg,reps:1},pct:Math.max(3,(k-a)/(kg-a)*100),text:L(`${fmtLoad(kg-k)} kg mere end din PR.`,`${fmtLoad(kg-k)} kg more than your PR.`)};
 }
 /* Vælg øvelse: alle loggede øvelser samlet efter muskel, så man kun ser nedad */
 function strengthSheet(){
@@ -3056,7 +3094,7 @@ function strengthHero(names){
     ${g.gain!=null?`${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}
     ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
     ${nx?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):gear(n)==='db'?L('Næste mål','Next target'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${nx.pct}%"></i></div><p class="why">${nx.text}</p></div>`:''}
-    <div class="tools">${nx&&nx.own?`<button type="button" data-action="goal-del" data-idx="${nx.i}">${L('Fjern målet','Remove goal')}</button>`:`<button type="button" data-action="goal-new" data-ex="${escAttr(n)}">${L('Sæt dit eget mål','Set your own goal')}</button>`}<button type="button" data-action="show-hist" data-ex="${escAttr(n)}">${L('Alle træninger','All sessions')}</button></div></div>`;
+    <div class="tools">${nx&&nx.own?`<button type="button" data-action="goal-del" data-idx="${nx.i}">${L('Slet målet','Delete goal')}</button>`:`<button type="button" data-action="goal-new" data-ex="${escAttr(n)}">${L('Sæt dit eget mål','Set your own goal')}</button>`}<button type="button" data-action="show-hist" data-ex="${escAttr(n)}">${L('Alle træninger','All sessions')}</button></div></div>`;
 }
 function spark(P){
   const V=P.map(p=>p.v), lo=Math.min(...V), hi=Math.max(...V), a=P[0].w, b=P[P.length-1].w, pt=p=>`${(4+68*(p.w-a)/(b-a)).toFixed(1)} ${(hi>lo?25-20*(p.v-lo)/(hi-lo):15).toFixed(1)}`, e=pt(P[P.length-1]).split(' ');
@@ -3196,6 +3234,7 @@ function e1rm(r,k){ return k*(1+r/30); }
 function weeklyBestForExercise(name){ return growth(name).P.map(p=>({week:p.w,value:p.v})); }
 
 function ensureDefaults(state){
+  fixNames(state);
   if (!Array.isArray(state.settings.compoundExercises)){
     const kws = state.settings.compoundKeywords || ['squat','bænk','bench','dødløft','deadlift','benpress','leg press','hip thrust'];
     const names = new Set();
@@ -3377,7 +3416,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 25</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 26</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -3474,7 +3513,7 @@ function renderMain(){
 }
 
 function render(){
-  Native.keepOn(!PAGES.includes(currentTab) && STATE.log.some(e=>e.date===sessionDate()));
+  Native.keepOn(!PAGES.includes(currentTab) && (d=>STATE.log.some(e=>e.date===d))(sessionDate()));
   const app = document.getElementById('app');
   setupShown = setupMode();
   if (setupShown){ app.innerHTML = renderSetup(); return; }
@@ -3492,7 +3531,7 @@ function toast(msg){
     document.body.appendChild(el);
   }
   (sheet.open ? sheet : document.body).appendChild(el);
-  el.textContent = msg;
+  el.textContent = msg; placeToast(el);
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=> el.classList.remove('show'), 3200);
@@ -3797,7 +3836,7 @@ function resetLog(){
 
 function init(saved){
   saved = saved || {};
-  STATE = loadInitialState();
+  STATE = loadInitialState(); if (namesFixed) persistAsync();
   applyTheme();
   document.documentElement.lang = lang();
   try { const r = JSON.parse(AppStore.getItem(STORE+'-rest')); if (r && r[0] > Date.now()){ restTimerEndAt = r[0]; restTotal = r[1]; } } catch(e){}

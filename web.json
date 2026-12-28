@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "minApp": 2,
  "files": {
   "cloud.js": "484e27ec0ce5020b9067700d8abddd651dbaf465a2e3f68e3e266c64e32bfab0",
@@ -11,8 +11,8 @@
   "fonts/barlow-condensed-600.woff2": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
   "fonts/barlow-condensed-700.woff2": "7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf",
   "img.js": "a9acff44101824974b0cef6d99cdd1bc0c2aabf3b8a20745e04c8e3f00e4c93d",
-  "index.html": "d069536076a648e76aabcabc39bb8bf8381423eba809434301ae081e20376878",
+  "index.html": "c0983e4c138ae7329bf77de8638aa654f634794e7310f6db18c420f396dff4b8",
   "profiles.js": "53fed9cd436595b006ece2c78d92b155b6958b18bc857c94b4ff3683c078549c",
-  "version.txt": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569"
+  "version.txt": "5f9c4ab08cac7457e9111a30e4664920607ea2c115a1433d7be98e97e64244ca"
  }
 }
