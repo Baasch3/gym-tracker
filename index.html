@@ -703,6 +703,30 @@
   .who i{font-style:normal;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#10286b;font-weight:700}
   .rec{font:700 2rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em;background:rgba(0,0,0,.25);border-radius:12px;padding:16px;text-align:center;user-select:text}
   @media(max-height:430px){.dock .tabs{display:none}}
+  .shero{background:var(--panel);color:#fff;margin:-8px -16px 0;padding:14px 16px 16px;overflow:hidden}
+  .shero button:focus-visible,.sh:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .spick{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.spick::-webkit-scrollbar{display:none}
+  .spick button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:rgba(0,0,0,.2);color:#d5e0ff;font-weight:600}
+  .spick button[aria-pressed=true]{background:#fff;color:#10286b}
+  .snum{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:18px 0 0}.snum>div{white-space:nowrap}
+  .snum strong{font:700 5.6rem/.8 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.snum em{font:600 1.7rem/1 "Barlow Condensed",sans-serif;margin-left:6px;color:#d5e0ff}
+  .snum p{margin:0;color:#d5e0ff;line-height:1.35}.snum div+p{text-align:right}
+  .sgrow{margin:14px 0 4px;font-size:1.05rem;color:#d5e0ff}.sgrow b{color:#fff;font-weight:700}
+  .schart{display:block;width:100%;height:auto;touch-action:manipulation}
+  .sa{fill:rgba(255,255,255,.1)}.sl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.sl.gap{stroke-dasharray:2 8;opacity:.6}
+  .sd{fill:var(--panel);stroke:#fff;stroke-width:2;transition:r .15s}.sd.rec{fill:#fff}.sd.on{r:8px;stroke-width:3}
+  .sg{stroke:#f2c230;stroke-width:2;stroke-dasharray:7 5}.st{fill:#d5e0ff;font:500 13px "Barlow",sans-serif}.sh{fill:transparent;cursor:pointer}
+  .sinfo{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.2);min-height:44px;line-height:1.4}.sinfo b{margin-right:6px}.sinfo span{color:#d5e0ff;display:block}
+  .srec,.snext{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+  .srec>p,.snext>p:first-child{display:flex;align-items:baseline;gap:10px;margin:0;flex-wrap:wrap}.srec span,.snext span,.srec small{color:#d5e0ff;font-size:.95rem}
+  .srec p b,.snext p:first-child b{font:700 1.6rem/1.1 "Barlow Condensed",sans-serif}.srec small,.snext p:first-child b{margin-left:auto}
+  .sbar{height:12px;border-radius:6px;background:rgba(0,0,0,.28);overflow:hidden;margin:10px 0 8px}.sbar i{display:block;height:100%;border-radius:6px;background:#f2c230}
+  .shero .tools button{min-height:44px}
+  .slist{list-style:none;margin:14px 0 0;padding:0}.slist li{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+  .slist .hbtn{font-weight:600;min-height:28px}.slist small{display:block;color:var(--ink-soft);font-size:.92rem}
+  .slist li>b{text-align:right;font:700 1.5rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink-soft)}.slist li>b.up{color:var(--good)}.slist li>b.new{font:500 .95rem/1 "Barlow",sans-serif}
+  .spark{width:78px;height:30px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark circle{fill:var(--accent);stroke:none}
+  @media(min-width:760px){.shero{margin:0;border-radius:18px;padding:20px 24px}}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1192,12 +1216,6 @@ function handleFocusClick(e){
   return false;
 }
 function paintBar(){ const p=document.getElementById('bar-pic'); if (p) p.innerHTML=barbell(num(document.getElementById('f-kg').value)); }
-
-function renderRecords(){
-  const best = [...new Set(STATE.log.map(e=>e.ex))].map(personalRecord).sort((a,b)=>b.w-a.w||a.ex.localeCompare(b.ex,'da'));
-  if (!best.length) return `<p class="empty">${t('prsEmpty')}</p>`;
-  return `<table class="prs">${best.map(e=>`<tr><td>${histBtn(e.ex)}</td><td><b>${setText(e)}</b> <small>${t('weekHeading',e.w)}</small></td></tr>`).join('')}</table>`;
-}
 
 let STATE = null;
 /* ---------- Vægtplan: hvornår skal du op, blive eller ned ---------- */
@@ -1929,11 +1947,6 @@ function goalInfo(g){
   return {need,cur,pct,weeks:a,text:a>52?L('Mere end et år væk med dit nuværende tempo. Overvej et delmål.','More than a year away at your current pace. Consider a smaller goal first.'):L(`Cirka ${a}–${b} uger endnu med dit nuværende tempo (+${fmtLoad(Math.round(rate*10)/10)} kg om ugen).`,`About ${a}–${b} more weeks at your current pace (+${fmtLoad(Math.round(rate*10)/10)} kg a week).`)};
 }
 function goalText(g){ return `${kgText(g.ex,g.kg)}${g.reps>1?` × ${g.reps}`:''}`; }
-function renderGoals(){
-  const G=STATE.goals||[];
-  return `<h2>${L('Dine mål','Your goals')}</h2>${G.length?G.map((g,i)=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Fjern','Remove')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${x.cur&&!x.hit?`${L('Estimeret maks nu','Estimated max now')}: ${fmtLoad(Math.round(x.cur*2)/2)} ${L('af','of')} ${fmtLoad(Math.round(x.need*2)/2)} kg. `:''}${x.text}</p></div>`; }).join(''):`<p class="muted">${L('Sæt et mål, fx 100 kg i bænk, og få et bud på, hvornår du er der.','Set a goal, such as a 100 kg bench, and get an estimate of when you will reach it.')}</p>`}
-    <button type="button" class="btn-ghost" data-action="goal-new" style="margin-top:12px">${L('+ Nyt mål','+ New goal')}</button>`;
-}
 function goalSheet(name){
   const names=[...new Set([...STATE.program.flatMap(d=>d.exercises.map(e=>e.name)),...STATE.log.map(e=>e.ex)])].sort((a,b)=>a.localeCompare(b,'da'));
   const pick=name||names.find(n=>/bench|bænk/i.test(n))||names[0];
@@ -1999,6 +2012,94 @@ function renderMeasures(){
     ${M.length?`<div class="opts">${MEAS.map(m=>`<button type="button" data-action="meas-pick" data-v="${m[0]}" aria-pressed="${measPick===m[0]}">${L(m[1],m[2])}</button>`).join('')}</div>${chart||`<p class="muted">${L('Ingen målinger af det endnu.','No measurements of this yet.')}</p>`}
     <ul class="plain">${[...M].reverse().map(m=>`<li><span><b>${sd(m.date)}</b><br><span class="muted">${MEAS.filter(q=>m[q[0]]!=null).map(q=>`${L(q[1],q[2])} ${fmtLoad(m[q[0]])}`).join(' · ')}</span></span><button type="button" class="link-btn" data-action="meas-del" data-v="${m.date}">${L('Slet','Delete')}</button></li>`).join('')}</ul>`:''}`;
 }
+/* ---------- Styrke-fanen: ét løft ad gangen, og hvor meget hver øvelse er vokset ---------- */
+let strEx=null, strAll=false;
+const half=v=>fmtLoad(Math.round(v*2)/2);
+/* Udvikling pr. uge. Måles i estimeret maks, og i reps når øvelsen altid laves uden vægt og uden logget kropsvægt */
+function growth(name){
+  const E=exerciseLog(name).filter(e=>!e.dl); let P=weeklyE1(name), unit='kg';
+  if (P.some(p=>p.v<=0)){
+    if (E.some(e=>e.k>0)) return {name,P:[],unit:null,pct:null};
+    const m=new Map(); E.forEach(e=>m.set(e.w,Math.max(m.get(e.w)||0,e.r))); P=[...m].sort((a,b)=>a[0]-b[0]).map(([w,v])=>({w,v})); unit='reps';
+  }
+  if (P.length<2) return {name,P,unit,pct:null,cur:P.length?P[0].v:0};
+  const cur=Math.max(...P.slice(1).slice(-3).map(p=>p.v)), first=P[0].v;
+  return {name,P,unit,cur,first,diff:cur-first,pct:first>0?(cur/first-1)*100:null};
+}
+function strengthNames(){
+  const n=new Map(); STATE.log.forEach(e=>n.set(e.ex,(n.get(e.ex)||0)+1));
+  const goal=x=>(STATE.goals||[]).some(g=>g.ex===x&&!goalHit(g)), rank=x=>(goal(x)?2:0)+(isCompound(x)?1:0);
+  return [...n.keys()].sort((a,b)=>rank(b)-rank(a)||n.get(b)-n.get(a)||a.localeCompare(b,'da'));
+}
+function signed(v,txt){ return `${v>0?'+':v<0?'−':''}${txt}`; }
+function pctText(g){ const r=Math.round(g.pct); return signed(r,`${Math.abs(r)} %`); }
+function bestOfWeek(name,w){ return exerciseLog(name).filter(e=>e.w===w&&!e.dl).reduce((m,e)=>{ const v=e1of(e.r,loadOf(e)); return !m||v>m.v||(v===m.v&&e.r>m.e.r)?{e,v}:m; },null); }
+function strInfo(name,w,unit){
+  const b=bestOfWeek(name,w); if (!b) return '';
+  return `<b>${t('weekHeading',w)}</b> ${setText(b.e)}${unit==='kg'?`<span>${L('svarer til','equals')} 1 × ${half(b.v)} kg</span>`:''}`;
+}
+function strengthChart(g,goal){
+  const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), H=190, x0=6, x1=W-14, y0=26, y1=H-26, V=P.map(p=>p.v);
+  const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goalNeed(goal)<=hi*1.35?goalNeed(goal):null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
+  const X=w=>x0+(x1-x0)*(w-P[0].w)/(P[P.length-1].w-P[0].w), Y=v=>y1-(y1-y0)*(v-lo+pad)/(top-lo+pad), f=v=>v.toFixed(1), at=p=>`${f(X(p.w))} ${f(Y(p.v))}`;
+  let best=-1; const rec=P.map(p=>{ const r=p.v>best+1e-6; best=Math.max(best,p.v); return r; });
+  const last=P.length-1, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
+  const every=Math.ceil((P[last].w-P[0].w+1)/7), ticks=P.filter((p,i)=>i===last||((p.w-P[0].w)%every===0&&P[last].w-p.w>=every));
+  const mid=i=>i<0?0:i>=last?W:(X(P[i].w)+X(P[i+1].w))/2;
+  return `<svg class="schart" viewBox="0 0 ${W} ${H}" role="group" aria-label="${escAttr(L(`${g.name} uge for uge`,`${g.name} week by week`))}">
+    <path class="sa" d="M${at(P[0])}${P.slice(1).map(p=>'L'+at(p)).join('')}L${f(X(P[last].w))} ${y1}L${x0} ${y1}Z"/>
+    ${need?`<line class="sg" x1="0" x2="${W}" y1="${f(Y(need))}" y2="${f(Y(need))}"/><text class="st" x="0" y="${f(Y(need)-7)}">${L('Mål','Goal')} ${half(need)} kg</text>`:''}
+    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/>`).join('')}
+    ${ticks.map(p=>`<text class="st" x="${f(X(p.w))}" y="${H-6}" text-anchor="${p===P[0]?'start':p===P[last]?'end':'middle'}">${t('weekAxisAbbrev',p.w)}</text>`).join('')}
+    ${P.map((p,i)=>`<rect class="sh" x="${f(mid(i-1))}" y="0" width="${f(mid(i)-mid(i-1))}" height="${H}" tabindex="0" role="button" data-action="str-week" data-v="${p.w}" aria-label="${t('weekHeading',p.w)}: ${g.unit==='kg'?half(p.v)+' kg':p.v+' reps'}"/>`).join('')}
+  </svg>`;
+}
+/* Næste mål: dit eget, hvis du har sat et. Ellers det næste runde tal over dit estimerede maks */
+function nextTarget(name,g){
+  const i=(STATE.goals||[]).findIndex(q=>q.ex===name&&!goalHit(q)); if (i>=0) return {g:STATE.goals[i],own:true,i};
+  if (g.unit!=='kg'||g.pct==null||kindOf(name)==='bw') return null;
+  const s=g.cur<20?2.5:g.cur<50?5:10; return {g:{ex:name,kg:(Math.floor(g.cur*1.005/s)+1)*s,reps:1,start:g.first}};
+}
+function strengthHero(names){
+  if (!names.includes(strEx)) strEx=names[0];
+  const n=strEx, g=growth(n), pr=personalRecord(n), nx=nextTarget(n,g), x=nx&&goalInfo(nx.g), bw=bodyweightAt(STATE.currentWeek), cur=g.unit==='reps'?g.cur:Math.round(g.cur*2)/2;
+  const last=g.P.length?g.P[g.P.length-1].w:null, rel=g.unit==='kg'&&bw&&kindOf(n)!=='bw'&&isCompound(n)?fmtLoad(Math.round(g.cur/bw*10)/10):null, d=g.unit==='reps'?g.diff:Math.round(g.diff*2)/2;
+  return `<div class="shero"><div class="spick" role="group" aria-label="${L('Vælg øvelse','Choose exercise')}">${names.map(m=>`<button type="button" data-action="str-ex" data-v="${escAttr(m)}" aria-pressed="${m===n}">${escHtml(m)}</button>`).join('')}</div>
+    ${g.unit&&g.P.length?`<div class="snum"><div><strong>${fmtLoad(cur)}</strong><em>${g.unit}</em></div><p>${g.unit==='kg'?L('estimeret maks','estimated max'):L('flest reps','most reps')}${rel?`<br>${rel} × ${L('din kropsvægt','your bodyweight')}`:''}</p></div>
+    ${g.pct!=null?`<p class="sgrow">${d>0?`<b>+${fmtLoad(d)} ${g.unit}</b> ${L('siden uge','since week')} ${g.P[0].w}`:d<0?`${fmtLoad(-d)} ${g.unit} ${L('under uge','below week')} ${g.P[0].w}`:`${L('Samme niveau som i uge','Same level as in week')} ${g.P[0].w}`}</p>
+    ${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last,g.unit)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}`:`<div class="snum"><p>${L('Skriv din kropsvægt under Krop, så kan styrken regnes ud her.','Add your bodyweight under Body to calculate your strength here.')}</p></div>`}
+    <div class="srec"><p><span>${L('Rekord','Record')}</span><b>${setText(pr)}</b><small>${t('weekHeading',pr.w)}</small></p>${kindOf(n)==='bar'&&pr.k>=20?`<div class="bar-pic">${barbell(pr.k)}</div>`:''}</div>
+    ${x?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${x.pct}%"></i></div><p class="why">${x.text}</p></div>`:''}
+    <div class="tools">${nx&&nx.own?`<button type="button" data-action="goal-del" data-idx="${nx.i}">${L('Fjern målet','Remove goal')}</button>`:`<button type="button" data-action="goal-new" data-ex="${escAttr(n)}">${L('Sæt dit eget mål','Set your own goal')}</button>`}<button type="button" data-action="show-hist" data-ex="${escAttr(n)}">${L('Alle træninger','All sessions')}</button></div></div>`;
+}
+function spark(P){
+  const V=P.map(p=>p.v), lo=Math.min(...V), hi=Math.max(...V), a=P[0].w, b=P[P.length-1].w, pt=p=>`${(4+68*(p.w-a)/(b-a)).toFixed(1)} ${(hi>lo?25-20*(p.v-lo)/(hi-lo):15).toFixed(1)}`, e=pt(P[P.length-1]).split(' ');
+  return `<svg class="spark" viewBox="0 0 78 30" aria-hidden="true"><path d="M${P.map(pt).join('L')}"/><circle cx="${e[0]}" cy="${e[1]}" r="3.5"/></svg>`;
+}
+function strengthList(names){
+  const G=names.map(growth).sort((a,b)=>(b.pct==null?-1e9:b.pct)-(a.pct==null?-1e9:a.pct)), M=G.filter(g=>g.pct!=null), up=M.filter(g=>Math.round(g.pct)>0).length, show=strAll?G:G.slice(0,8);
+  return `<h2>${M.length?(up===M.length&&up>1?L(`Alle ${up} øvelser er gået frem`,`All ${up} exercises are up`):L(`${up} af ${M.length} øvelser er gået frem`,`${up} of ${M.length} exercises are up`)):L('Dine øvelser','Your exercises')}</h2><p class="muted">${M.length?L('Siden første uge, du loggede dem. Størst fremgang øverst.','Since the first week you logged them. Biggest gain first.'):L('Efter to ugers log kan du se, hvor meget hver øvelse er vokset.','After two logged weeks you can see how much each exercise has grown.')}</p>
+  <ul class="slist">${show.map(g=>`<li><div>${histBtn(g.name)}<small>${setText(personalRecord(g.name))}</small></div>${g.pct!=null?`${spark(g.P)}<b class="${Math.round(g.pct)>0?'up':''}">${pctText(g)}</b>`:`<i></i><b class="new">${g.unit?L('Ny','New'):'–'}</b>`}</li>`).join('')}</ul>
+  ${G.length>8?`<button type="button" class="btn-ghost" style="width:100%;margin-top:12px" data-action="str-all">${strAll?L('Vis færre','Show fewer'):L(`Vis alle ${G.length}`,`Show all ${G.length}`)}</button>`:''}`;
+}
+function otherGoals(){
+  const own=(STATE.goals||[]).findIndex(q=>q.ex===strEx&&!goalHit(q)), G=(STATE.goals||[]).map((g,i)=>({g,i})).filter(o=>o.i!==own);
+  return G.length?`<h2>${own>=0?L('Dine andre mål','Your other goals'):L('Dine mål','Your goals')}</h2>${G.map(({g,i})=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Fjern','Remove')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${x.text}</p></div>`; }).join('')}`:'';
+}
+function renderStrength(){
+  const names=strengthNames();
+  if (!names.length) return `<div class="shero"><div class="snum"><p>${L('Her kan du følge, hvor stærk du bliver. Afslut dit første sæt under Træning, så begynder det.','Follow how strong you get here. Finish your first set under Workout to begin.')}</p></div><div class="tools"><button type="button" data-action="goal-new">${L('Sæt et mål','Set a goal')}</button></div></div>${otherGoals()}${renderWeak()}`;
+  return strengthHero(names)+otherGoals()+strengthList(names)+`<p class="epley-note">${t('epleyNote')}</p>`+renderWeak();
+}
+function handleStrengthClick(e){
+  const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
+  if (a==='str-ex'){ const x=document.querySelector('.spick').scrollLeft; strEx=v; render(); const s=document.querySelector('.spick'); s.scrollLeft=x; s.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'}); return true; }
+  if (a==='str-week'){ document.querySelectorAll('.sd').forEach(c=>c.classList.toggle('on',c.dataset.w===v)); document.getElementById('str-info').innerHTML=strInfo(strEx,Number(v),growth(strEx).unit); return true; }
+  if (a==='str-all'){ strAll=!strAll; render(); return true; }
+  return false;
+}
+document.addEventListener('keydown',e=>{ if ((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.sh')){ e.preventDefault(); handleStrengthClick(e); } });
+
 let progTab='week';
 function progTabs(){ return `<div class="subtabs">${[['week','Uge','Week'],['cal','Kalender','Calendar'],['plan','Vægte','Weights'],['str','Styrke','Strength'],['body','Krop','Body']].map(([v,a,b])=>`<button type="button" data-action="prog-tab" data-v="${v}" aria-pressed="${progTab===v}">${L(a,b)}</button>`).join('')}</div>`; }
 
@@ -2108,23 +2209,6 @@ function weeklyBestForExercise(name){
     if (!entries.length) return {week:w, value:null};
     return {week:w, value: Math.max(...entries.map(e=>e1rm(e.r,loadOf(e))))};
   });
-}
-
-function defaultChartSelection(){
-  const names = [...new Set(STATE.log.map(e=>e.ex))];
-  const counts = {};
-  names.forEach(n => { counts[n] = STATE.log.filter(e=>e.ex===n).length; });
-  const squat = names.find(n => n.toLowerCase().includes('squat'));
-  const bench = names.find(n => n.toLowerCase() === 'benchpres' || n.toLowerCase().includes('bænk') || n.toLowerCase().includes('bench'));
-  const picked = [squat, bench].filter(Boolean);
-  if (picked.length < 2){
-    const byCount = [...names].sort((a,b)=>counts[b]-counts[a]);
-    for (const n of byCount){
-      if (picked.length >= 2) break;
-      if (!picked.includes(n)) picked.push(n);
-    }
-  }
-  return picked.slice(0, 3);
 }
 
 function ensureDefaults(state){
@@ -2436,7 +2520,7 @@ function renderSettingsPanel(){
     ${canAddDay ? `<button type="button" class="btn-secondary" data-action="add-day">${t('addDayBtn')}</button>` : ''}
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 6</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 7</p>
   </section>`;
 }
 
@@ -2552,31 +2636,10 @@ function renderBodyweightWidget(){
 }
 
 function renderProgressPanel(){
-  const allNames = allExerciseNames();
-  if (!chartSelection) chartSelection = defaultChartSelection();
-  chartSelection = chartSelection.filter(n => allNames.includes(n));
-  const picker = allNames.map(name => `
-    <label>
-      <input type="checkbox" class="chart-pick-cb" value="${escAttr(name)}" ${chartSelection.includes(name) ? 'checked' : ''}>
-      <span>${name}</span>
-    </label>`).join('');
-  const seriesList = chartSelection.map(name => ({ name, data: weeklyBestForExercise(name) }));
-  const chart = allNames.length ? buildChartSVG(seriesList) : `<p class="empty">${t('noExercisesYet')}</p>`;
-  const legend = seriesList.map((s) => `<span class="legend-item"><span class="legend-dot s${colorSlotFor(s.name)}"></span>${s.name}</span>`).join('');
   return `
   <section class="progress-panel">
     ${progTabs()}
-    ${progTab==='week'?renderWeekTab():progTab==='cal'?renderCalendar()+renderStreakOverview():progTab==='plan'?renderWeightPlan():progTab==='body'?renderBodyweightWidget()+renderMeasures():`${renderGoals()}
-    <h2>${t('strengthHeading')}</h2>
-    <div class="chart-legend">${legend || `<span class="legend-item">${t('pickAtLeastOne')}</span>`}</div>
-    <div class="chart-wrap">${chart}</div>
-    <details class="picker" ${pickerOpen?'open':''}><summary>${t('chooseExercisesHeading')}</summary><div class="chart-picker">${picker}</div></details>
-    <p class="epley-note">${t('epleyNote')}</p>
-    <p class="muted">${L('Stiplet linje: uger hvor du ikke lavede øvelsen.','Dashed line: weeks without that exercise.')}</p>
-    <h2>${t('prsHeading')}</h2>
-    ${renderRecords()}
-    ${renderWeak()}
-`}
+    ${progTab==='week'?renderWeekTab():progTab==='cal'?renderCalendar()+renderStreakOverview():progTab==='plan'?renderWeightPlan():progTab==='body'?renderBodyweightWidget()+renderMeasures():renderStrength()}
   </section>`;
 }
 
@@ -2725,7 +2788,7 @@ function handleChange(e){
 }
 
 function handleClick(e){
-  if (handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn){ currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
   const toggleCsvExportBtn = e.target.closest('[data-action="toggle-csv-export"]');
@@ -2734,13 +2797,6 @@ function handleClick(e){
   if (closeCsvExportBtn){ csvExportVisible = false; render(); return; }
   const copyCsvBtn = e.target.closest('[data-action="copy-csv-text"]');
   if (copyCsvBtn){ copyTextToClipboard(buildCsvText()); return; }
-  const chartCb = e.target.closest('.chart-pick-cb');
-  if (chartCb){
-    pickerOpen = true;
-    chartSelection = Array.from(document.querySelectorAll('.chart-pick-cb:checked')).map(cb=>cb.value);
-    render();
-    return;
-  }
   const editToggle = e.target.closest('[data-action="toggle-edit-program"]');
   if (editToggle){
     const day = editToggle.dataset.day;
