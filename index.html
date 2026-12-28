@@ -727,6 +727,34 @@
   .slist li>b{text-align:right;font:700 1.5rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink-soft)}.slist li>b.up{color:var(--good)}.slist li>b.new{font:500 .95rem/1 "Barlow",sans-serif}
   .spark{width:78px;height:30px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark circle{fill:var(--accent);stroke:none}
   @media(min-width:760px){.shero{margin:0;border-radius:18px;padding:20px 24px}}
+  .pweek{margin:12px 0 0}
+  .pday{border-bottom:1px solid var(--border)}
+  .phead{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:92px;padding:10px 0;text-align:left}
+  .phead b{display:block;font:700 1.6rem/1.1 "Barlow Condensed",sans-serif;margin:1px 0 2px;overflow-wrap:anywhere}
+  .phead small::first-letter{text-transform:uppercase}.phead small{display:block;font-size:.92rem;line-height:1.3;color:var(--ink-soft)}
+  .pcount{font-size:.92rem;color:var(--ink-soft);white-space:nowrap}
+  .pcount::after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .open .pcount::after{transform:rotate(225deg);margin-bottom:-2px}
+  .pmap .map{height:70px}.pmap .map polygon{fill:var(--h0)}.pmap .map .m1{fill:#e2695c}.pmap .map .m2{fill:#e2695c;fill-opacity:.45}
+  .pday.up{background:var(--panel);color:#fff;margin:0 -16px;padding:0 16px;border-color:transparent;--h0:rgba(255,255,255,.2)}
+  .pday.up .phead small,.pday.up .pcount,.pday.up .dayp span:last-child,.pday.up .dayp small{color:#d5e0ff}
+  .pday.up .map .m1{fill:#fff}.pday.up .map .m2{fill:#fff;fill-opacity:.5}
+  .pday.up .dayp>*{border-color:rgba(255,255,255,.22)}.pday.up button:focus-visible{outline-color:#fff}
+  .pday .dayp{border:0;margin:0;padding:0 0 16px}
+  .dayp div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;min-height:52px;border-bottom:1px solid var(--border)}
+  .dayp .pic:empty{background:none}.dayp small{display:block;font-size:.88rem;color:var(--ink-soft)}
+  .pday .dayp .btn-secondary{display:block;text-align:center;margin-top:14px;min-height:48px;padding:0;border:1px solid var(--border);border-radius:10px}
+  .pday.up .dayp .btn-secondary{background:#fff;color:#10286b;border:0}
+  .pacts{display:flex;gap:8px;margin:18px 0 0}.pacts .btn-secondary{min-height:52px;padding:0 8px}
+  .pback{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 2px -6px;padding:0 8px 0 0;color:var(--accent);font-weight:600}
+  .pback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .pask>div{border-bottom:1px solid var(--border)}.pask .opts{margin:0 0 14px}.pask .opts+.opts{margin-top:-6px}
+  .pask>div>button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:52px;padding:6px 0;text-align:left}
+  .pask>div>button span{color:var(--ink-soft)}.pask>div>button b{font-weight:600;text-align:right}
+  .answer>p:first-child{margin:0 0 4px}.answer .go+p{margin:12px 0 0}
+  .page>details.wp{margin-top:0;border-top:0;border-bottom:1px solid var(--border)}.page>details.wp summary{min-height:56px}.page>.answer+details.wp{margin-top:12px}
+  .wp>section{padding-bottom:12px}
+  .pnote{font-size:.92rem;margin-top:24px!important}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1289,10 +1317,8 @@ function handleProgClick(e){
   if (a==='deload-on'){ STATE.settings.deloadWeek=STATE.currentWeek; touch(); render(); toast(L('Denne uge er nu en let uge.','This is now a light week.')); return true; }
   if (a==='deload-off'){ delete STATE.settings.deloadWeek; STATE.settings.deloadSkip=STATE.currentWeek; touch(); render(); return true; }
   if (a==='deload-skip'){ STATE.settings.deloadSkip=STATE.currentWeek; touch(); render(); return true; }
-  if (a==='plan-mode'){ planMode=b.dataset.v; planPick=planMode==='known'?(planPick||recommendId(planner())):null; render(); scrollTo(0,0); return true; }
   return false;
 }
-let planMode='guide';
 
 
 /* ---------- Øvelsesbibliotek ---------- */
@@ -1662,34 +1688,90 @@ function reasons(f,plan,rec){
   if (id!==rec) out.push([L('Er det det bedste valg?','Is it the best choice?'), L(`Ud fra dine svar ville ${L(...PRESETS.find(p=>p.id===rec).n)} passe bedre. Men et program, du har lyst til at følge, slår et perfekt program, du dropper.`,`Based on your answers ${L(...PRESETS.find(p=>p.id===rec).n)} would fit better. But a program you want to follow beats a perfect one you quit.`)]);
   return {list:out,v};
 }
-function knownHtml(f,rec,id,cur){
-  return `<h2>${L('Kendte splits','Known splits')}</h2><p class="muted">${L('Lige nu','Right now')}: ${cur||'–'}</p><div class="choice">${PRESETS.filter(p=>possible(p.id,f)).map(p=>`<button type="button" data-action="plan-pick" data-v="${p.id}" aria-pressed="${p.id===id}"><b>${L(...p.n)}</b>${p.id===rec?` <em>${L('Anbefalet til dig','Recommended for you')}</em>`:''}<small>${L(...p.s)}</small><span class="pat">${p.d.map(d=>L(DAYT[d][0],DAYT[d][1])).join(' · ')}</span></button>`).join('')}</div><div style="height:28px"></div>`;
+/* ---------- Program-fanen: dit program først, skift af program i egne trin ---------- */
+let progView='mine', progDay=null, progAsk=null, addedDay=null;   // mine | new | known | plan
+const weekSorted = p => [...p].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day));
+function openProgram(view){ progView=view; progDay=null; progAsk=null; render(); scrollTo(0,0); }
+/* Tilbage-knappen på telefonen: ét trin tilbage i fanen. false = fanen er helt fremme ved dit program */
+function programBack(){
+  if (currentTab!=='Program') return false;
+  if (editingDay){ toast(L('Gem eller annuller dagen først.','Save or cancel the day first.')); return true; }
+  if (progView==='mine') return false;
+  openProgram(progView==='plan'&&planPick?'known':progView==='new'?'mine':'new'); return true;
 }
+function dayMuscles(d){
+  const xs=d.exercises.map(e=>findLib(e.name)).filter(Boolean), m1=[...new Set(xs.flatMap(x=>x.m1))];
+  return {m1,m2:[...new Set(xs.flatMap(x=>x.m2))].filter(m=>!m1.includes(m))};
+}
+function dayExercise(e){
+  const x=findLib(e.name), n=e.target||1, sub=e.tmp?L('Kun i dag','Today only'):e.ss?`${L('Supersæt med','Superset with')} ${escHtml(e.ss)}`:'';
+  const inner=`${picHtml(x)}<span>${escHtml(e.name)}${sub?`<small>${sub}</small>`:''}</span><span>${e.sets||3} × ${n}–${n+STATE.settings.rangeWidth}</span>`;
+  return x?`<button type="button" data-action="show-ex" data-name="${escAttr(x.n)}">${inner}</button>`:`<div>${inner}</div>`;
+}
+function dayRows(program, own){
+  const next=own?defaultTabForToday():null;
+  return `<div class="pweek">${weekSorted(program).map(d=>{
+    const open=progDay===d.day, up=own && d.day===next && !isLogged(d.day), n=d.exercises.length;
+    return `<div class="pday ${open?'open':''} ${up?'up':''}"><button type="button" class="phead" data-action="prog-day" data-day="${d.day}" aria-expanded="${open}">
+      <span class="pmap">${bodySvg(dayMuscles(d),2)}</span>
+      <span><small>${dayLabel(d.day)}${up?`, ${planned(d.day)===todayISO()?L('i dag','today'):L('næste træning','next session')}`:''}</small><b>${escHtml(d.title)||t('dayFallback')}</b><small>${escHtml(d.subtitle||'')}</small></span>
+      <span class="pcount">${n} ${n===1?L('øvelse','exercise'):L('øvelser','exercises')}</span></button>
+      ${open?`<div class="dayp">${d.exercises.map(dayExercise).join('')}${own?`<button type="button" class="btn-secondary" data-action="toggle-edit-program" data-day="${d.day}">${L('Ret dagen','Edit day')}</button>`:''}</div>`:''}</div>`; }).join('')}</div>`;
+}
+const progTop = (title,back) => `<button type="button" class="pback" data-action="prog-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${back}</button><h2>${title}</h2>`;
 function renderProgram(){
-  const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec;
-  const o=(k,opts)=>`<div class="opts">${opts.map(([v,a,b])=>`<button type="button" data-action="plan-set" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===String(v)}">${L(a,b)}</button>`).join('')}</div>`;
-  const cur=[...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day)).map(d=>escHtml(d.title)).join(', ');
-  const known=planMode==='known';
-  const seg=`<div class="seg">${[['guide','Find det bedste til mig','Find the best for me'],['known','Vælg et kendt split','Pick a known split']].map(([v,a,b])=>`<button type="button" data-action="plan-mode" data-v="${v}" aria-pressed="${planMode===v}">${L(a,b)}</button>`).join('')}</div>`;
-  const form=seg+(known?knownHtml(f,rec,id,cur):'')+`<h2>${known?L('Tilpas det til dig','Fit it to you'):L('Find dit program','Find your program')}</h2>${known?'':`<p class="muted">${L('Lige nu','Right now')}: ${cur||'–'}</p>`}
-    <p class="q">${L('Hvad vil du helst?','What do you want most?')}</p>${o('goal',[['muscle','Større muskler','Bigger muscles'],['strength','Mere styrke','More strength'],['health','Sund og i form','Healthy and fit']])}
-    <p class="q">${L('Hvilke dage kan du træne?','Which days can you train?')}</p><div class="opts wd">${ALL_WEEKDAYS.map(d=>`<button type="button" data-action="plan-day" data-v="${d}" aria-pressed="${f.days.includes(d)}" aria-label="${dayLabel(d)}">${dayLabel(d).slice(0,3)}</button>`).join('')}</div>
-    <p class="q">${L('Hvor lang tid har du pr. gang?','How long do you have each time?')}</p>${o('min',[[30,'30 min','30 min'],[45,'45 min','45 min'],[60,'60 min','60 min'],[75,'75 min','75 min'],[90,'90 min','90 min']])}
-    <p class="q">${L('Hvor erfaren er du?','How experienced are you?')}</p>${o('exp',[['new','Under et halvt år','Under six months'],['some','Et halvt til to år','Six months to two years'],['adv','Over to år','Over two years']])}
-    <p class="q">${L('Hvad har du at træne med?','What do you have to train with?')}</p>${o('eq',[['gym','Fitnesscenter','Gym'],['home','Håndvægte og bænk','Dumbbells and bench'],['bw','Kun kroppen','Just bodyweight']])}${f.eq!=='gym'?`<div class="opts"><button type="button" data-action="plan-bar" aria-pressed="${f.bar}">${L('Jeg har også en trækstang og dipsbarre','I also have a pull-up and dip bar')}</button></div>`:''}
-    <p class="q">${L('Er der noget, du vil undgå?','Anything you want to avoid?')}</p><div class="opts">${[['knee','Dybe knæbøj','Deep knee bends'],['over','Pres over hovedet','Overhead pressing'],['back','Tung belastning af lænden','Heavy lower back load']].map(([v,a,b])=>`<button type="button" data-action="plan-avoid" data-v="${v}" aria-pressed="${f.avoid.includes(v)}">${L(a,b)}</button>`).join('')}</div>
-    <p class="muted">${L('Har du smerter, en skade, en sygdom eller er du gravid, så tal med en læge eller fysioterapeut, før du vælger program.','If you have pain, an injury or illness, or are pregnant, talk to a doctor or physio before choosing a program.')}</p>`;
-  const old=(STATE.savedPrograms||[]);
-  const saved=old.length?`<h3>${L('Tidligere programmer','Earlier programs')}</h3><div class="choice">${old.map((p,i)=>`<button type="button" data-action="restore-program" data-idx="${i}"><b>${escHtml(p.name)}</b><small>${L('Gemt','Saved')} ${escHtml(p.date)}. ${L('Tryk for at skifte tilbage.','Tap to switch back.')}</small></button>`).join('')}</div>`:'';
-  if (!f.days.length) return `<section class="page">${form}<p class="q">${L('Vælg mindst én dag for at få et forslag.','Choose at least one day to get a suggestion.')}</p>${saved}</section>`;
-  const plan=buildPlan(id,f), why=reasons(f,plan,rec);
-  return `<section class="page">${form}
-    <div class="answer"><h3>${L(...plan.pre.n)}</h3><p class="big">${id===rec?L('Det passer bedst til dine svar.','This fits your answers best.'):L('Dit eget valg.','Your own pick.')} ${L(...plan.pre.s)}</p><p>${plan.program.map(d=>`${dayLabel(d.day)}: ${escHtml(d.title)}`).join('<br>')}</p>
-    <button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p style="margin:10px 0 0">${L('Din log og dine rekorder bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and records stay. Your current program is saved so you can switch back.')}</p></div>
-    <h3>${L('Hvorfor','Why')}</h3><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>
-    <h3>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</h3>${volumeHtml(why.v)}
-    <h3>${L('Dagene','The days')}</h3>${plan.program.map(d=>`<div class="dayp"><b>${dayLabel(d.day)}: ${escHtml(d.title)}</b>${d.exercises.map(e=>`<button type="button" data-action="show-ex" data-name="${escAttr(findLib(e.name).n)}">${picHtml(findLib(e.name))}<span>${escHtml(e.name)}</span><span>${e.sets} × ${e.target}–${e.target+STATE.settings.rangeWidth}</span></button>`).join('')}</div>`).join('')}
-    ${saved}</section>`;
+  const day=editingDay && STATE.program.find(d=>d.day===editingDay);
+  if (day) return renderDayPanelEdit(day);
+  if (progView==='new') return `<section class="page">${newProgram()}</section>`;
+  if (progView==='known') return `<section class="page">${knownSplits()}</section>`;
+  if (progView==='plan') return `<section class="page">${planPage()}</section>`;
+  const n=STATE.program.length;
+  return `<section class="page"><h2>${L('Dit program','Your program')}</h2>
+    ${n?dayRows(STATE.program,true):`<p class="muted">${L('Du har ikke noget program endnu. Få et forslag, eller lav dine egne dage.','You have no program yet. Get a suggestion or create your own days.')}</p>`}
+    <div class="pacts">${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button></div></section>`;
+}
+/* Skift program: ét svar pr. linje, tryk for at ændre */
+function newProgram(){
+  const f=planner(), opt=(k,opts)=>({opts,now:(opts.find(o=>String(o[0])===String(f[k]))||[])[1]||'',html:`<div class="opts">${opts.map(([v,l])=>`<button type="button" data-action="plan-set" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===String(v)}">${l}</button>`).join('')}</div>`});
+  const goal=opt('goal',[['muscle',L('Større muskler','Bigger muscles')],['strength',L('Mere styrke','More strength')],['health',L('Sund og i form','Healthy and fit')]]);
+  const min=opt('min',[30,45,60,75,90].map(v=>[v,v+' min']));
+  const exp=opt('exp',[['new',L('Under et halvt år','Under six months')],['some',L('Et halvt til to år','Six months to two years')],['adv',L('Over to år','Over two years')]]);
+  const eq=opt('eq',[['gym',L('Fitnesscenter','Gym')],['home',L('Håndvægte og bænk','Dumbbells and bench')],['bw',L('Kun kroppen','Just bodyweight')]]);
+  if (f.eq!=='gym') eq.html+=`<div class="opts"><button type="button" data-action="plan-bar" aria-pressed="${f.bar}">${L('Jeg har også en trækstang og dipsbarre','I also have a pull-up and dip bar')}</button></div>`;
+  const av=[['knee',L('Dybe knæbøj','Deep knee bends')],['over',L('Pres over hovedet','Overhead pressing')],['back',L('Tung belastning af lænden','Heavy lower back load')]];
+  const days=ALL_WEEKDAYS.filter(d=>f.days.includes(d)).map(d=>dayLabel(d).slice(0,3)).join(', ');
+  const q=[['goal',L('Mål','Goal'),goal.now,goal.html],
+    ['days',L('Dage','Days'),days||L('Vælg mindst én','Choose at least one'),`<div class="opts wd">${ALL_WEEKDAYS.map(d=>`<button type="button" data-action="plan-day" data-v="${d}" aria-pressed="${f.days.includes(d)}" aria-label="${dayLabel(d)}">${dayLabel(d).slice(0,3)}</button>`).join('')}</div>`],
+    ['min',L('Tid pr. gang','Time per session'),min.now,min.html],['exp',L('Erfaring','Experience'),exp.now,exp.html],['eq',L('Udstyr','Equipment'),eq.now,eq.html],
+    ['avoid',L('Undgå','Avoid'),av.filter(a=>f.avoid.includes(a[0])).map(a=>a[1]).join(', ')||L('Ingenting','Nothing'),`<div class="opts">${av.map(([v,l])=>`<button type="button" data-action="plan-avoid" data-v="${v}" aria-pressed="${f.avoid.includes(v)}">${l}</button>`).join('')}</div>`]];
+  const pre=f.days.length?PRESETS.find(p=>p.id===recommendId(f)):null, old=STATE.savedPrograms||[];
+  return `${progTop(L('Skift program','Change program'),L('Dit program','Your program'))}
+    <div class="pask">${q.map(([k,l,now,html])=>`<div><button type="button" data-action="prog-ask" data-v="${k}" aria-expanded="${progAsk===k}"><span>${l}</span><b>${now}</b></button>${progAsk===k?html:''}</div>`).join('')}</div>
+    ${pre?`<div class="answer"><p>${L('Det passer bedst til dine svar','The best fit for your answers')}</p><h3>${L(...pre.n)}</h3><p class="big">${L(...pre.s)}</p><button type="button" class="go" data-action="prog-go" data-v="plan">${L('Se programmet','See the program')}</button></div>`:''}
+    <div class="pacts"><button type="button" class="btn-secondary" data-action="prog-go" data-v="known">${L('Vælg selv et kendt split','Pick a known split yourself')}</button></div>
+    ${old.length?`<h3>${L('Tidligere programmer','Earlier programs')}</h3><div class="choice">${old.map((p,i)=>`<button type="button" data-action="restore-program" data-idx="${i}"><b>${escHtml(p.name)}</b><small>${L('Gemt','Saved')} ${escHtml(p.date)}. ${L('Tryk for at skifte tilbage.','Tap to switch back.')}</small></button>`).join('')}</div>`:''}
+    <p class="muted pnote">${L('Har du smerter, en skade, en sygdom eller er du gravid, så tal med en læge eller fysioterapeut, før du vælger program.','If you have pain, an injury or illness, or are pregnant, talk to a doctor or physio before choosing a program.')}</p>`;
+}
+function knownSplits(){
+  const f=planner(), rec=recommendId(f);
+  return `${progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))}<div class="choice">${PRESETS.filter(p=>possible(p.id,f)).map(p=>`<button type="button" data-action="plan-pick" data-v="${p.id}"><b>${L(...p.n)}</b>${p.id===rec?` <em>${L('Anbefalet til dig','Recommended for you')}</em>`:''}<small>${L(...p.s)}</small></button>`).join('')}</div>`;
+}
+function planPage(){
+  const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
+  return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>
+    ${dayRows(plan.program,false)}
+    <div class="answer"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p>${L('Din log og dine rekorder bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and records stay. Your current program is saved so you can switch back.')}</p></div>
+    <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
+    <details class="wp"><summary><b>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</b></summary><section>${volumeHtml(why.v)}</section></details>`;
+}
+function handleProgramClick(e){
+  const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
+  if (a==='prog-day'){ progDay=progDay===b.dataset.day?null:b.dataset.day; render(); return true; }
+  if (a==='prog-ask'){ progAsk=progAsk===v?null:v; render(); return true; }
+  if (a==='prog-back'){ programBack(); return true; }
+  if (a==='prog-go'){ planPick=null; openProgram(v); return true; }
+  if (a==='plan-pick'){ planPick=v; openProgram('plan'); return true; }
+  return false;
 }
 function archiveProgram(){
   if (!STATE.program.length) return;
@@ -1697,7 +1779,7 @@ function archiveProgram(){
   const name=[...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day)).map(d=>d.title).join(', ');
   STATE.savedPrograms=[{name,date:todayISO(),program:JSON.parse(JSON.stringify(STATE.program))},...(STATE.savedPrograms||[])].slice(0,8);
 }
-function afterSwitch(msg){ planPick=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; STATE.week={n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
+function afterSwitch(msg){ planPick=null; progView='mine'; progDay=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; STATE.week={n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
 
 /* ---------- Kropsvægt på ugens første træningsdag ---------- */
 function bwCard(d){
@@ -1724,11 +1806,10 @@ function handlePlanClick(e){
   }
   if (a==='pick-from-lib'){ syncDraftFromDOM(); syncNoteDraftFromDOM(); pickSheet(); return true; }
   if (a==='pick-ex'){ const en=newEntry(x); editDraft.push(en); noteBig(x,en.name); sheet.close(); render(); toast(L(`${x.n} er tilføjet. Husk at gemme dagen.`,`${x.n} added. Remember to save the day.`)); return true; }
-  if (a==='plan-set'){ f[b.dataset.k]=b.dataset.k==='min'?Number(b.dataset.v):b.dataset.v; if (planMode==='guide') planPick=null; touch(); render(); return true; }
-  if (a==='plan-day'){ const v=b.dataset.v; f.days=f.days.includes(v)?f.days.filter(y=>y!==v):[...f.days,v]; if (planMode==='guide') planPick=null; touch(); render(); return true; }
+  if (a==='plan-set'){ f[b.dataset.k]=b.dataset.k==='min'?Number(b.dataset.v):b.dataset.v; planPick=null; if (b.dataset.k!=='eq'||f.eq==='gym') progAsk=null; touch(); render(); return true; }
+  if (a==='plan-day'){ const v=b.dataset.v; f.days=f.days.includes(v)?f.days.filter(y=>y!==v):[...f.days,v]; planPick=null; touch(); render(); return true; }
   if (a==='plan-avoid'){ planPick=null; const v=b.dataset.v; f.avoid=f.avoid.includes(v)?f.avoid.filter(y=>y!==v):[...f.avoid,v]; touch(); render(); return true; }
   if (a==='plan-bar'){ planPick=null; f.bar=!f.bar; touch(); render(); return true; }
-  if (a==='plan-pick'){ planPick=b.dataset.v; render(); document.querySelector('.answer').scrollIntoView(); return true; }
   if (a==='use-plan'){ const p=buildPlan(planPick&&possible(planPick,f)?planPick:recommendId(f),f); archiveProgram(); STATE.program=p.program; STATE.settings.restMode='auto'; p.program.forEach(d=>d.exercises.forEach(en=>noteBig(findLib(en.name),en.name))); afterSwitch(L('Dit nye program er klar.','Your new program is ready.')); return true; }
   if (a==='restore-program'){ const [p]=STATE.savedPrograms.splice(Number(b.dataset.idx),1); archiveProgram(); STATE.program=p.program; afterSwitch(L('Dit tidligere program er tilbage.','Your earlier program is back.')); return true; }
   if (a==='skip-bw'){ STATE.settings.bwSkip=STATE.currentWeek; touch(); render(); return true; }
@@ -2418,7 +2499,6 @@ function renderLogBody(){
 }
 
 function renderSettingsPanel(){
-  const canAddDay = STATE.program.length < ALL_WEEKDAYS.length;
   const theme = STATE.settings.theme || 'system';
   const themeToggle = ['system','light','dark'].map(th => `
     <button type="button" class="${theme===th ? 'active' : ''}" data-action="set-theme" data-theme-value="${th}">${th==='system'?t('themeSystem'):(th==='light'?t('themeLight'):t('themeDark'))}</button>`).join('');
@@ -2515,12 +2595,8 @@ function renderSettingsPanel(){
     <p class="lede-small">${t('logEditLede')}</p>
     ${logEditorHtml}
 
-    <h2 class="settings-subhead">${t('trainingDaysHeading')}</h2>
-    <p class="lede-small">${t('trainingDaysLede', canAddDay)}</p>
-    ${canAddDay ? `<button type="button" class="btn-secondary" data-action="add-day">${t('addDayBtn')}</button>` : ''}
-
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 7</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 8</p>
   </section>`;
 }
 
@@ -2788,9 +2864,9 @@ function handleChange(e){
 }
 
 function handleClick(e){
-  if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
-  if (tabBtn){ currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
+  if (tabBtn){ progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
   const toggleCsvExportBtn = e.target.closest('[data-action="toggle-csv-export"]');
   if (toggleCsvExportBtn){ csvExportVisible = !csvExportVisible; render(); return; }
   const closeCsvExportBtn = e.target.closest('[data-action="close-csv-export"]');
@@ -2804,7 +2880,7 @@ function handleClick(e){
     editingDay = day;
     editDraft = JSON.parse(JSON.stringify(dayObj.exercises));
     noteDraft = JSON.parse(JSON.stringify(dayObj.notes || []));
-    render();
+    render(); if (currentTab==='Program') scrollTo(0,0);
     return;
   }
   const addRowBtn = e.target.closest('[data-action="add-exercise-row"]');
@@ -2839,6 +2915,8 @@ function handleClick(e){
   }
   const cancelEditBtn = e.target.closest('[data-action="cancel-edit-program"]');
   if (cancelEditBtn){
+    if (addedDay===editingDay) STATE.program = STATE.program.filter(d=>d.day!==addedDay || d.exercises.length);
+    addedDay = null;
     editingDay = null; editDraft = null; noteDraft = null;
     render();
     return;
@@ -2879,7 +2957,8 @@ function handleClick(e){
     dayObj.exercises = cleaned;
     STATE.updatedAt = new Date().toISOString();
     editingDay = null; editDraft = null; noteDraft = null; focus.day = null;
-    currentTab = newWeekday;
+    addedDay = null;
+    if (currentTab==='Program') progDay = newWeekday; else currentTab = newWeekday;
     render();
     toast(t('dayUpdated', dayDisplayName(newWeekday), cleaned.length));
     persistAsync();
@@ -2894,8 +2973,8 @@ function handleClick(e){
     editingDay = nextDay;
     editDraft = [];
     noteDraft = [];
-    currentTab = nextDay;
-    render();
+    addedDay = nextDay;
+    render(); scrollTo(0,0);
     return;
   }
   const deleteDayBtn = e.target.closest('[data-action="delete-day"]');
@@ -2909,7 +2988,7 @@ function handleClick(e){
       STATE.program = STATE.program.filter(d=>d.day!==day);
       STATE.updatedAt = new Date().toISOString();
       editingDay = null; editDraft = null; noteDraft = null; dayDeleteConfirming = null;
-      currentTab = defaultTabForToday();
+      addedDay = null; progDay = null; if (currentTab!=='Program') currentTab = defaultTabForToday();
       render();
       toast(t('dayDeleted', dayLabel(day)));
       persistAsync();

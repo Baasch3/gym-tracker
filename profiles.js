@@ -153,6 +153,7 @@
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
     if (sheet.open){ sheet.close(); return true; }
+    if (programBack()) return true;
     if (PAGES.includes(currentTab)){ currentTab=(lastDay&&STATE.program.some(d=>d.day===lastDay))?lastDay:defaultTabForToday(); render(); scrollTo(0,0); return PAGES.includes(currentTab)?false:true; }
     return false;
   };
