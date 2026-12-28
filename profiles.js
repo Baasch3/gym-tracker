@@ -99,6 +99,8 @@
     },
     del(){ if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
       return `<h2 class="settings-subhead">${T('Slet profil','Delete profile')}</h2><p class="lede-small">${T('Sletter profilen og hele dens log fra telefonen. Det kan ikke fortrydes.','Deletes the profile and its whole log from this phone. This cannot be undone.')}</p><button type="button" class="btn-danger-ghost" data-app="del">${T('Slet','Delete')} ${esc(me.name)}</button>`; },
+    /* Kun app 1.3 og nyere kan selv lede efter nyt og skifte uden genstart. */
+    update(){ return !N.checkUpdate?'':`<div class="opts"><button type="button" data-app="update">${N.updateReady()?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates')}</button></div>`; },
     logout(){ N.setSession(''); N.remove('last'); location.reload(); }
   };
   document.addEventListener('click',e=>{
@@ -109,6 +111,7 @@
     if (a==='open') N.openBackup();
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
     if (a==='sync') C.now();
+    if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; b.textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
     if (['link-new','link-old','again','drop','erase','code'].includes(a)&&(a!=='code'||me.uid)){
       const pw=(id,l,ac)=>field(id,l,'password',ac), cur=pw('x-old',T('Din adgangskode','Your password'),'current-password'), em=field('x-m',T('E-mail','Email'),'email','username');
       const two=pw('x-1',T('Ny adgangskode, mindst 8 tegn','New password, at least 8 characters'),'new-password')+pw('x-2',T('Gentag adgangskoden','Repeat the password'),'new-password');
@@ -148,6 +151,12 @@
     if (!me) return;
     try { const p=JSON.parse(raw.replace(/</g,'‹')); if (!p||!Array.isArray(p.program)||!Array.isArray(p.log)||!p.settings) throw 0; importPending={parsed:p}; currentTab='Indstillinger'; render(); const c=$('.import-confirm'); if (c) c.scrollIntoView({block:'center'}); }
     catch(e){ toast(t('invalidBackupFile')); }
+  };
+  let asked=false;
+  window.updateState=s=>{
+    const b=$('[data-app="update"]'), mine=asked; asked=false; if (b) b.textContent=s==='ready'?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates');
+    if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere, Indstillinger.','New version ready. Switch to it under More, Settings.'));
+    else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));
   };
   window.appSaved=ok=>{ if (me) toast(ok?T('Backup-filen er gemt.','Backup file saved.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
