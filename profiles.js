@@ -1,6 +1,6 @@
 /* Profiler i appen. Hver profil har sin egen log i telefonens lager, låst med en kode. */
 (function(){
-  const N=window.Native, C=window.Cloud||null, $=(q,r)=>(r||document).querySelector(q), en=()=>{ try { return N.lang()==='en'; } catch(e){ return false; } };
+  const N=window.Native, C=window.Cloud||null, $=(q,r)=>(r||document).querySelector(q), en=()=>{ try { if (me&&STATE&&STATE.settings&&STATE.settings.language) return STATE.settings.language==='en'; } catch(e){} try { return N.lang()==='en'; } catch(e){ return false; } };   // i appen gælder det sprog, man har valgt
   const T=(a,b)=>en()?b:a, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const readP=()=>{ try { return JSON.parse(N.load('profiles')||'[]'); } catch(e){ return []; } }, writeP=p=>N.save('profiles',JSON.stringify(p));
   let me=null, box=null, tries=0, lockUntil=0;
@@ -130,7 +130,7 @@
     /* Før upload: vis, hvad der er i kopien, og hvad der er i appen nu */
     askReset(){
       if (demo) return; const n=STATE.log.length;
-      openSheet(T('Slet hele din log?','Delete your whole log?'),`<p>${T(`Alle ${n} sæt, dine 1-rep PR\'er og din kropsvægt bliver slettet${me.uid?', også på din konto og dine andre telefoner':''}. Det kan ikke fortrydes.`,`All ${n} sets, your 1-rep PRs and your bodyweight will be deleted${me.uid?', also in your account and on your other phones':''}. This cannot be undone.`)}</p><p>${T('Dit program bliver. Vil du gemme loggen først, så tryk på Download data.','Your program stays. To save your log first, tap Download data.')}</p><div class="dbtns ask"><button type="button" class="keep" data-app="reset-no" autofocus>${T('Behold min log','Keep my log')}</button><button type="button" class="kill" data-app="reset-yes">${T('Slet hele loggen','Delete whole log')}</button></div>`);
+      openSheet(T('Slet hele din log?','Delete your whole log?'),`<p>${T(`Alle ${n} sæt, dine 1-rep PR\'er og din kropsvægt bliver slettet${me.uid?', også på din konto og dine andre telefoner':''}. Det kan ikke fortrydes.`,`All ${n} sets, your 1-rep PRs and your bodyweight will be deleted${me.uid?', also in your account and on your other phones':''}. This cannot be undone.`)}</p><p>${T('Dit program, dine mål, dine kropsmål og dine noter bliver. Vil du gemme loggen først, så tryk på Download data.','Your program, goals, body measurements and notes stay. To save your log first, tap Download data.')}</p><div class="dbtns ask"><button type="button" class="keep" data-app="reset-no" autofocus>${T('Behold min log','Keep my log')}</button><button type="button" class="kill" data-app="reset-yes">${T('Slet hele loggen','Delete whole log')}</button></div>`);
     },
     compare(p){
       const info=s=>{ const L=s.log||[], d=L.map(e=>e.date||'').sort().pop(); return `${L.length} ${T('sæt','sets')}${d?`, ${T('senest','latest')} ${new Date(d+'T12:00').toLocaleDateString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',year:'numeric'})}`:''}`; };
@@ -197,20 +197,20 @@
   });
   window.onBackupFile=raw=>{
     if (!me||demo) return;
-    try { const p=JSON.parse(raw.replace(/</g,'‹')); if (!p||!Array.isArray(p.program)||!Array.isArray(p.log)||!p.settings) throw 0; importPending={parsed:p}; currentTab='Indstillinger'; render(); const c=$('.import-confirm'); if (c) c.scrollIntoView({block:'center'}); }
+    try { const c0=cleanBackup(JSON.parse(raw.replace(/</g,'‹'))); if (!c0) throw 0; importPending={parsed:c0.p,lost:c0.lost}; currentTab='Indstillinger'; render(); const c=$('.import-confirm'); if (c) c.scrollIntoView({block:'center'}); }
     catch(e){ toast(t('invalidBackupFile')); }
   };
   let asked=false;
   window.updateState=s=>{
     const b=$('[data-app="update"]'), mine=asked; asked=false; if (b) b.textContent=s==='ready'?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates');
-    if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere, Indstillinger.','New version ready. Switch to it under More, Settings.'));
+    if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere.','New version ready. Switch to it under More.'));
     else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));
   };
   window.appSaved=ok=>{ if (me) toast(ok?T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
     if (swapBack()) return true;
-    if (sheet.open){ sheet.close(); return true; }
+    if (sheet.open){ closeSheet(); return true; }
     if (programBack()) return true;
     if (PAGES.includes(currentTab)){ currentTab=(lastDay&&STATE.program.some(d=>d.day===lastDay))?lastDay:defaultTabForToday(); render(); scrollTo(0,0); return PAGES.includes(currentTab)?false:true; }
     return false;
