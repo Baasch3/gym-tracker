@@ -771,9 +771,9 @@ const STRINGS = {
     colExercise: 'Øvelse', colWeekN: w => `Uge ${w}`, colSets: 'Sæt',
     logLedeSmall: 'Din fulde log, uge for uge.', exportLogBtn: 'Eksportér log (CSV)',
     logEmpty: 'Ingen log endnu.', setsCountLabel: n => `${n} sæt`, colDay: 'Dag', colVolume: 'Volumen',
-    settingsEyebrow: 'Indstillinger', dataHeading: 'Data',
+    settingsEyebrow: 'Indstillinger', dataHeading: 'Nulstil',
     exportBackupBtn: 'Download fuld backup (JSON)', importBackupBtn: 'Gendan fra backup…',
-    importConfirmTitle: 'Klar til at gendanne fra den indsatte backup.',
+    importConfirmTitle: 'Klar til at gendanne fra backuppen.',
     importConfirmBody: 'Dette overskriver ALT nuværende data (program, log, indstillinger, kropsvægt) med indholdet af filen.',
     confirmImportBtn: 'Gendan nu',
     resetConfirm: 'Sikker? Tryk igen for at nulstille alt (log + uge)', resetBtn: 'Nulstil alt (fjern testdata)',
@@ -872,9 +872,9 @@ const STRINGS = {
     colExercise: 'Exercise', colWeekN: w => `Week ${w}`, colSets: 'Sets',
     logLedeSmall: 'Your full log, week by week.', exportLogBtn: 'Export log (CSV)',
     logEmpty: 'No log yet.', setsCountLabel: n => `${n} sets`, colDay: 'Day', colVolume: 'Volume',
-    settingsEyebrow: 'Settings', dataHeading: 'Data',
+    settingsEyebrow: 'Settings', dataHeading: 'Reset',
     exportBackupBtn: 'Download full backup (JSON)', importBackupBtn: 'Restore from backup…',
-    importConfirmTitle: 'Ready to restore from the pasted backup.',
+    importConfirmTitle: 'Ready to restore from the backup.',
     importConfirmBody: 'This overwrites ALL current data (program, log, settings, bodyweight) with the contents of the file.',
     confirmImportBtn: 'Restore now',
     resetConfirm: 'Sure? Tap again to reset everything (log + week)', resetBtn: 'Reset everything (clear test data)',
@@ -1264,16 +1264,6 @@ function deloadCard(){
 function renderWeightPlan(){
   const rows=planRows();
   return `<h2>${L('Din vægtplan','Your weight plan')}</h2><p class="muted">${L('Det skal du løfte næste gang, og det skal der til for at gå op.','What to lift next time, and what it takes to go up.')}</p>${rows.map(({d,ex})=>`<details class="wp" ${d.day===(rows.some(x=>x.d.day===lastDay)?lastDay:defaultTabForToday())?'open':''}><summary><b>${escHtml(dayDisplayName(d.day))}: ${escHtml(d.title)}</b>${ex.some(x=>x.s.trend==='up')?`<em>↑ ${ex.filter(x=>x.s.trend==='up').length}</em>`:''}</summary>${ex.map(({ex,s})=>`<div><span>${histBtn(ex.name)}${s.status==='new'?'':`<small>${s.detail}</small>`}</span><span class="k">${s.weight==null?'–':kgText(ex.name,s.weight)}<small class="b-${s.trend}">${s.trend==='up'?'↑ ':s.trend==='down'?'↓ ':''}${L(...STATUS[s.status])}</small></span></div>`).join('')}</details>`).join('')}${isDeload()?'':`<button type="button" class="link-btn" data-action="deload-on">${L('Gør denne uge til en let uge','Make this a light week')}</button>`}`;
-}
-function rulesHtml(){
-  const w=STATE.settings.rangeWidth, r=[
-    [L('Flere reps først','Reps first'),L(`Du får én rep mere at gå efter hver gang, til alle sæt når toppen af målet (+${w}).`,`You aim for one more rep each time until every set hits the top of the goal (+${w}).`)],
-    [L('Så op i vægt','Then more weight'),L('Når alle sæt når toppen, eller du har 3+ reps tilbage i sidste sæt.','When every set hits the top, or you have 3+ reps left on the last set.')],
-    [L('Små vægte','Light weights'),L('Er næste hop over 10 %, skal du tage to reps mere først. Det gælder fx lateral raise.','If the next jump is over 10%, get two more reps first. Lateral raises, for example.')],
-    [L('Lidt ned','Drop a bit'),L('Rammer du under målet to gange i træk, går du cirka 7 % ned.','Miss the goal twice in a row and you drop about 7%.')],
-    [L('Gået i stå','Stalled'),L('Ingen fremgang i tre træninger giver 10 % ned og flere reps.','No progress in three sessions means 10% down and more reps.')],
-    [L('Efter pause','After a break'),L('Tre uger eller mere uden øvelsen giver 10 % ned.','Three weeks or more without the exercise means 10% down.')]];
-  return `<div class="info-box">${r.map(([a,b])=>`<p><strong>${a}:</strong> ${b}</p>`).join('')}<p>${L('Både flere reps og mere vægt giver muskelvækst','Both more reps and more weight build muscle')} (<a href="https://peerj.com/articles/14142">Plotkin 2022</a>). ${L('Procenterne er tommelfingerregler.','The percentages are rules of thumb.')}</p></div>`;
 }
 function handleProgClick(e){
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action;
@@ -2079,7 +2069,11 @@ function fmtNum(v){
 function fmtKg(v){ return fmtNum(v); }
 
 function isCompound(name){
-  return (STATE.settings.compoundExercises || []).includes(name);
+  if ((STATE.settings.compoundExercises || []).includes(name)) return true;
+  const x=findLib(name);
+  if (x) return x.eq==='bar' && ['hpress','squat','hinge','thrust'].includes(x.p);
+  const n=String(name||'').toLowerCase();
+  return /squat|bench ?press?|bænkpres|dødløft|deadlift|hip ?thrust/.test(n) && !/single|split|et ben|étbens|dumbbell|håndvægt|\bdb\b|goblet|kettlebell|kropsvægt|bodyweight|smith|maskine|machine|incline|skrå|close|smal/.test(n);
 }
 
 function allExerciseNames(){
@@ -2340,13 +2334,6 @@ function renderLogBody(){
 }
 
 function renderSettingsPanel(){
-  const names = allExerciseNames();
-  const compoundSet = new Set(STATE.settings.compoundExercises || []);
-  const compoundRows = names.map(n => `
-    <label class="compound-row">
-      <input type="checkbox" class="compound-cb" value="${escAttr(n)}" ${compoundSet.has(n) ? 'checked' : ''}>
-      <span>${n}</span>
-    </label>`).join('');
   const canAddDay = STATE.program.length < ALL_WEEKDAYS.length;
   const theme = STATE.settings.theme || 'system';
   const themeToggle = ['system','light','dark'].map(th => `
@@ -2402,29 +2389,6 @@ function renderSettingsPanel(){
   return `
   <section class="settings-panel">
     ${Profiles.html()}
-    <h2 class="settings-subhead">${t('dataHeading')}</h2>
-    <div class="backup-row">
-      <button type="button" class="btn-secondary" data-action="toggle-backup-export">${t('exportBackupBtn')}</button>
-      <button type="button" class="btn-secondary" data-action="toggle-backup-import">${t('importBackupBtn')}</button>
-    </div>
-    ${backupExportVisible ? `
-    <div class="copy-box">
-      <p class="edit-note">${t('copyBoxNote')}</p>
-      <textarea class="copy-textarea" readonly rows="6">${escHtml(JSON.stringify(STATE, null, 2))}</textarea>
-      <div class="edit-actions">
-        <button type="button" class="btn-secondary" data-action="copy-backup-text">${t('copyBtn')}</button>
-        <button type="button" class="btn-secondary" data-action="close-backup-export">${t('closeBtn')}</button>
-      </div>
-    </div>` : ''}
-    ${backupImportVisible ? `
-    <div class="copy-box">
-      <p class="edit-note">${t('pasteBoxNote')}</p>
-      <textarea class="paste-textarea" rows="6" placeholder="${escAttr(t('pasteBackupPlaceholder'))}"></textarea>
-      <div class="edit-actions">
-        <button type="button" class="btn-secondary" data-action="cancel-backup-import">${t('cancelBtn')}</button>
-        <button type="button" class="btn-primary" data-action="load-pasted-backup">${t('loadPastedBtn')}</button>
-      </div>
-    </div>` : ''}
     ${importPending ? `
     <div class="import-confirm">
       <p><strong>${t('importConfirmTitle')}</strong> ${t('importConfirmBody')}</p>
@@ -2433,6 +2397,7 @@ function renderSettingsPanel(){
         <button type="button" class="btn-primary" data-action="confirm-import">${t('confirmImportBtn')}</button>
       </div>
     </div>` : ''}
+    <h2 class="settings-subhead">${t('dataHeading')}</h2>
     <button type="button" class="btn-danger-ghost ${resetConfirming ? 'confirming' : ''}" data-action="reset-all">${resetConfirming ? t('resetConfirm') : t('resetBtn')}</button>
 
     <h2 class="settings-subhead">${t('appearanceHeading')}</h2>
@@ -2446,15 +2411,11 @@ function renderSettingsPanel(){
     <div class="seg-toggle"><button type="button" class="${STATE.settings.restMode!=='fixed'?'active':''}" data-action="rest-auto">Auto</button>${[60,90,120,180].map(x=>`<button type="button" class="${STATE.settings.restMode==='fixed'&&STATE.settings.restSecs===x?'active':''}" data-action="set-rest" data-secs="${x}">${x} s</button>`).join('')}</div>
 
     <h2 class="settings-subhead">${t('weightSuggestionHeading')}</h2>
-    ${rulesHtml()}
-    <p class="lede-small">${t('weightSuggestionLede')}</p>
     <div class="settings-form" data-settings-form>
       <div class="step-fields">
         <label class="meta-field"><span>${t('compoundStepLabel')}</span><input type="number" class="set-compound-step" min="0" step="0.5" value="${STATE.settings.compoundStep}"></label>
         <label class="meta-field"><span>${t('otherStepLabel')}</span><input type="number" class="set-other-step" min="0" step="0.5" value="${STATE.settings.otherStep}"></label>
       </div>
-      <p class="edit-note">${t('compoundNote')}</p>
-      <div class="compound-list">${compoundRows || `<p class="empty">${t('noExercisesYet')}</p>`}</div>
       <button type="button" class="btn-primary" data-action="save-settings">${t('saveSettingsBtn')}</button>
     </div>
 
@@ -2475,7 +2436,7 @@ function renderSettingsPanel(){
     ${canAddDay ? `<button type="button" class="btn-secondary" data-action="add-day">${t('addDayBtn')}</button>` : ''}
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 4</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 5</p>
   </section>`;
 }
 
@@ -2999,42 +2960,12 @@ function handleClick(e){
     const form = document.querySelector('[data-settings-form]');
     const compoundStep = Math.max(0, parseFloat(form.querySelector('.set-compound-step').value) || 0);
     const otherStep = Math.max(0, parseFloat(form.querySelector('.set-other-step').value) || 0);
-    const compoundExercises = Array.from(form.querySelectorAll('.compound-cb:checked')).map(cb=>cb.value);
     STATE.settings.compoundStep = compoundStep;
     STATE.settings.otherStep = otherStep;
-    STATE.settings.compoundExercises = compoundExercises;
     STATE.updatedAt = new Date().toISOString();
     render();
     toast(t('settingsSaved'));
     persistAsync();
-    return;
-  }
-  const toggleBackupExportBtn = e.target.closest('[data-action="toggle-backup-export"]');
-  if (toggleBackupExportBtn){ backupExportVisible = !backupExportVisible; render(); return; }
-  const closeBackupExportBtn = e.target.closest('[data-action="close-backup-export"]');
-  if (closeBackupExportBtn){ backupExportVisible = false; render(); return; }
-  const copyBackupBtn = e.target.closest('[data-action="copy-backup-text"]');
-  if (copyBackupBtn){ copyTextToClipboard(JSON.stringify(STATE, null, 2)); return; }
-  const toggleBackupImportBtn = e.target.closest('[data-action="toggle-backup-import"]');
-  if (toggleBackupImportBtn){ backupImportVisible = !backupImportVisible; render(); return; }
-  const cancelBackupImportBtn = e.target.closest('[data-action="cancel-backup-import"]');
-  if (cancelBackupImportBtn){ backupImportVisible = false; render(); return; }
-  const loadPastedBackupBtn = e.target.closest('[data-action="load-pasted-backup"]');
-  if (loadPastedBackupBtn){
-    const ta = document.querySelector('.paste-textarea');
-    const raw = ta ? ta.value : '';
-    try {
-      const parsed = JSON.parse(raw.replace(/</g,'‹'));
-      if (!parsed || !Array.isArray(parsed.program) || !Array.isArray(parsed.log) || !parsed.settings){
-        toast(t('invalidBackupFile'));
-        return;
-      }
-      importPending = { parsed };
-      backupImportVisible = false;
-      render();
-    } catch(err){
-      toast(t('couldNotReadFileJson'));
-    }
     return;
   }
   const cancelImportBtn = e.target.closest('[data-action="cancel-import"]');
