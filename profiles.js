@@ -102,24 +102,37 @@
     if (x.s==='sync') return T('Synkroniserer…','Syncing…'); if (x.s==='offline') return T('Ingen forbindelse. Loggen er gemt på telefonen og sendes senere.','No connection. Your log is saved on this phone and will be sent later.');
     if (x.s==='error') return T('Synkroniseringen lykkedes ikke. Loggen er gemt på telefonen, og appen prøver igen.','Sync failed. Your log is saved on this phone and the app will try again.');
     return at?T('Sidst synkroniseret ','Last synced ')+at:T('Venter på at synkronisere.','Waiting to sync.'); };
-  let begin=null;
-  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } begin(); if (!demo) link(); }
+  let begin=null, upNext=false;   // upNext: der blev trykket Upload under testdata
+  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
   window.Profiles={
     start(cb){
-      begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
+      begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); upNext=N.load('aabn-upload')==='1'; if (upNext) N.remove('aabn-upload'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
       if (sel && (!sel.lock || N.session()===sel.id)) return enter();
       if (!P.length) go(C?'join':'new'); else if (P.length===1) go('login',P[0].id); else go('list');
     },
     demo:()=>demo,
     banner(){ return !demo?'':`<div class="demo-bar" role="status"><span>${T('Testdata. Din egen log er ikke rørt.','Test data. Your own log is untouched.')}</span><button type="button" data-app="demo-off">${T('Afslut','Exit')}</button></div>`; },
     demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med fem ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with five weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
+    /* Download og upload står øverst i Indstillinger og bliver stående under testdata. Download giver altid den rigtige log. */
+    data(){
+      const B=demo?[]:JSON.parse(N.backups(me.id)||'[]'), btn=(k,p,l)=>`<button type="button" data-app="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`;
+      return `<h2>${T('Dine data','Your data')}</h2><p class="lede-small">${demo?T('Download gemmer din rigtige log, ikke testdata. Upload afslutter testdata først.','Download saves your real log, not the test data. Upload exits the test data first.'):T('Download gemmer log, program og mål i én fil, fx i Google Drev. Upload henter dem ind igen.','Download saves your log, program and goals in one file, for example in Google Drive. Upload brings them back.')}</p>
+        <div class="dbtns">${btn('save','M12 4v11M7 10.5l5 5 5-5M5 20h14',T('Download data','Download data'))}${btn('open','M12 16V5M7 9.5l5-5 5 5M5 20h14',T('Upload data','Upload data'))}</div>
+        ${B.length?`<details class="picker"><summary>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}</summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(b)}</button>`).join('')}</div></details>`:''}`;
+    },
+    /* Før upload: vis, hvad der er i kopien, og hvad der er i appen nu */
+    askReset(){
+      if (demo) return; const n=STATE.log.length;
+      openSheet(T('Slet hele din log?','Delete your whole log?'),`<p>${T(`Alle ${n} sæt, dine 1-rep PR\'er og din kropsvægt bliver slettet${me.uid?', også på din konto og dine andre telefoner':''}. Det kan ikke fortrydes.`,`All ${n} sets, your 1-rep PRs and your bodyweight will be deleted${me.uid?', also in your account and on your other phones':''}. This cannot be undone.`)}</p><p>${T('Dit program bliver. Vil du gemme loggen først, så tryk på Download data.','Your program stays. To save your log first, tap Download data.')}</p><div class="dbtns ask"><button type="button" class="keep" data-app="reset-no" autofocus>${T('Behold min log','Keep my log')}</button><button type="button" class="kill" data-app="reset-yes">${T('Slet hele loggen','Delete whole log')}</button></div>`);
+    },
+    compare(p){
+      const info=s=>{ const L=s.log||[], d=L.map(e=>e.date||'').sort().pop(); return `${L.length} ${T('sæt','sets')}${d?`, ${T('senest','latest')} ${new Date(d+'T12:00').toLocaleDateString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',year:'numeric'})}`:''}`; };
+      return `<dl class="cmp"><div><dt>${T('Kopien','The copy')}</dt><dd>${esc(info(p))}</dd></div><div><dt>${T('I appen nu','In the app now')}</dt><dd>${esc(info(STATE))}</dd></div></dl>`;
+    },
     html(){
       if (demo) return '';
-      const B=JSON.parse(N.backups(me.id)||'[]');
-      return `<h2>${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button></div>
-        ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}
-        <h2 class="settings-subhead">${T('Sikr din log','Protect your log')}</h2><p class="lede-small">${T('Gem en fil i fx Google Drev. Så har du loggen, selvom telefonen bliver væk.','Save a file to Google Drive, for example. Then you have your log even if you lose the phone.')}</p><div class="opts"><button type="button" data-app="save">${T('Gem backup-fil','Save backup file')}</button><button type="button" data-app="open">${T('Hent backup-fil','Load backup file')}</button></div>
-        ${B.length?`<details class="picker"><summary>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}</summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(b)}</button>`).join('')}</div></details>`:''}`;
+      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button></div>
+        ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}`;
     },
     del(){ if (demo) return ''; if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
       return `<h2 class="settings-subhead">${T('Slet profil','Delete profile')}</h2><p class="lede-small">${T('Sletter profilen og hele dens log fra telefonen. Det kan ikke fortrydes.','Deletes the profile and its whole log from this phone. This cannot be undone.')}</p><button type="button" class="btn-danger-ghost" data-app="del">${T('Slet','Delete')} ${esc(me.name)}</button>`; },
@@ -130,11 +143,13 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-app]'); if (!b) return; const a=b.dataset.app;
     if (a==='logout') Profiles.logout();
+    if (a==='reset-no') sheet.close();
+    if (a==='reset-yes'&&!demo){ sheet.close(); resetLog(); }
     if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
     if (a==='lock'){ me.lock=!me.lock; upd(me); if (me.lock) N.remove('last'); else N.save('last',me.id); render(); }
-    if (a==='save') N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',JSON.stringify(STATE));
-    if (a==='open') N.openBackup();
+    if (a==='save'){ const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
+    if (a==='open'){ if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
     if (a==='sync') C.now();
     if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; b.textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
@@ -184,7 +199,7 @@
     if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere, Indstillinger.','New version ready. Switch to it under More, Settings.'));
     else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));
   };
-  window.appSaved=ok=>{ if (me) toast(ok?T('Backup-filen er gemt.','Backup file saved.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
+  window.appSaved=ok=>{ if (me) toast(ok?T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
     if (sheet.open){ sheet.close(); return true; }

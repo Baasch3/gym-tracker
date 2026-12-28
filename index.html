@@ -763,6 +763,28 @@
   .smax{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
   .smax span,.smax small{display:block;color:#d5e0ff;font-size:.95rem}.smax b{display:block;font:700 2.2rem/1.1 "Barlow Condensed",sans-serif}
   .smax button{min-height:44px;margin-top:8px;padding:0 14px;border-radius:10px;background:#fff;color:#10286b;font-weight:600}
+  /* Version 15 */
+  .snum{align-items:center;min-height:84px;margin-top:10px}.sleeve{flex:0 1 auto;min-width:0;height:84px;margin-right:-16px}
+  .sset{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:8px;color:#d5e0ff}.sset p{margin:0}.sset p:first-child{flex:none}.sset p+p{text-align:right;font-size:.95rem}
+  .sset b{color:#fff;font:700 1.7rem/1.1 "Barlow Condensed",sans-serif}.sset+.sgrow{margin-top:6px}.schart{margin-top:14px}
+  .sr{visibility:hidden}.sr.all,.sr.on{visibility:visible}
+  .slist li{display:block;padding:0}.srow{display:grid;grid-template-columns:minmax(0,1fr) 78px 84px;gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 0;text-align:left;touch-action:manipulation}
+  .srow:active{background:var(--surface-2);box-shadow:-16px 0 var(--surface-2),16px 0 var(--surface-2)}
+  .sn{min-width:0;overflow-wrap:anywhere}.sn>span{font-weight:600;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}.sn small{margin-top:4px}
+  .srow>b{text-align:right;white-space:nowrap;font:700 1.5rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink-soft)}.srow>b.up{color:var(--good)}.srow>b.new{font:500 .95rem/1 "Barlow",sans-serif}
+  .srow>b small{display:inline;margin-left:3px;font:600 .95rem/1 "Barlow",sans-serif;color:inherit}
+  .phead em{font-style:normal;font-weight:600;color:var(--good)}
+  .pask>div>button::after{content:"";flex:none;width:8px;height:8px;margin:-5px 3px 0 -4px;border:solid var(--ink-soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.pask>div>button[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}.pask>div>button b{margin-left:auto}
+  .splits{margin-top:8px}.splits button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:72px;padding:12px 0;text-align:left;border-bottom:1px solid var(--border)}
+  .splits b{display:block;font:700 1.45rem/1.15 "Barlow Condensed",sans-serif}.splits small{display:block;margin-top:2px;font-size:.92rem;line-height:1.35;color:var(--ink-soft)}
+  .splits button::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--ink-soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .splits .best{background:var(--panel);color:#fff;margin:0 -16px;padding:14px 16px;width:calc(100% + 32px);border:0}.splits .best small,.splits .best em{color:#d5e0ff}.splits em{font-style:normal;font-size:.95rem}.splits .best::after{border-color:#fff}
+  .splits .best:focus-visible{outline-color:#fff;outline-offset:-3px}
+  #app input,#app select,#app textarea{font-family:inherit}
+  .dbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 8px}.dbtns button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 8px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .dbtns svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .cmp{margin:0 0 12px}.cmp div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border)}.cmp dt{color:var(--ink-soft)}.cmp dd{margin:0;font-weight:600;text-align:right}
+  .dbtns.ask{margin-top:18px}.dbtns .keep{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}.dbtns .kill{background:var(--stop);color:#fff}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -833,10 +855,10 @@ const STRINGS = {
     logEmpty: 'Ingen log endnu.', setsCountLabel: n => `${n} sæt`, colDay: 'Dag', colVolume: 'Volumen',
     settingsEyebrow: 'Indstillinger', dataHeading: 'Nulstil',
     exportBackupBtn: 'Download fuld backup (JSON)', importBackupBtn: 'Gendan fra backup…',
-    importConfirmTitle: 'Klar til at gendanne fra backuppen.',
-    importConfirmBody: 'Dette overskriver ALT nuværende data (program, log, indstillinger, kropsvægt) med indholdet af filen.',
-    confirmImportBtn: 'Gendan nu',
-    resetConfirm: 'Sikker? Tryk igen for at nulstille alt (log + uge)', resetBtn: 'Nulstil alt (fjern testdata)',
+    importConfirmTitle: 'Vil du erstatte alt i appen med kopien?',
+    importConfirmBody: 'Log, program, mål og indstillinger bliver skiftet ud.',
+    confirmImportBtn: 'Erstat med kopien',
+    resetConfirm: 'Sikker? Tryk igen for at nulstille alt (log + uge)', resetBtn: 'Slet hele min log og start i uge 1',
     appearanceHeading: 'Udseende', themeSystem: 'Følg system', themeLight: 'Lys', themeDark: 'Mørk',
     languageHeading: 'Sprog', langDanish: 'Dansk', langEnglish: 'Engelsk',
     weightSuggestionHeading: 'Vægtforslag',
@@ -876,8 +898,8 @@ const STRINGS = {
     dayUpdated: (wd,n) => `${wd} opdateret — ${n} øvelser gemt.`,
     allWeekdaysUsed: 'Alle ugedage er allerede i brug.', dayDeleted: day => `${day} slettet som træningsdag.`,
     enterValidWeight: 'Indtast en gyldig vægt.', bodyweightSavedWeek: w => `Kropsvægt for uge ${w} gemt.`,
-    settingsSaved: 'Indstillinger gemt.', backupRestored: 'Backup gendannet.',
-    allReset: 'Alt nulstillet — klar til rigtige tal.',
+    settingsSaved: 'Indstillinger gemt.', backupRestored: 'Dine data er uploadet.',
+    allReset: 'Din log er slettet.',
     logSavedForExWeek: (ex,week,n) => `Log for ${ex} i uge ${week} gemt (${n} sæt).`,
     logClearedForExWeek: (ex,week) => `Log for ${ex} i uge ${week} ryddet.`,
     csvHeaders: ['Dato','Uge','Dag','Øvelse','Sæt','Reps','Kg','Volumen'],
@@ -934,10 +956,10 @@ const STRINGS = {
     logEmpty: 'No log yet.', setsCountLabel: n => `${n} sets`, colDay: 'Day', colVolume: 'Volume',
     settingsEyebrow: 'Settings', dataHeading: 'Reset',
     exportBackupBtn: 'Download full backup (JSON)', importBackupBtn: 'Restore from backup…',
-    importConfirmTitle: 'Ready to restore from the backup.',
-    importConfirmBody: 'This overwrites ALL current data (program, log, settings, bodyweight) with the contents of the file.',
-    confirmImportBtn: 'Restore now',
-    resetConfirm: 'Sure? Tap again to reset everything (log + week)', resetBtn: 'Reset everything (clear test data)',
+    importConfirmTitle: 'Replace everything in the app with the copy?',
+    importConfirmBody: 'Your log, program, goals and settings are replaced.',
+    confirmImportBtn: 'Replace with the copy',
+    resetConfirm: 'Sure? Tap again to reset everything (log + week)', resetBtn: 'Delete my whole log and start in week 1',
     appearanceHeading: 'Appearance', themeSystem: 'Follow system', themeLight: 'Light', themeDark: 'Dark',
     languageHeading: 'Language', langDanish: 'Danish', langEnglish: 'English',
     weightSuggestionHeading: 'Weight suggestion',
@@ -977,8 +999,8 @@ const STRINGS = {
     dayUpdated: (wd,n) => `${wd} updated — ${n} exercises saved.`,
     allWeekdaysUsed: 'All weekdays are already in use.', dayDeleted: day => `${day} deleted as a training day.`,
     enterValidWeight: 'Enter a valid weight.', bodyweightSavedWeek: w => `Bodyweight for week ${w} saved.`,
-    settingsSaved: 'Settings saved.', backupRestored: 'Backup restored.',
-    allReset: 'Everything reset — ready for real numbers.',
+    settingsSaved: 'Settings saved.', backupRestored: 'Your data is uploaded.',
+    allReset: 'Your log is deleted.',
     logSavedForExWeek: (ex,week,n) => `Log for ${ex} in week ${week} saved (${n} sets).`,
     logClearedForExWeek: (ex,week) => `Log for ${ex} in week ${week} cleared.`,
     csvHeaders: ['Date','Week','Day','Exercise','Set','Reps','Kg','Volume'],
@@ -1719,10 +1741,10 @@ function dayExercise(e){
 function dayRows(program, own){
   const next=own?defaultTabForToday():null;
   return `<div class="pweek">${weekSorted(program).map(d=>{
-    const open=progDay===d.day, up=own && d.day===next && !isLogged(d.day), n=d.exercises.length;
+    const open=progDay===d.day, up=own && d.day===next && !isLogged(d.day), n=d.exercises.length, done=own&&isLogged(d.day);
     return `<div class="pday ${open?'open':''} ${up?'up':''}"><button type="button" class="phead" data-action="prog-day" data-day="${d.day}" aria-expanded="${open}">
       <span class="pmap">${bodySvg(dayMuscles(d),2)}</span>
-      <span><small>${dayLabel(d.day)}${up?`, ${planned(d.day)===todayISO()?L('i dag','today'):L('næste træning','next session')}`:''}</small><b>${escHtml(d.title)||t('dayFallback')}</b><small>${escHtml(d.subtitle||'')}</small></span>
+      <span><small>${dayLabel(d.day)}${up?`, ${planned(d.day)===todayISO()?L('i dag','today'):L('næste træning','next session')}`:''}${done?`, <em>${L('trænet','done')}</em>`:''}</small><b>${escHtml(d.title)||t('dayFallback')}</b><small>${escHtml(d.subtitle||'')}</small></span>
       <span class="pcount">${n} ${n===1?L('øvelse','exercise'):L('øvelser','exercises')}</span></button>
       ${open?`<div class="dayp">${d.exercises.map(dayExercise).join('')}${own?`<button type="button" class="btn-secondary" data-action="toggle-edit-program" data-day="${d.day}">${L('Ret dagen','Edit day')}</button>`:''}</div>`:''}</div>`; }).join('')}</div>`;
 }
@@ -1762,7 +1784,7 @@ function newProgram(){
 }
 function knownSplits(){
   const f=planner(), rec=recommendId(f);
-  return `${progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))}<div class="choice">${PRESETS.filter(p=>possible(p.id,f)).map(p=>`<button type="button" data-action="plan-pick" data-v="${p.id}"><b>${L(...p.n)}</b>${p.id===rec?` <em>${L('Anbefalet til dig','Recommended for you')}</em>`:''}<small>${L(...p.s)}</small></button>`).join('')}</div>`;
+  return `${progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))}<div class="splits">${PRESETS.filter(p=>possible(p.id,f)).sort((a,b)=>(b.id===rec)-(a.id===rec)).map(p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="plan-pick" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${L(...p.n)}</b><small>${L(...p.s)}</small></span></button>`).join('')}</div>`;
 }
 function planPage(){
   const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
@@ -2112,7 +2134,7 @@ function growth(name){
   const E=[...m.entries()].sort((a,b)=>a[0]-b[0]), unit=E.some(x=>x[1].k!==E[0][1].k)?'kg':'reps', P=E.map(([w,e])=>({w,e,v:unit==='kg'?e.k:e.r}));
   const rec=P.reduce((b,p)=>heavier(p.e,b)?p.e:b,null)||personalRecord(name), g={name,P,unit,rec,gain:null};
   if (P.length<2) return g;
-  const a=P[0].e, dk=rec.k-a.k; g.gain=dk||rec.r-a.r; g.gu=dk?'kg':'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30;
+  const a=P[0].e, dk=rec.k-a.k; g.gain=dk||rec.r-a.r; g.gu=dk?'kg':'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30; g.pct=dk&&kindOf(name)!=='bw'?Math.round(g.rank*100):0;
   return g;
 }
 /* Estimeret maks vises kun på store løft */
@@ -2142,19 +2164,19 @@ function strInfo(name,w){
   return `<b>${t('weekHeading',w)}</b> ${setsShort(S)}`;
 }
 function strengthChart(g,goal){
-  const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), H=200, x0=12, x1=W-14, y0=44, y1=H-26, V=P.map(p=>p.v);
+  const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), kg=g.unit==='kg', H=kg?216:200, x0=18, x1=W-20, y0=46, y1=H-(kg?44:26), V=P.map(p=>p.v);
   const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goal.kg>hi&&goal.kg<=hi*1.35?goal.kg:null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
   const X=w=>x0+(x1-x0)*(w-P[0].w)/(P[P.length-1].w-P[0].w), Y=v=>y1-(y1-y0)*(v-lo+pad)/(top-lo+pad), f=v=>v.toFixed(1), at=p=>`${f(X(p.w))} ${f(Y(p.v))}`;
-  let best=null; const rec=P.map(p=>{ const r=heavier(p.e,best); if (r) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=22);
+  let best=null; const rec=P.map(p=>{ const r=heavier(p.e,best); if (r) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=(kg?38:22));
   const last=P.length-1, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
   const every=Math.ceil((P[last].w-P[0].w+1)/7), ticks=P.filter((p,i)=>i===last||((p.w-P[0].w)%every===0&&P[last].w-p.w>=every));
   const mid=i=>i<0?0:i>=last?W:(X(P[i].w)+X(P[i+1].w))/2;
   return `<svg class="schart" viewBox="0 0 ${W} ${H}" role="group" aria-label="${escAttr(L(`${g.name} uge for uge`,`${g.name} week by week`))}">
     <path class="sa" d="M${at(P[0])}${P.slice(1).map(p=>'L'+at(p)).join('')}L${f(X(P[last].w))} ${y1}L${x0} ${y1}Z"/>
-    <text class="st" x="0" y="13">${g.unit==='kg'?L('Tungeste sæt i kg, reps over prikkerne','Heaviest set in kg, reps above the dots'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</text>
+    <text class="st" x="0" y="13">${g.unit==='kg'?L('Tungeste sæt hver uge, i kg','Heaviest set each week, in kg'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</text>
     ${need?`<line class="sg" x1="0" x2="${W}" y1="${f(Y(need))}" y2="${f(Y(need))}"/><text class="st" x="0" y="${f(Y(need)-7)}">${L('Mål','Goal')} ${half(need)} kg</text>`:''}
-    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/>${roomy||i===last?`<text class="sr" x="${f(X(p.w))}" y="${f(Y(p.v)-13)}" text-anchor="middle">${fmtLoad(p.e.r)}</text>`:''}`).join('')}
-    ${ticks.map(p=>`<text class="st" x="${f(X(p.w))}" y="${H-6}" text-anchor="${p===P[0]?'start':p===P[last]?'end':'middle'}">${t('weekAxisAbbrev',p.w)}</text>`).join('')}
+    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/><text class="sr ${roomy||!i?'all':''} ${i===last?'on':''}" data-w="${p.w}" x="${f(X(p.w))}" y="${f(Y(p.v)-13)}" text-anchor="middle">${fmtLoad(p.v)}</text>`).join('')}
+    ${ticks.map(p=>`<text class="st" x="${f(X(p.w))}" y="${kg?H-24:H-6}" text-anchor="middle">${t('weekAxisAbbrev',p.w)}</text>${kg?`<text class="st" x="${f(X(p.w))}" y="${H-6}" text-anchor="middle">${fmtLoad(p.e.r)} reps</text>`:''}`).join('')}
     ${P.map((p,i)=>`<rect class="sh" x="${f(mid(i-1))}" y="0" width="${f(mid(i)-mid(i-1))}" height="${H}" tabindex="0" role="button" data-action="str-week" data-v="${p.w}" aria-label="${t('weekHeading',p.w)}: ${escAttr(setText(p.e))}"/>`).join('')}
   </svg>`;
 }
@@ -2172,13 +2194,21 @@ function strengthSheet(){
   sheetMode='str';
   openSheet(L('Vælg øvelse','Choose exercise'), `<div class="strpick">${GROUPS.map(g=>row(L(g[2],g[3]),names.filter(n=>{ const x=findLib(n); return left.has(n)&&x&&g[1].includes(x.m1[0]); }))).join('')}${row(L('Andre','Other'),names.filter(n=>left.has(n)))}</div>`);
 }
+/* Den ene ende af stangen, som den ser ud, når den er læsset. Stangen går ud af skærmen til højre */
+function sleeve(kg){
+  let rest=(kg-20)/2; const S=[]; for (const p of PLATES) while (rest>=p[0]-1e-6&&S.length<9){ S.push(p); rest-=p[0]; }
+  let x=0, g=''; const w=v=>v>=10?17:11, len=S.reduce((a,p)=>a+w(p[0])+1,0), W=len+58; x=W-36;
+  S.forEach(([v,c,h])=>{ x-=w(v)+1; g+=`<rect x="${x}" y="${42-h*.55}" width="${w(v)}" height="${h*1.1}" rx="3" fill="${c}" stroke="#0a1c4d" stroke-width="1.5"/>`; });
+  return {svg:`<svg class="sleeve" viewBox="0 0 ${W} 84" width="${W}" height="84" aria-hidden="true"><rect x="2" y="38" width="${W}" height="8" rx="3" fill="#c9d0de"/><rect x="${W-35}" y="31" width="10" height="22" rx="2" fill="#eef1f7"/>${g}</svg>`,
+    text:S.length?t('perSide',S.map(p=>fmtLoad(p[0])).join(' + ')):t('onlyBar')};
+}
 function strengthHero(names){
   if (!names.includes(strEx)) strEx=names[0];
-  const n=strEx, g=growth(n), r=g.rec, nx=nextTarget(n,g), bw=bodyweightAt(STATE.currentWeek), est=estMax(n), body=kindOf(n)==='bw', reps=body&&!r.k, last=g.P.length?g.P[g.P.length-1].w:null;
+  const n=strEx, g=growth(n), r=g.rec, nx=nextTarget(n,g), bw=bodyweightAt(STATE.currentWeek), est=estMax(n), body=kindOf(n)==='bw', reps=body&&!r.k, bar=kindOf(n)==='bar'&&r.k>=20?sleeve(r.k):null, last=g.P.length?g.P[g.P.length-1].w:null;
   return `<div class="shero"><button type="button" class="sname" data-action="str-pick" aria-haspopup="dialog"><b>${escHtml(n)}</b><span>${L('Skift øvelse','Change')}</span></button>
-    <div class="snum"><div><strong>${reps?fmtLoad(r.r):(body?'+':'')+fmtLoad(r.k)}</strong><em>${reps?'reps':'kg'}</em></div><p>${reps?t('bwShort'):`<b>${fmtLoad(r.r)} reps</b>`}<br>${L('tungeste sæt, uge','heaviest set, week')} ${r.w}</p></div>
+    <div class="snum"><div><strong>${reps?fmtLoad(r.r):(body?'+':'')+fmtLoad(r.k)}</strong><em>${reps?'reps':'kg'}</em></div>${bar?bar.svg:''}</div>
+    <div class="sset"><p>${reps?t('bwShort'):`<b>${fmtLoad(r.r)} reps</b>`}, ${L('uge','week')} ${r.w}</p>${bar?`<p>${bar.text}</p>`:''}</div>
     ${g.gain!=null?`<p class="sgrow">${g.gain>0?`<b>+${fmtLoad(g.gain)} ${g.gu}</b> ${g.gu==='reps'&&!reps?L('på samme vægt siden uge','at the same weight since week'):L('siden uge','since week')} ${g.P[0].w}`:L(`Dit tungeste sæt er fra din første uge`,`Your heaviest set is from your first week`)}</p>`:''}
-    ${kindOf(n)==='bar'&&r.k>=20?`<div class="bar-pic">${barbell(r.k)}</div>`:''}
     ${g.gain!=null?`${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}
     ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
     ${nx?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${nx.pct}%"></i></div><p class="why">${nx.text}</p></div>`:''}
@@ -2191,7 +2221,7 @@ function spark(P){
 function strengthList(names){
   const G=names.map(growth).sort((a,b)=>(b.gain==null?-1:b.rank)-(a.gain==null?-1:a.rank)), M=G.filter(g=>g.gain!=null), up=M.filter(g=>g.gain>0).length, show=strAll?G:G.slice(0,8);
   return `<h2>${M.length?(up===M.length&&up>1?L(`Alle ${up} øvelser er gået frem`,`All ${up} exercises are up`):L(`${up} af ${M.length} øvelser er gået frem`,`${up} of ${M.length} exercises are up`)):L('Dine øvelser','Your exercises')}</h2><p class="muted">${M.length?L('Siden første uge, du loggede dem. Størst fremgang øverst.','Since the first week you logged them. Biggest gain first.'):L('Efter to ugers log kan du se, hvor meget hver øvelse er vokset.','After two logged weeks you can see how much each exercise has grown.')}</p>
-  <ul class="slist">${show.map(g=>`<li><div>${histBtn(g.name)}<small>${setText(g.rec)}</small></div>${g.gain!=null?`${spark(g.P)}<b class="${g.gain>0?'up':''}">${g.gain>0?`+${fmtLoad(g.gain)}<small>${g.gu}</small>`:'0'}</b>`:`<i></i><b class="new">${L('Ny','New')}</b>`}</li>`).join('')}</ul>
+  <ul class="slist">${show.map(g=>`<li><button type="button" class="srow" data-action="show-hist" data-ex="${escAttr(g.name)}"><span class="sn"><span>${escHtml(g.name)}</span><small>${setText(g.rec)}</small></span>${g.gain!=null?`${spark(g.P)}<b class="${g.gain>0?'up':''}">${g.gain>0?(g.gu==='kg'&&g.pct?`+${g.pct} %`:`+${fmtLoad(g.gain)}<small>${g.gu}</small>`):'0'}</b>`:`<i></i><b class="new">${L('Ny','New')}</b>`}</button></li>`).join('')}</ul>
   ${G.length>8?`<button type="button" class="btn-ghost" style="width:100%;margin-top:12px" data-action="str-all">${strAll?L('Vis færre','Show fewer'):L(`Vis alle ${G.length}`,`Show all ${G.length}`)}</button>`:''}`;
 }
 function otherGoals(){
@@ -2207,7 +2237,7 @@ function handleStrengthClick(e){
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
   if (a==='str-pick'){ strengthSheet(); return true; }
   if (a==='str-ex'){ strEx=v; sheet.close(); render(); scrollTo(0,0); return true; }
-  if (a==='str-week'){ document.querySelectorAll('.sd').forEach(c=>c.classList.toggle('on',c.dataset.w===v)); document.getElementById('str-info').innerHTML=strInfo(strEx,Number(v)); return true; }
+  if (a==='str-week'){ document.querySelectorAll('.sd,.sr').forEach(c=>c.classList.toggle('on',c.dataset.w===v)); document.getElementById('str-info').innerHTML=strInfo(strEx,Number(v)); return true; }
   if (a==='max-open'){ maxSheet(b.dataset.ex); return true; }
   if (a==='max-save'){
     const ex=b.dataset.ex, kg=num(document.getElementById('mx-kg').value), date=document.getElementById('mx-date').value, old=realMax(ex);
@@ -2265,7 +2295,6 @@ let currentTab = null;
 let editingDay = null;
 let editDraft = null;
 let noteDraft = null;
-let resetConfirming = false;
 let dayDeleteConfirming = null;
 let chartSelection = null;
 let chartColorOrder = [];
@@ -2329,6 +2358,7 @@ function ensureDefaults(state){
     state.settings.compoundExercises = [...names].filter(n => kws.some(k => n.toLowerCase().includes(k)));
   }
   if (state.settings.compoundStep == null) state.settings.compoundStep = 5;
+  if (state.settings.rangeWidth == null) state.settings.rangeWidth = 3;
   if (state.settings.otherStep == null) state.settings.otherStep = 2.5;
   if (!state.settings.restSecs) state.settings.restSecs = 90;
   if (!state.settings.theme) state.settings.theme = 'system';
@@ -2536,19 +2566,20 @@ function renderSettingsPanel(){
 
   return `
   <section class="settings-panel">
-    ${Profiles.html()}
+    ${Profiles.data()}
     ${importPending ? `
     <div class="import-confirm">
-      <p><strong>${t('importConfirmTitle')}</strong> ${t('importConfirmBody')}</p>
+      <p><strong>${t('importConfirmTitle')}</strong> ${t('importConfirmBody')}</p>${Profiles.compare(importPending.parsed)}
       <div class="edit-actions">
         <button type="button" class="btn-secondary" data-action="cancel-import">${t('cancelBtn')}</button>
         <button type="button" class="btn-primary" data-action="confirm-import">${t('confirmImportBtn')}</button>
       </div>
     </div>` : ''}
+    ${Profiles.html()}
     ${Profiles.demoBtn()}
     ${Profiles.demo()?'':`
     <h2 class="settings-subhead">${t('dataHeading')}</h2>
-    <button type="button" class="btn-danger-ghost ${resetConfirming ? 'confirming' : ''}" data-action="reset-all">${resetConfirming ? t('resetConfirm') : t('resetBtn')}</button>
+    <button type="button" class="btn-danger-ghost" data-action="reset-all">${t('resetBtn')}</button>
     `}
 
     <h2 class="settings-subhead">${t('appearanceHeading')}</h2>
@@ -2571,7 +2602,7 @@ function renderSettingsPanel(){
     </div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 14</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 15</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -2999,12 +3030,12 @@ function handleClick(e){
   }
   const resetBtn = e.target.closest('[data-action="reset-all"]');
   if (resetBtn){
-    if (!resetConfirming){
-      resetConfirming = true;
-      render();
-      setTimeout(()=>{ if (resetConfirming){ resetConfirming = false; render(); } }, 4000);
-    } else {
-      resetConfirming = false;
+    Profiles.askReset();
+    return;
+  }
+}
+
+function resetLog(){
       STATE.log = [];
       STATE.maxes = [];
       STATE.bodyweight = [];
@@ -3015,9 +3046,6 @@ function handleClick(e){
       render();
       toast(t('allReset'));
       persistAsync();
-    }
-    return;
-  }
 }
 
 function init(saved){
