@@ -716,7 +716,7 @@
   .sgrow{margin:14px 0 4px;font-size:1.05rem;color:#d5e0ff}.sgrow b{color:#fff;font-weight:700}
   .schart{display:block;width:100%;height:auto;touch-action:manipulation}
   .sa{fill:rgba(255,255,255,.1)}.sl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.sl.gap{stroke-dasharray:2 8;opacity:.6}
-  .sd{fill:var(--panel);stroke:#fff;stroke-width:2;transition:r .15s}.sd.rec{fill:#fff}.sd.on{r:8px;stroke-width:3}
+  .sd{fill:var(--panel);stroke:#fff;stroke-width:2;transition:r .15s}.sd.rec{fill:#fff}.sd.far:not(.on){display:none}.sd.on{r:8px;stroke-width:3}
   .sg{stroke:#f2c230;stroke-width:2;stroke-dasharray:7 5}.st{fill:#d5e0ff;font:500 13px "Barlow",sans-serif}.sh{fill:transparent;cursor:pointer}
   .sinfo{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.2);min-height:44px;line-height:1.4}.sinfo b{margin-right:6px}.sinfo span{color:#d5e0ff;display:block}
   .srec,.snext{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
@@ -818,7 +818,7 @@
   .dbtns .yes{background:var(--accent);color:var(--accent-ink)}.calstreak{margin:10px 0 0}.edit-row .edit-swap{grid-column:2/5}.note-row-head b{flex:1}.export-btn{width:100%;margin-top:8px}.note-row-head{justify-content:space-between}
   /* Version 22 */
   .tabs button{font-size:calc(.82rem*var(--fit,1));white-space:nowrap}.btn-danger-ghost,.seg-toggle button{min-height:44px}
-  .sortbtn,.bwbtn{width:100%;min-height:48px;margin:4px 0 12px}
+  .sortbtn,.bwbtn{width:100%;min-height:48px;margin:10px 0 12px}
   .sortlist{list-style:none;margin:0 0 10px;padding:0}.sortlist li{display:grid;grid-template-columns:22px minmax(0,1fr) 48px 48px;gap:8px;align-items:center;min-height:60px;border-bottom:1px solid var(--border)}
   .sortlist li>span{color:var(--ink-soft)}.sortlist b{font-weight:600;overflow-wrap:anywhere}.sortlist button{min-height:48px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2)}.sortlist button:disabled{opacity:.35}
   .sortlist svg{display:block;margin:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -1086,7 +1086,7 @@ Object.assign(STRINGS.da, {
   lastTime:(w,x)=>`Sidst (uge ${w}): ${x}`, needKg:'Skriv vægten i kg først.', needReps:'Skriv antal reps først.',
   perSide:x=>`Pr. side: ${x} kg`, onlyBar:'Kun stangen, 20 kg', belowBar:'Under stangens 20 kg', bwShort:'kropsvægt',
   dayDone:x=>`${x} er i hus`, sumSets:'sæt', sumLift:'kg løftet', sumPr:'rekorder', prsHeading:'Dine rekorder', prsEmpty:'Dine bedste sæt dukker op her, når du har logget.',
-  strengthHeading:'Styrke over tid', kindLoad:'Vægt eller maskine', kindBar:'Stang (20 kg)', kindBw:'Kropsvægt + ekstra',
+  strengthHeading:'Styrke over tid', kindLoad:'Vægt eller maskine', kindBar:'Stang', kindBw:'Kropsvægt + ekstra',
   restHeading:'Pause mellem sæt', restLede:'Pausen starter selv, når du afslutter et sæt. Automatisk giver længere pause ved tunge øvelser. Slår du den fra, kommer der hverken ur eller alarm.', dayEmpty:'Dagen har ingen øvelser endnu. Tryk Rediger for at tilføje dem.',
   sugOlder:w=>`Samme vægt som i uge ${w}, hvor du sidst lavede øvelsen.`, sugThisWeek:'Samme vægt som tidligere på ugen.',
   sugNoHistory:'Ingen historik endnu. Vælg din egen startvægt.', restFinishedToast:'Pausen er slut. Næste sæt!',
@@ -1101,7 +1101,7 @@ Object.assign(STRINGS.en, {
   lastTime:(w,x)=>`Last (week ${w}): ${x}`, needKg:'Enter the weight in kg first.', needReps:'Enter the reps first.',
   perSide:x=>`Per side: ${x} kg`, onlyBar:'Empty bar, 20 kg', belowBar:'Below the 20 kg bar', bwShort:'bodyweight',
   dayDone:x=>`${x} is done`, sumSets:'sets', sumLift:'kg lifted', sumPr:'records', prsHeading:'Your records', prsEmpty:'Your best sets show up here once you have logged.',
-  strengthHeading:'Strength over time', kindLoad:'Weight or machine', kindBar:'Barbell (20 kg)', kindBw:'Bodyweight + extra',
+  strengthHeading:'Strength over time', kindLoad:'Weight or machine', kindBar:'Barbell', kindBw:'Bodyweight + extra',
   restHeading:'Rest between sets', restLede:'Rest starts by itself when you finish a set. Automatic gives heavy exercises longer rest. Turn it off and there is no timer or alarm.', dayEmpty:'No exercises on this day yet. Press Edit to add some.',
   sugOlder:w=>`Same weight as in week ${w}, when you last did this.`, sugThisWeek:'Same weight as earlier this week.',
   sugNoHistory:'No history yet. Choose your own starting weight.', restFinishedToast:'Rest is over. Next set!',
@@ -1162,7 +1162,7 @@ function renderHeader(){
   const short = d => (d.label && d.label.trim()) ? d.label.trim().slice(0,6) : dayLabel(ALL_WEEKDAYS[wdIndex(planned(d.day))]).slice(0,3);
   return `<header><div class="top"><h1>${t('weekHeading', STATE.currentWeek)}<small>${t('daysDone',doneCount,days.length)}</small></h1>
     ${weekButton()?`<button class="btn-ghost ${weekConfirming?'confirming':''}" data-action="new-week" type="button">${weekConfirming?t('newWeekConfirm',STATE.currentWeek+1):t('newWeekBtn')}</button>`:''}</div>
-    <nav class="days">${days.map((d,i)=>`<button type="button" data-tab="${d.day}" class="${done[i]?'done':isLogged(d.day)?'half':wk().skip.includes(d.day)?'skip':''} ${wk().moves[d.day]?'moved':''} ${d.day===currentTab?'active':''}" aria-label="${escAttr(dayDisplayName(d.day))}${done[i]?' ✓':isLogged(d.day)?', '+L('i gang','in progress'):''}" ${d.day===currentTab?'aria-current="true"':''}>${done[i]?'✓ ':''}${escHtml(short(d))}</button>`).join('')}</nav></header>`;
+    <nav class="days">${days.map((d,i)=>`<button type="button" data-tab="${d.day}" class="${done[i]?'done':isLogged(d.day)?'half':dayOff(d.day)?'skip':''} ${wk().moves[d.day]?'moved':''} ${d.day===currentTab?'active':''}" aria-label="${escAttr(dayDisplayName(d.day))}${done[i]?' ✓':isLogged(d.day)?', '+L('i gang','in progress'):''}" ${d.day===currentTab?'aria-current="true"':''}>${done[i]?'✓ ':''}${escHtml(short(d))}</button>`).join('')}</nav></header>`;
 }
 
 const ICONS = {
@@ -1364,7 +1364,7 @@ function roundLoad(name,k){
   if (g==='machine'){ const S=exerciseLog(name).filter(e=>!e.dl&&e.k>0), at=S.length?S[S.length-1].k:0, {step}=stackStep(name); let v=at+Math.round((k-at)/step)*step; while (v<=0) v+=step; return round2(v); }
   const q=g==='kb'?4:2.5; return Math.max(kindOf(name)==='bar'?barOf(name):q,Math.round(k/q)*q);
 }
-function lower(name,k,f){ const n=roundLoad(name,k*f); return n<k ? n : nextLoad(name,k,-1); }
+function lower(name,k,f){ const n=roundLoad(name,k*f); const v=n<k?n:nextLoad(name,k,-1); return v>0||kindOf(name)==='bw'?v:k; }
 /* Opvarmning med vægte, der findes, og uden den samme vægt to gange */
 function warmFor(name,kg){
   const out=[]; warmupSets(kg).forEach((w,i)=>{ const k=roundLoad(name,kg*[.4,.6,.8][i]); if (k>0&&k<kg&&!out.some(o=>o.kg===k)) out.push({reps:w.reps,kg:k}); }); return out;
@@ -1409,9 +1409,7 @@ function sessionsOf(name, day){
     .sort((a,b)=>a.w-b.w || ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day));
 }
 function suggestion(name, target, day){
-  const sug=rawSuggestion(name,target,day);
-  if (!isDeload() || sug.weight==null) return sug;
-  return {...sug, weight:sug.kg?lower(name,sug.kg,.9):sug.weight, trend:sug.kg?'down':'flat', status:'deload', goal:[], detail:L('Let uge: cirka 10 % lettere og færre sæt. Stop med god luft.','Light week: about 10% lighter and fewer sets. Stop with plenty left.')};
+  return fitText(rawSuggestion(name,target,day),name,target);
 }
 function rawSuggestion(name, target, day){
   const sx=stEx(name,day); if (sx) return stPlan(name,sx.st,day);
@@ -1419,7 +1417,7 @@ function rawSuggestion(name, target, day){
   const S=sessionsOf(name,day), top=target+STATE.settings.rangeWidth, bw=kindOf(name)==='bw';
   if (!S.length) return {weight:null, trend:'new', status:'new', detail:L('Ingen historik endnu. Vælg en vægt, hvor du kunne tage 2 reps mere.','No history yet. Pick a weight where you could do 2 more reps.'), last:[], goal:[]};
   const x=S[S.length-1], kg=x.kg, last=x.sets, planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
-  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&extraOf(name)===null, upText=loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
+  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, upText=loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
   const out=(weight,trend,status,detail,goal)=>({...base,weight,trend,status,detail,goal:goal||[],next:plus});
   const days=x.date?(Date.now()-new Date(x.date+'T12:00').getTime())/DAYMS:0;
   if (kg>0 && (STATE.currentWeek-x.w>=3 || days>=21)) return out(lower(name,kg,.9),'down','back',L('Du har haft en pause fra øvelsen. Start 10 % lettere, så er du hurtigt tilbage.','You have had a break from this. Start 10% lighter and you will be back soon.'));
@@ -2459,7 +2457,7 @@ const restOff=()=>STATE.settings.restMode==='off';
 /* Det, man skal tage i denne uge: vægt og reps for hvert sæt */
 function weekGoal(d,ex,sug){
   const n=setTotal(d.day,ex), sec=isTimed(ex.name), u=sec?SEK():'reps', aim=goalOf(ex), G=Array.from({length:n},(_,i)=>sug.goal[i]), all=n>0&&G.every(r=>r>0);
-  const reps=ex.st?`${n} × ${aim}`:!all?`${n} × ${aim}–${aim+rangeOf(ex.name)}`:G.every(r=>r===G[0])?`${n} × ${fmtLoad(G[0])}`:G.map(fmtLoad).join(', ');
+  const reps=ex.st?`${n} × ${aim}`:!all?`${n} × ${aim}`:G.every(r=>r===G[0])?`${n} × ${fmtLoad(G[0])}`:G.map(fmtLoad).join(', ');
   const kg=sug.weight==null?(kindOf(ex.name)==='bw'?t('bwShort'):L('Vælg vægt','Choose weight')):sug.small?L('Lidt ekstra vægt','A little extra weight'):kgText(ex.name,sug.weight);
   return {kg:upFirst(kg),reps:`${reps} ${u}`};
 }
@@ -2507,10 +2505,10 @@ const dropKept=re=>Object.keys(kept).forEach(k=>{ if (re.test(k)) delete kept[k]
 /* Mål, 1-rep PR og vejning i en rude: spørg, før det skrevne forsvinder */
 const FORMS={goal:'goal-save',max:'max-save',bw:'bw-save',meas:'mf-save'};
 let heldForm=null;
-const formDirty=()=>!!FORMS[sheetMode]&&[...sheet.querySelectorAll('input.field')].some(f=>f.value!==f.defaultValue&&f.value.trim()!==''&&!(f.id==='g-reps'&&['1','60'].includes(f.value)));
+const formDirty=()=>!!FORMS[sheetMode]&&[...sheet.querySelectorAll('input.field')].some(f=>f.value!==f.defaultValue&&(f.value.trim()!==''||sheetMode==='meas')&&!(f.id==='g-reps'&&['1','60'].includes(f.value)));
 function holdForm(){
   heldForm={mode:sheetMode,nodes:[...sheet.childNodes]}; sheetMode='held';
-  openSheet(L('Vil du gemme?','Save?'),`<p>${L('Du har skrevet tal, der ikke er gemt.','You entered numbers that are not saved.')}</p><div class="dbtns ask"><button type="button" class="keep" data-action="form-drop">${L('Gem ikke','Do not save')}</button><button type="button" class="yes" data-action="form-keep">${L('Gem','Save')}</button></div>`);
+  openSheet(L('Vil du gemme?','Save?'),`<p>${L('Dine ændringer er ikke gemt endnu.','Your changes are not saved yet.')}</p><div class="dbtns ask"><button type="button" class="keep" data-action="form-drop">${L('Gem ikke','Do not save')}</button><button type="button" class="yes" data-action="form-keep">${L('Gem','Save')}</button></div>`);
 }
 function backToForm(){ const h=heldForm; heldForm=null; sheetMode=h.mode; sheet.replaceChildren(...h.nodes); }
 
@@ -2582,8 +2580,8 @@ function wholeScale(lo,hi,most,fine){
 }
 function measChart(P,sd){
   const m=MEAS.find(m=>m[0]===measPick), nm=L(m[1],m[2]), S=wholeScale(Math.min(...P.map(p=>p.v)),Math.max(...P.map(p=>p.v)),8,true), W=Math.max(280,Math.min(640,innerWidth-58)), H=236, x0=66, x1=W-34, y0=14, y1=H-30, z=P[P.length-1], sp=z.x-P[0].x;
-  const X=p=>sp?x0+(x1-x0)*(p.x-P[0].x)/sp:(x0+x1)/2, Y=v=>y1-(y1-y0)*(v-S.lo)/(S.hi-S.lo), d=round2(z.v-P[0].v), few=P.every((p,i)=>!i||X(p)-X(P[i-1])>=40);
-  return `<div class="chart-wrap"><p class="ctitle"><b>${L(`${nm} i cm`,`${nm} in cm`)}</b>${sp?`<span>${d>0?'+':d<0?'−':''}${fmtLoad(Math.abs(d))} cm ${L('siden','since')} ${sd(P[0].d)}</span>`:''}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(`${nm} i cm`,`${nm} in cm`)}: ${P.map(p=>`${sd(p.d)} ${fmtLoad(p.v)}`).join(', ')}">${S.V.map(v=>`<line class="grid-line" x1="${x0-10}" x2="${W-8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis-label" x="${x0-16}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fmtLoad(v)} cm</text>`).join('')}<path class="mline" d="${P.map((p,i)=>`${i?'L':'M'}${X(p).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}"/>${P.map((p,i)=>`<circle class="mdot" cx="${X(p).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"/>${few||!i||p===z?`<text class="mval" x="${X(p).toFixed(1)}" y="${(Y(p.v)-10).toFixed(1)}" text-anchor="middle">${fmtLoad(p.v)}</text>`:''}`).join('')}<text class="axis-label" x="${X(P[0]).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(P[0].d)}</text>${sp?`<text class="axis-label" x="${X(z).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(z.d)}</text>`:''}</svg></div>`;
+  const X=p=>sp?x0+(x1-x0)*(p.x-P[0].x)/sp:(x0+x1)/2, Y=v=>y1-(y1-y0)*(v-S.lo)/(S.hi-S.lo), d=round2(z.v-P[0].v), few=P.every((p,i)=>!i||X(p)-X(P[i-1])>=40), tight=P.some((p,i)=>i&&X(p)-X(P[i-1])<11), W1=(x,s)=>s.length>9?Math.min(x,W-40):x;
+  return `<div class="chart-wrap"><p class="ctitle"><b>${L(`${nm} i cm`,`${nm} in cm`)}</b>${sp?`<span>${d>0?'+':d<0?'−':''}${fmtLoad(Math.abs(d))} cm ${L('siden','since')} ${sd(P[0].d)}</span>`:''}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L(`${nm} i cm`,`${nm} in cm`)}: ${P.map(p=>`${sd(p.d)} ${fmtLoad(p.v)}`).join(', ')}">${S.V.map(v=>`<line class="grid-line" x1="${x0-10}" x2="${W-8}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="axis-label" x="${x0-16}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fmtLoad(v)} cm</text>`).join('')}<path class="mline" d="${P.map((p,i)=>`${i?'L':'M'}${X(p).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ')}"/>${P.map((p,i)=>`${tight&&i&&p!==z?'':`<circle class="mdot" cx="${X(p).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="4.5"/>`}${few||!i||p===z?`<text class="mval" x="${X(p).toFixed(1)}" y="${(Y(p.v)-10).toFixed(1)}" text-anchor="middle">${fmtLoad(p.v)}</text>`:''}`).join('')}<text class="axis-label" x="${X(P[0]).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(P[0].d)}</text>${sp?`<text class="axis-label" x="${W1(X(z),sd(z.d)).toFixed(1)}" y="${H-8}" text-anchor="middle">${sd(z.d)}</text>`:''}</svg></div>`;
 }
 
 /* Tidligere kropsmål ligger i en rude, hvor de kan rettes og slettes */
@@ -2621,7 +2619,7 @@ function handle23(e){
   if (a==='today-ex'){ const en=picked(b); if (twice([...d.exercises,en])){ toast(L(`${en.name} er allerede på dagen.`,`${en.name} is already on this day.`)); return true; } en.tmp={w:STATE.currentWeek,ex:null,add:1}; d.exercises.push(en); focus.day=d.day; focus.ex=d.exercises.length-1; focus.set=null; focus.warm=false; touch(); sheet.close(); render(); scrollTo(0,0); return true; }
   if (a==='ex-extra'||a==='ex-bar'){ const k=a==='ex-bar'?'bars':'extra', S={...(STATE[k]||{})}, n=k==='bars'?Number(v):v; if (!n||n===20) delete S[ex.name]; else S[ex.name]=n; STATE[k]=S; touch(); const y=sheet.scrollTop; setSheet(); sheet.scrollTop=y; return true; }
   if (a==='rest-mode'){ const n=Number(v); STATE.settings.restMode=v==='off'?'off':n?'fixed':'auto'; if (n) STATE.settings.restSecs=n; if (v==='off') setRest(null); touch(); render(); return true; }
-  if (a==='form-drop'){ heldForm=null; sheet.close(); return true; }
+  if (a==='form-drop'){ const m=heldForm&&heldForm.mode; heldForm=null; if (m==='meas') measSheet(); else if (m==='bw') bwSheet(); else sheet.close(); return true; }
   if (a==='form-keep'){ backToForm(); sheet.querySelector(`[data-action="${FORMS[sheetMode]}"]`).click(); return true; }
   if (a==='fix-ex'){ if (fix) pickFor('fixpick',L('Tilføj øvelse','Add exercise')); return true; }
   if (a==='fix-pick'){
@@ -2636,6 +2634,35 @@ function handle23(e){
 const typesIn=x=>!!x&&x.matches&&x.matches('input:not([type=checkbox]):not([type=date]),textarea');
 document.addEventListener('focusin',e=>document.documentElement.classList.toggle('kb',typesIn(e.target)));
 document.addEventListener('focusout',()=>document.documentElement.classList.remove('kb'));
+/* ---------- Version 25: de 11 fund fra gennemgangen af 24 ---------- */
+
+/* En dag, hvor alle øvelser er sprunget over, er sprunget over og ikke misset */
+function dayOff(day){ const d=STATE.program.find(d=>d.day===day); return wk().skip.includes(day)||(!!d&&d.exercises.length>0&&!isLogged(day)&&d.exercises.every(skipped)); }
+
+/* Let uge og den letteste vægt: teksten skal passe til den vægt, der står */
+function fitText(sug,name,target){
+  if (isDeload()&&sug.weight!=null){
+    const w=sug.kg?lower(name,sug.kg,.9):sug.weight, less=w<sug.kg;
+    return {...sug,weight:w,trend:less?'down':'flat',status:'deload',goal:[],note:'',small:false,detail:less?L('Let uge: cirka 10 % lettere og færre sæt. Stop med god luft.','Light week: about 10% lighter and fewer sets. Stop with plenty left.'):L('Let uge: færre sæt. Stop med god luft.','Light week: fewer sets. Stop with plenty left.')};
+  }
+  if (sug.trend!=='down'||!(sug.kg>0)||sug.weight!==sug.kg) return sug;
+  const r=sug.reps||target;
+  return {...sug,trend:'flat',status:'hold',note:'',goal:sug.goal.length?sug.goal:Array(20).fill(r),detail:L(`Det er den letteste vægt her. Bliv på den, til alle sæt når ${r} reps.`,`This is the lightest weight here. Stay on it until every set reaches ${r} reps.`)};
+}
+
+/* Det stærkeste, man har vist for nylig: det estimerede maks eller en rigtig 1-rep PR fra det seneste halve år */
+function bestNow(name){
+  const P=weeklyE1(name).slice(-3), from=plusDays(todayISO(),-182), body=kindOf(name)==='bw'?bodyweightAt(STATE.currentWeek):0;
+  return Math.max(0,...P.map(p=>p.v),...maxesOf(name).filter(m=>m.date>=from).map(m=>m.kg+body));
+}
+
+/* Ugens rekorder: de største først. Mere vægt slår flere reps */
+function topPrs(P){ const up=({a,b})=>a.k>b.k?1+(a.k-b.k)/(loadOf(b)||a.k):(a.r-b.r)/b.r/100; return [...P].sort((x,y)=>up(y)-up(x)); }
+function prList(P){
+  if (!P.length) return `<p class="muted">${L('Ingen i denne uge.','None this week.')}</p>`;
+  const row=p=>`<li><span>${escHtml(p.n)}</span><b>${setText(p.a)}</b></li>`, S=topPrs(P), n=S.length>6?5:S.length, rest=S.slice(n);
+  return `<ul class="plain">${S.slice(0,n).map(row).join('')}</ul>${rest.length?`<details class="picker"><summary>${L(`Vis ${rest.length} mere`,`Show ${rest.length} more`)}</summary><ul class="plain">${rest.map(row).join('')}</ul></details>`:''}`;
+}
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -2698,7 +2725,7 @@ function recordDates(){
   return out;
 }
 const longDate = s => dateOf(s).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{weekday:'long',day:'numeric',month:'long'});
-function plannedOn(s){ return STATE.program.filter(d=>!isLogged(d.day) && !wk().skip.includes(d.day) && planned(d.day)===s && s>=todayISO()); }
+function plannedOn(s){ return STATE.program.filter(d=>!isLogged(d.day) && !dayOff(d.day) && planned(d.day)===s && s>=todayISO()); }
 function renderCalendar(){
   const ym=calMonth||todayISO().slice(0,7), first=ym+'-01', [y,m]=ym.split('-').map(Number), n=new Date(y,m,0).getDate(), rec=recordDates(), by={};
   STATE.log.forEach(e=>{ if (e.date) (by[e.date]=by[e.date]||[]).push(e); });
@@ -2795,7 +2822,7 @@ function weekMonday(){
 }
 function planned(day){ return wk().moves[day] || plusDays(weekMonday(),ALL_WEEKDAYS.indexOf(day)); }
 function isLogged(day){ return STATE.log.some(e=>e.w===STATE.currentWeek && e.day===day); }
-function openDays(){ return STATE.program.map(d=>d.day).filter(d=>!isLogged(d) && !wk().skip.includes(d) && planned(d)>=wk().start).sort((a,b)=>planned(a).localeCompare(planned(b))); }
+function openDays(){ return STATE.program.map(d=>d.day).filter(d=>!isLogged(d) && !dayOff(d) && planned(d)>=wk().start).sort((a,b)=>planned(a).localeCompare(planned(b))); }
 function missedDays(){ return openDays().filter(d=>planned(d)<todayISO()); }
 function shiftPlan(){
   let cur=STATE.log.some(e=>e.w===STATE.currentWeek && e.date===todayISO()) ? plusDays(todayISO(),1) : todayISO();
@@ -2868,10 +2895,10 @@ function goalHit(g){ return STATE.log.find(e=>e.ex===g.ex && e.k>=g.kg && e.r>=g
 function goalInfo(g){
   if (repGoal(g)){ const hit=goalHit(g), cur=Math.max(0,...STATE.log.filter(e=>e.ex===g.ex&&e.u!=='s').map(e=>e.r)), left=g.reps-cur; return {need:g.reps,cur:0,hit,pct:hit?100:Math.min(99,cur/g.reps*100),text:hit?L('Nået! Flot klaret.','Reached! Well done.'):L(`${fmtLoad(left)} ${left===1?'rep':'reps'} endnu.`,`${fmtLoad(left)} ${left===1?'rep':'reps'} to go.`)}; }
   if (isTimed(g.ex)){ const hit=goalHit(g), cur=Math.max(0,...STATE.log.filter(e=>e.ex===g.ex&&e.u==='s'&&e.k>=g.kg).map(e=>e.r)); return {need:g.reps,cur:0,hit,pct:hit?100:Math.min(99,cur/g.reps*100),text:hit?L('Nået! Flot klaret.','Reached! Well done.'):L(`${fmtLoad(g.reps-cur)} sekunder endnu.`,`${fmtLoad(g.reps-cur)} seconds to go.`)}; }
-  const need=goalNeed(g), hit=goalHit(g), P=weeklyE1(g.ex), cur=P.length?Math.max(...P.slice(-3).map(p=>p.v)):0, start=g.start||cur;
+  const need=goalNeed(g), hit=goalHit(g), P=weeklyE1(g.ex), cur=bestNow(g.ex), start=g.start||cur;
   if (hit) return {need,cur,pct:100,hit,text:L('Nået! Flot klaret.','Reached! Well done.')};
   const pct=cur<=0?0:Math.max(3,Math.min(99, need>start ? (cur-start)/(need-start)*100 : cur/need*100));
-  if (!P.length) return {need,cur,pct:0,text:L('Log øvelsen, så kommer der et bud på hvornår.','Log the exercise to get an estimate.')};
+  if (!P.length) return {need,cur,pct,text:L('Log øvelsen, så kommer der et bud på hvornår.','Log the exercise to get an estimate.')};
   if (cur>=need) return {need,cur,pct:99,text:L('Dit estimerede maks er der allerede. Prøv løftet, når du er frisk, og brug sikring eller en makker ved tunge løft.','Your estimated max is already there. Try the lift when fresh, and use safeties or a spotter for heavy lifts.')};
   const Q=P.slice(-8), useDate=Q.every(p=>p.x) && Q[Q.length-1].x-Q[0].x>=14, X=Q.map(p=>useDate?p.x/7:p.w), n=Q.length;
   if (n<3 || X[n-1]-X[0]<2) return {need,cur,pct,text:L('Der skal bruges mindst tre ugers log, før jeg kan give et bud.','At least three weeks of logs are needed for an estimate.').replace('før jeg kan give et bud','før der kan gives et bud')};
@@ -2926,7 +2953,7 @@ function weekSummary(w){
   return `<div class="nums"><div><b>${st.days}</b><span>${L('træninger','sessions')}</span></div><div><b>${st.sets}</b><span>${L('sæt','sets')}</span></div><div><b>${nf(st.lift)}</b><span>${L('kg løftet','kg lifted')}${diff!=null&&w<STATE.currentWeek?`<br>${diff>0?'+':diff<0?'−':''}${Math.abs(diff)} % ${L('fra uge','from week')} ${w-1}`:''}</span></div></div>
     <h3>${L('Det har du ramt','What you trained')}</h3>${heatMap('w'+w)}
     <h3>${L('Fokus','Focus')}</h3><ul class="plain">${weekTips(w,st).map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${w===STATE.currentWeek?renderWeak():''}
-    <h3>${L('Nye rekorder','New records')}</h3>${st.prs.length?`<ul class="plain">${st.prs.map(p=>`<li><span>${escHtml(p.n)}</span><b>${setText(p.a)}</b></li>`).join('')}</ul>`:`<p class="muted">${L('Ingen i denne uge.','None this week.')}</p>`}`;
+    <h3>${L('Nye rekorder','New records')}</h3>${prList(st.prs)}`;
 }
 function renderWeekTab(){
   const w=Math.min(STATE.currentWeek,Math.max(1,sumWeek||STATE.currentWeek));
@@ -2938,7 +2965,7 @@ const MEAS=[['arm','Overarm','Upper arm'],['chest','Bryst','Chest'],['waist','Ta
 let measPick='arm';
 function renderMeasures(){
   const M=[...(STATE.measures||[])].sort((a,b)=>a.date.localeCompare(b.date)), P=M.filter(m=>m[measPick]!=null).map(m=>({x:dateOf(m.date).getTime()/DAYMS,v:m[measPick],d:m.date}));
-  const today=M.find(m=>m.date===todayISO())||{}, sd=s=>dateOf(s).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{day:'numeric',month:'short'});
+  const today=M.find(m=>m.date===todayISO())||{}, sd=shortDate;
   let chart='';
   if (P.length){
     chart=measChart(P,sd);
@@ -2993,14 +3020,14 @@ function strengthChart(g,goal){
   const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goal.kg>hi&&goal.kg<=hi*1.35?goal.kg:null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
   const X=w=>x0+(x1-x0)*(w-P[0].w)/(P[P.length-1].w-P[0].w), Y=v=>y1-(y1-y0)*(v-lo+pad)/(top-lo+pad), f=v=>v.toFixed(1), at=p=>`${f(X(p.w))} ${f(Y(p.v))}`;
   let best=null; const rec=P.map(p=>{ const r=heavier(p.e,best); if (r) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=(kg?38:22));
-  const last=P.length-1, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
+  const last=P.length-1, tight=(x1-x0)/last<11, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
   const every=Math.ceil((P[last].w-P[0].w+1)/7), ticks=P.filter((p,i)=>i===last||((p.w-P[0].w)%every===0&&P[last].w-p.w>=every));
   const mid=i=>i<0?0:i>=last?W:(X(P[i].w)+X(P[i+1].w))/2;
   return `<svg class="schart" viewBox="0 0 ${W} ${H}" role="group" aria-label="${escAttr(L(`${g.name} uge for uge`,`${g.name} week by week`))}">
     <path class="sa" d="M${at(P[0])}${P.slice(1).map(p=>'L'+at(p)).join('')}L${f(X(P[last].w))} ${y1}L${x0} ${y1}Z"/>
     <text class="st" x="0" y="13">${g.unit==='kg'?L('Tungeste sæt hver uge, i kg','Heaviest set each week, in kg'):g.sec?L('Sekunder i ugens bedste sæt','Seconds in the best set each week'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</text>
     ${need?`<line class="sg" x1="0" x2="${W}" y1="${f(Y(need))}" y2="${f(Y(need))}"/><text class="st" x="0" y="${f(Y(need)-7)}">${L('Mål','Goal')} ${half(need)} kg</text>`:''}
-    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/><text class="sr ${roomy||!i?'all':''} ${i===last?'on':''}" data-w="${p.w}" x="${f(X(p.w))}" y="${f(Y(p.v)-13)}" text-anchor="middle">${fmtLoad(p.v)}</text>`).join('')}
+    ${line}${P.map((p,i)=>`<circle class="sd ${tight&&i&&i<last?'far':''} ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/><text class="sr ${roomy||!i?'all':''} ${i===last?'on':''}" data-w="${p.w}" x="${f(X(p.w))}" y="${f(Y(p.v)-13)}" text-anchor="middle">${fmtLoad(p.v)}</text>`).join('')}
     ${ticks.map(p=>`<text class="st" x="${f(X(p.w))}" y="${kg?H-24:H-6}" text-anchor="middle">${t('weekAxisAbbrev',p.w)}</text>${kg?`<text class="st" x="${f(X(p.w))}" y="${H-6}" text-anchor="middle">${fmtLoad(p.e.r)} ${g.sec?SEK():'reps'}</text>`:''}`).join('')}
     ${P.map((p,i)=>`<rect class="sh" x="${f(mid(i-1))}" y="0" width="${f(mid(i)-mid(i-1))}" height="${H}" tabindex="0" role="button" data-action="str-week" data-v="${p.w}" aria-label="${t('weekHeading',p.w)}: ${escAttr(setText(p.e))}"/>`).join('')}
   </svg>`;
@@ -3086,7 +3113,7 @@ function handleMoreClick(e){
     const odd=badKg(kg)||badReps(n,r); if (odd){ toast(odd); return true; }
     if ((STATE.goals||[]).some(g=>g.ex===n&&g.kg===kg&&g.reps===r)){ toast(L('Det mål har du allerede.','You already have that goal.')); return true; }
     if (goalHit({ex:n,kg,reps:r})){ toast(L('Det har du allerede løftet. Sæt et højere mål.','You have already lifted that. Set a higher goal.')); return true; }
-    const P=weeklyE1(n); STATE.goals=[...(STATE.goals||[]),{ex:n,kg,reps:r,date:todayISO(),start:P.length?Math.max(...P.slice(-3).map(p=>p.v)):0}];
+    const P=weeklyE1(n); STATE.goals=[...(STATE.goals||[]),{ex:n,kg,reps:r,date:todayISO(),start:bestNow(n)}];
     touch(); sheet.close(); render(); toast(L('Målet er gemt. Se det under Fremgang.','Goal saved. Find it under Progress.')); return true; }
   if (a==='goal-del'){ const g=STATE.goals[Number(b.dataset.idx)]; if (g) askDelete(L('Slet målet?','Delete the goal?'),`${escHtml(g.ex)}: ${goalText(g)}. ${L('Din log bliver.','Your log stays.')}`,L('Slet målet','Delete goal'),()=>{ STATE.goals=STATE.goals.filter(x=>x!==g); touch(); render(); toast(L('Målet er slettet.','Goal deleted.')); }); return true; }
   if (a==='sum-week'){ sumWeek=Number(v); render(); return true; }
@@ -3256,7 +3283,7 @@ function renderDayPanelEdit(dayObj){
       <input type="number" class="edit-target" inputmode="numeric" aria-label="${escAttr(ex.name)||L('Øvelse','Exercise')+' '+(i+1)}, ${isTimed(ex.name)?L('sekunder','seconds'):'reps'}" min="1" value="${ex.target != null && ex.target !== '' ? (ex.st ? ex.target : goalOf(ex)) : ''}" placeholder="${t('repsPlaceholder')}">
       <input type="number" class="edit-sets" inputmode="numeric" aria-label="${escAttr(ex.name)||L('Øvelse','Exercise')+' '+(i+1)}, ${L('sæt','sets')}" min="1" max="10" value="${ex.sets || 3}" placeholder="${t('setsPlaceholder')}">
       <button type="button" class="edit-remove" data-action="remove-exercise" data-idx="${i}" aria-label="${t('removeExAria')}">×</button>
-      <select class="edit-kind" aria-label="${t('colKg')}">${[['load','kindLoad'],['bar','kindBar'],['bw','kindBw']].map(([v,l])=>`<option value="${v}" ${(ex.kind||'load')===v?'selected':''}>${t(l)}</option>`).join('')}</select>
+      <select class="edit-kind" aria-label="${t('colKg')}">${[['load','kindLoad'],['bar','kindBar'],['bw','kindBw']].map(([v,l])=>`<option value="${v}" ${(ex.kind||'load')===v?'selected':''}>${t(l)}${v==='bar'?` (${fmtLoad(barOf((ex.name||'').trim()))} kg)`:''}</option>`).join('')}</select>
       <button type="button" class="edit-swap" data-action="swap-row" data-idx="${i}">${(ex.name||'').trim()?L('Byt øvelse','Swap exercise'):L('Vælg øvelse','Choose exercise')}</button>
     </div>`).join('');
   const weekdayOptions = ALL_WEEKDAYS.map(w => `<option value="${w}" ${w===M.day?'selected':''}>${dayLabel(w)}</option>`).join('');
@@ -3350,7 +3377,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 24</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 25</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -3377,6 +3404,7 @@ function buildChartSVG(seriesList, title){
     return weeks.map(w => {
       const p = data.find(pt=>pt.week===w);
       if (!p || p.value==null) return '';
+      if (plotW/(span||1)<11 && w!==weeks[0] && w!==weeks[weeks.length-1]) return '';
       const x=xFor(weekIndex[w]), y=yFor(p.value);
       return `<circle class="pt ${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5"><title>${t('weekHeading', w)}: ${fmtKg(p.value)} kg</title></circle>`;
     }).join('');
