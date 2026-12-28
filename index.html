@@ -798,6 +798,16 @@
   .su-use{position:sticky;bottom:0;margin:20px -16px -28px;padding:12px 16px 16px;background:var(--bg)}.su-use .go{background:var(--accent);color:var(--accent-ink)}
   .su-ask .su-list button[aria-pressed=true]::after{content:"";flex:none;width:8px;height:15px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
   .su-ask .link-btn{margin-left:-6px}
+  /* Version 17: byt øvelse */
+  .swnote{color:var(--ink-soft);margin:0 0 12px;line-height:1.45}.seg+.swnote{margin-top:10px}.sheet h3.swh{margin:18px 0 4px;overflow-wrap:anywhere}.sheet .in>h3.swh:first-child{margin-top:0}
+  .swlist button{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:78px;padding:8px 0;text-align:left;border-top:1px solid var(--border);touch-action:manipulation}
+  .swlist button:active{background:var(--surface-2)}.swlist .pic{border-radius:10px;overflow:hidden}
+  .swlist b,.swlist small{display:block;overflow-wrap:anywhere}.swlist b{line-height:1.25}.swlist small{margin-top:2px;font-size:.92rem;line-height:1.3;color:var(--ink-soft)}
+  .swall{position:sticky;bottom:0;margin:0 -16px -28px;padding:10px 16px 16px;background:var(--bg);border-top:1px solid var(--border)}.swall button{width:100%;min-height:50px}.swback{min-height:44px;margin:0 0 8px;font-weight:600;color:var(--accent)}
+  .swback::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 1px 3px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+  .swsel{margin-top:10px}.swsel select{min-width:0;font-size:16px}
+  .lib button:disabled{opacity:.55}
+  .edit-row .edit-core{grid-column:2/3;gap:4px;white-space:nowrap}.edit-row .edit-swap{grid-column:3/5;min-height:44px;padding:0 4px;white-space:nowrap;font-size:.95rem;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-weight:600}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1526,7 +1536,7 @@ function libMatches(){
   const q=libFilter.q.trim().toLowerCase(), g=GROUPS.find(g=>g[0]===libFilter.g);
   return LIB.filter(x=>(!q || [x.n,...x.al,...x.m1.flatMap(m=>MUS[m])].some(s=>s.toLowerCase().includes(q))) && (!g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq));
 }
-function cardHtml(x, action){ return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}">${picHtml(x)}<b>${escHtml(x.n)}</b><small>${musNames(x.m1)} · ${L(...EQ[x.eq]).toLowerCase()}</small></button>`; }
+function cardHtml(x, action){ return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${action==='swap-to'&&swapTaken(x)?'disabled':''}>${picHtml(x)}<b>${escHtml(x.n)}</b><small>${action==='swap-to'&&swapTaken(x)?L('Er på dagen','Already on this day')+' · ':''}${musNames(x.m1)} · ${L(...EQ[x.eq]).toLowerCase()}</small></button>`; }
 function libGrid(action){ const m=libMatches(); return m.length ? m.map(x=>cardHtml(x,action)).join('') : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
 function libControls(){
   const b=(k,v,l)=>`<button type="button" data-action="lib-filter" data-k="${k}" data-v="${v}" aria-pressed="${libFilter[k]===v}">${l}</button>`;
@@ -1595,12 +1605,64 @@ function tmpLine(d,ex){
   return `<span class="ssline">${ex.tmp.ex?`${L('Kun i dag i stedet for','Today only, instead of')} ${escHtml(ex.tmp.ex.name)}`:L('Kun i dag','Today only')}</span>${daySets(d.day,ex.name).length?'':` <button type="button" class="hbtn" data-action="swap-undo">${L('Fortryd bytte','Undo swap')}</button>`}`;
 }
 
-function swapSheet(ex){
-  sheetMode='swap'; const x=findLib(ex.name); const day=dayNow();
-  const alt = LIB.filter(y=>y!==x && (!x || y.p===x.p || y.m1[0]===x.m1[0]) && !day.exercises.some(e=>findLib(e.name)===y)).sort((a,b)=>x?(b.p===x.p)-(a.p===x.p):0);
-  openSheet(L('Byt øvelse','Swap exercise'), `<div class="seg" style="margin-bottom:10px">${[['today',L('Kun i dag','Today only')],['fixed',L('Fast i programmet','Change program')]].map(([v,l])=>`<button type="button" data-action="swap-mode" data-v="${v}" aria-pressed="${swapMode===v}">${l}</button>`).join('')}</div><p>${swapMode==='today'?L(`Godt, når maskinen er optaget. ${escHtml(ex.name)} er tilbage i næste uge.`,`Good when the machine is taken. ${escHtml(ex.name)} is back next week.`):L(`Erstatter ${escHtml(ex.name)} fra nu af.`,`Replaces ${escHtml(ex.name)} from now on.`)}</p><div class="lib">${alt.map(y=>cardHtml(y,'swap-to')).join('')}</div>`);
+/* ---------- Byt øvelse (version 17): først øvelser for de samme muskler, derefter hele listen ----------
+   Bruges både under Træning (swapRow=null, bytter via swapExercise) og når man retter en dag (swapRow=rækken i editDraft). */
+let swapRow=null, swapAll=false;
+const swapEx = () => swapRow==null ? dayNow().exercises[focus.ex] : editDraft[swapRow];
+const swapDay = () => swapRow==null ? dayNow().exercises : editDraft;
+const swapTaken = y => swapDay().some(e=>findLib(e.name)===y);
+/* Hvor godt y erstatter x. 0 = træner ikke det samme */
+function swapScore(x,y){
+  const both=y.m1.filter(m=>x.m1.includes(m)), helps=y.m1.filter(m=>x.m2.includes(m));
+  if (!both.length && !helps.length) return 0;
+  let s=both.length*3+(y.p===x.p?4:0)+(y.m1[0]===x.m1[0]?2:0)+y.m2.filter(m=>x.m2.includes(m)).length*.5;
+  y.m1.forEach(m=>{ if (!x.m1.includes(m)) s-=x.m2.includes(m)?.5:1.5; });
+  if (!both.length) s=helps.length*.5-(y.m1.length-helps.length)*.2;   // kun som nødløsning, når næsten intet andet træner musklen
+  return Math.max(.1, s-(y.lv>1?.4:0));
 }
-function pickSheet(){ sheetMode='pick'; openSheet(L('Vælg øvelse','Choose exercise'), `<div id="lib-controls">${libControls()}</div><div class="lib" id="lib-grid">${libGrid('pick-ex')}</div>`); }
+/* Højst seks. Dem, man ikke har udstyr til eller vil undgå, er kun i den fulde liste. Blander udstyr, så der er noget, når maskinen er optaget */
+function swapSimilar(x){
+  if (!x) return [];
+  const f=STATE.settings.planner, C=LIB.filter(y=>y!==x && !swapTaken(y) && (!f || allowed(y,f))).map(y=>({y,s:swapScore(x,y)})).filter(c=>c.s>0), good=C.filter(c=>c.s>=1), pool=good.length>=3?good:C, max=good.length>=3?6:3, out=[];
+  while (pool.length && out.length<max){
+    let bi=0, bs=-1; pool.forEach((c,i)=>{ const s=c.s-out.filter(o=>o.eq===c.y.eq).length*.6; if (s>bs+1e-9){ bs=s; bi=i; } });
+    out.push(pool.splice(bi,1)[0].y);
+  }
+  return out;
+}
+const musAnd = a => { const N=a.map(m=>L(...MUS[m])); return N.length>1?N.slice(0,-1).join(', ')+L(' og ',' and ')+N[N.length-1]:N.join(''); };
+const upFirst = s => s.charAt(0).toUpperCase()+s.slice(1);
+function swapRowHtml(y){
+  return `<button type="button" data-action="swap-to" data-name="${escAttr(y.n)}">${picHtml(y)}<span><b>${escHtml(y.n)}</b><small>${upFirst(musAnd(y.m1))}${y.m2.length?L(`, lidt ${musAnd(y.m2)}`,`, some ${musAnd(y.m2)}`):''}</small><small>${L(...EQ[y.eq])}</small></span></button>`;
+}
+function swapSheet(){
+  sheetMode='swap'; const ex=swapEx(), x=findLib(ex.name), name=escHtml((ex.name||'').trim()), S=swapSimilar(x), all=swapAll||!S.length;
+  const seg=swapRow==null?`<div class="seg">${[['today',L('Kun i dag','Today only')],['fixed',L('Fast i programmet','Change program')]].map(([v,l])=>`<button type="button" data-action="swap-mode" data-v="${v}" aria-pressed="${swapMode===v}">${l}</button>`).join('')}</div><p class="swnote">${swapMode==='today'?L(`${name} er tilbage i næste uge.`,`${name} is back next week.`):L(`Erstatter ${name} fra nu af.`,`Replaces ${name} from now on.`)}</p>`:'';
+  const why=S.length||!name?'':`<p class="swnote">${x?L(`Der er ingen lignende øvelser til ${name}. Vælg en anden her.`,`There is nothing similar to ${name}. Choose another here.`):L(`Appen kender ikke musklerne i ${name}. Vælg en muskel eller søg.`,`The app does not know the muscles in ${name}. Choose a muscle or search.`)}</p>`;
+  openSheet(name?L('Byt øvelse','Swap exercise'):L('Vælg øvelse','Choose exercise'), seg+(all
+    ? `${S.length?`<button type="button" class="swback" data-action="swap-all" data-v="">${L('Lignende øvelser','Similar exercises')}</button>`:''}${why}<div id="lib-controls">${pickControls()}</div><div class="lib" id="lib-grid">${libGrid('swap-to')}</div>`
+    : `<h3 class="swh">${L(`I stedet for ${name}`,`Instead of ${name}`)}</h3><p class="swnote">${L('Træner','Trains')} ${musAnd(x.m1)}${x.m2.length?L(`, lidt ${musAnd(x.m2)}`,`, some ${musAnd(x.m2)}`):''}.</p><div class="swlist">${S.map(y=>swapRowHtml(y)).join('')}</div><div class="swall"><button type="button" class="btn-secondary" data-action="swap-all" data-v="1">${L('Vælg noget helt andet','Choose something else')}</button></div>`));
+}
+function openSwap(row){ swapRow=row; swapAll=false; swapMode='today'; libFilter={q:'',g:'',eq:''}; swapSheet(); }
+/* Tilbage-knappen: fra hele listen til de lignende øvelser, før arket lukkes */
+function swapBack(){ if (!sheet.open||sheetMode!=='swap'||!swapAll) return false; swapAll=false; swapSheet(); return true; }
+/* Bytter i kladden. Reps, sæt, pause, kommentar og supersæt følger med. Intet gemmes, før dagen gemmes */
+function swapDraft(x){
+  const old=editDraft[swapRow], en=newEntry(x), was=(old.name||'').trim();
+  if (was){ if (old.target) en.target=old.target; if (old.sets) en.sets=old.sets; if (old.rest) en.rest=old.rest; if (old.tmp&&!old.tmp.ex) en.tmp=old.tmp;
+    const m=mateIdx({exercises:editDraft},swapRow); if (m>=0){ en.ss=old.ss; editDraft[m].ss=en.name; }
+    noteDraft.forEach(n=>{ if (n.target===old.name) n.target=en.name; }); }
+  editDraft[swapRow]=en; noteBig(x,en.name);
+  return was;
+}
+/* Muskel og udstyr som to lister ved siden af hinanden, så man aldrig skal rulle til siden */
+function pickControls(){
+  const sel=(k,l,O)=>`<select class="field" data-lf="${k}" aria-label="${l}">${O.map(([v,n])=>`<option value="${v}" ${libFilter[k]===v?'selected':''}>${n}</option>`).join('')}</select>`;
+  return `<input class="field" id="lib-q" type="search" autocomplete="off" placeholder="${L('Søg efter øvelse eller muskel','Search exercise or muscle')}" aria-label="${L('Søg','Search')}" value="${escAttr(libFilter.q)}">
+    <div class="form2 swsel">${sel('g',L('Muskel','Muscle'),[['',L('Alle muskler','All muscles')],...GROUPS.map(g=>[g[0],L(g[2],g[3])])])}${sel('eq',L('Udstyr','Equipment'),[['',L('Alt udstyr','All equipment')],...Object.keys(EQ).map(e=>[e,L(...EQ[e])])])}</div>`;
+}
+sheet.addEventListener('change',e=>{ const k=e.target.dataset&&e.target.dataset.lf; if (k){ libFilter[k]=e.target.value; paintGrid(); } });
+function pickSheet(){ sheetMode='pick'; openSheet(L('Vælg øvelse','Choose exercise'), `<div id="lib-controls">${pickControls()}</div><div class="lib" id="lib-grid">${libGrid('pick-ex')}</div>`); }
 function newEntry(x, target){ return {name:ownName(x), target:target||(['curl','tri','lraise','fraise','rear','fly','calf','abs','add','abd','kneeext','kneeflex','shrug'].includes(x.p)?12:8), sets:3, core:x.p==='abs', kind:libKind(x)}; }
 function noteBig(x,name){ if (x.eq==='bar' && ['hpress','squat','hinge','thrust'].includes(x.p) && !isCompound(name)) STATE.settings.compoundExercises.push(name); }
 
@@ -1911,10 +1973,13 @@ function handlePlanClick(e){
   if (a==='show-ex'){ detailSheet(x); return true; }
   if (a==='lib-filter'){ libFilter[b.dataset.k]=b.dataset.v; const root=sheet.open?sheet:document; root.querySelectorAll('[data-action="lib-filter"]').forEach(y=>y.setAttribute('aria-pressed',libFilter[y.dataset.k]===y.dataset.v)); paintGrid(); return true; }
   if (a==='add-to-day'){ const d=STATE.program.find(d=>d.day===b.dataset.day), en=newEntry(x); d.exercises.push(en); noteBig(x,en.name); focus.day=null; touch(); render(); detailSheet(x); toast(L(`${x.n} er lagt ind ${dayDisplayName(d.day).toLowerCase()}.`,`${x.n} added to ${dayDisplayName(d.day)}.`)); return true; }
-  if (a==='swap-mode'){ swapMode=b.dataset.v; swapSheet(dayNow().exercises[focus.ex]); return true; }
+  if (a==='swap-mode'){ swapMode=b.dataset.v; const y=sheet.scrollTop; swapSheet(); sheet.scrollTop=y; return true; }
   if (a==='swap-undo'){ undoSwap(dayNow()); touch(); render(); return true; }
-  if (a==='open-swap'){ swapMode='today'; const d=dayNow(); swapSheet(d.exercises[focus.ex]); return true; }
+  if (a==='open-swap'){ openSwap(null); return true; }
+  if (a==='swap-row'){ syncDraftFromDOM(); syncNoteDraftFromDOM(); openSwap(Number(b.dataset.idx)); return true; }
+  if (a==='swap-all'){ swapAll=!!b.dataset.v; swapSheet(); return true; }
   if (a==='swap-to'){
+    if (swapRow!=null){ const was=swapDraft(x), nu=editDraft[swapRow].name; sheet.close(); render(); toast(was?L(`${was} er byttet til ${nu}. Husk at gemme dagen.`,`${was} swapped for ${nu}. Remember to save the day.`):L(`${nu} er valgt. Husk at gemme dagen.`,`${nu} chosen. Remember to save the day.`)); return true; }
     swapExercise(dayNow(),x); scrollTo(0,0); focus.set=null; sheet.close(); touch(); render(); return true;
   }
   if (a==='pick-from-lib'){ syncDraftFromDOM(); syncNoteDraftFromDOM(); pickSheet(); return true; }
@@ -1929,7 +1994,7 @@ function handlePlanClick(e){
   if (a==='save-bw-first'){ const kg=num(document.getElementById('bw-first').value); if (isNaN(kg)||kg<=0){ toast(t('enterValidWeight')); return true; } STATE.bodyweight.push({week:STATE.currentWeek,kg,date:todayISO()}); touch(); render(); toast(t('bodyweightSavedWeek',STATE.currentWeek)); return true; }
   return false;
 }
-function paintGrid(){ const root=sheet.open?sheet:document, g=root.querySelector('#lib-grid'); if (g) g.innerHTML=libGrid(sheet.open?'pick-ex':'show-ex'); }
+function paintGrid(){ const root=sheet.open?sheet:document, g=root.querySelector('#lib-grid'); if (g) g.innerHTML=libGrid(sheet.open?(sheetMode==='swap'?'swap-to':'pick-ex'):'show-ex'); }
 /* ---------- Muskelkort for ugen ---------- */
 const CODES_OF={}; Object.entries(SVG_OF).forEach(([c,ms])=>ms.forEach(m=>(CODES_OF[m]=CODES_OF[m]||[]).push(c)));
 function muscleSets(S){
@@ -2521,6 +2586,7 @@ function renderDayPanelEdit(dayObj){
       <button type="button" class="edit-remove" data-action="remove-exercise" data-idx="${i}" aria-label="${t('removeExAria')}">×</button>
       <select class="edit-kind" aria-label="${t('colKg')}">${[['load','kindLoad'],['bar','kindBar'],['bw','kindBw']].map(([v,l])=>`<option value="${v}" ${(ex.kind||'load')===v?'selected':''}>${t(l)}</option>`).join('')}</select>
       <label class="edit-core"><input type="checkbox" class="edit-core-cb" ${ex.core ? 'checked' : ''}> ${t('coreLabel')}</label>
+      <button type="button" class="edit-swap" data-action="swap-row" data-idx="${i}">${(ex.name||'').trim()?L('Byt øvelse','Swap exercise'):L('Vælg øvelse','Choose exercise')}</button>
     </div>`).join('');
   const weekdayOptions = ALL_WEEKDAYS.map(w => `<option value="${w}" ${w===dayObj.day?'selected':''}>${dayLabel(w)}</option>`).join('');
   const exNameOptions = editDraft.filter(ex=>(ex.name||'').trim());
@@ -2686,7 +2752,7 @@ function renderSettingsPanel(){
     </div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 16</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 17</p>
     ${Profiles.update()}
   </section>`;
 }

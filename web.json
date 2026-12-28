@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "minApp": 2,
  "files": {
   "cloud.js": "484e27ec0ce5020b9067700d8abddd651dbaf465a2e3f68e3e266c64e32bfab0",
@@ -11,8 +11,8 @@
   "fonts/barlow-condensed-600.woff2": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
   "fonts/barlow-condensed-700.woff2": "7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf",
   "img.js": "afdbcd000cf5e5f3adc0b5d18bca1225e4ba3a8f232db10e6b88e4aafb98762d",
-  "index.html": "0a601cf1405b4985850a88b11c801b957ec11f409e68a0b1226c239a7f1edb00",
-  "profiles.js": "a9aedb013dcd52b7e9aa746bac9c2915293cb3558a608d69010968230e30fb18",
-  "version.txt": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+  "index.html": "2444a3358b4da4bd51c4afd599e3041d7af0a52e8b91cbfce67c6969d3a557c8",
+  "profiles.js": "fe1291773f26f944ea0054e5e0cd02f40d7a7116621ee210ca7c3b4e001fda51",
+  "version.txt": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5"
  }
 }

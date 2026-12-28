@@ -205,6 +205,7 @@
   window.appSaved=ok=>{ if (me) toast(ok?T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
+    if (swapBack()) return true;
     if (sheet.open){ sheet.close(); return true; }
     if (programBack()) return true;
     if (PAGES.includes(currentTab)){ currentTab=(lastDay&&STATE.program.some(d=>d.day===lastDay))?lastDay:defaultTabForToday(); render(); scrollTo(0,0); return PAGES.includes(currentTab)?false:true; }
