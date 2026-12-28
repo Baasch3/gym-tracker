@@ -72,7 +72,7 @@
       net(err,async()=>{ const uid=await C.signIn(p.id,p.email,c); if (uid!==p.uid) throw 0; p.code=mk(c); upd(p); enter(); }); } // adgangskoden er skiftet på en anden telefon
     if (v==='join'){
       const name=val('p-name').trim().slice(0,30), m=mail(val('p-m')), c=val('p-c1'); if (!name) return err(T('Skriv et navn.','Enter a name.')); const x=pwOk(c,val('p-c2')); if (x){ $('#p-c1',box).focus(); return err(x); }
-      net(err,async()=>{ const id=newId(), uid=await C.signUp(id,m,c); add({id,name,uid,email:m,code:mk(c),lock:false}); }); }
+      net(err,async()=>{ const id=newId(), uid=await C.signUp(id,m,c); add({id,name,uid,email:m,code:mk(c),lock:false,fresh:true}); }); }
     if (v==='acc'){
       const m=mail(val('p-m')), c=val('p-c');
       net(err,async()=>{ const old=P.find(p=>p.email===m), id=old?old.id:newId(), uid=await C.signIn(id,m,c); if (old&&old.uid===uid){ old.code=mk(c); upd(old); sel=old; enter(); } else add({id:old?newId():id,name:m.split('@')[0].slice(0,30),uid,email:m,code:mk(c),lock:false,auto:true}); }); }
@@ -83,10 +83,10 @@
   function add(p){ if (!writeP([...readP(),p])) throw new Error('save'); sel=p; enter(); }
   /* Skyen: hvad den må se, og hvad der sker, når der kommer noget nyt fra en anden telefon. */
   const typing=()=>{ const a=document.activeElement; return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#app')&&!/^f-(kg|reps)$/.test(a.id)&&a.type!=='checkbox'); };
-  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); },
+  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); },
     applied(){
       ensureDefaults(STATE); const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
-      persistAsync(); if (hooks.busy()) return;
+      persistAsync(); if (hooks.busy()) return; if (setupShown&&!setupMode()) currentTab=defaultTabForToday();   // programmet kom fra kontoen
       applyTheme(); document.documentElement.lang=lang(); const d=STATE.program.find(x=>x.day===currentTab); if (!d&&!PAGES.includes(currentTab)) currentTab=defaultTabForToday(); if (!d||!d.exercises[focus.ex]) focus.day=null;
       const k=$('#f-kg'), r=$('#f-reps'), o=k&&[k.value,r.value,document.activeElement&&document.activeElement.id]; render();
       if (o&&d&&$('#f-kg')&&(o[2]==='f-kg'||o[2]==='f-reps')){ $('#f-kg').value=o[0]; $('#f-reps').value=o[1]; $('#'+o[2]).focus(); paintBar(); } } };
@@ -111,6 +111,9 @@
       if (!P.length) go(C?'join':'new'); else if (P.length===1) go('login',P[0].id); else go('list');
     },
     demo:()=>demo,
+    /* Logget ind på en konto, der ikke er hentet endnu: vent med spørgsmålene, for kontoen har nok et program */
+    fetching:()=>!!(C&&me&&me.uid&&!me.fresh&&!C.status().joined),
+    fetchState:()=>C.status().s,
     banner(){ return !demo?'':`<div class="demo-bar" role="status"><span>${T('Testdata. Din egen log er ikke rørt.','Test data. Your own log is untouched.')}</span><button type="button" data-app="demo-off">${T('Afslut','Exit')}</button></div>`; },
     demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med fem ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with five weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
     /* Download og upload står øverst i Indstillinger og bliver stående under testdata. Download giver altid den rigtige log. */

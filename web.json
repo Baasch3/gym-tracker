@@ -1,8 +1,8 @@
 {
- "version": 15,
+ "version": 16,
  "minApp": 2,
  "files": {
-  "cloud.js": "fb38c15783816312e80514b6144498839bcde06089f70f686624da18ebd48467",
+  "cloud.js": "484e27ec0ce5020b9067700d8abddd651dbaf465a2e3f68e3e266c64e32bfab0",
   "firebase-config.js": "99bcc6c2b34b3d3c4de3dc79afc4bcac7bdfa33c8dfc3663e75ba437d426228b",
   "fonts/barlow-400.woff2": "ecda3dececea6918d19387ac89daa048fad345cbbb42abdbc8a151a6bdcf5e3a",
   "fonts/barlow-500.woff2": "2bb52fb4fc06f72bb4207d0ef3961530ae27fb9cddbda5581d70b14ba44e3d4e",
@@ -11,8 +11,8 @@
   "fonts/barlow-condensed-600.woff2": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
   "fonts/barlow-condensed-700.woff2": "7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf",
   "img.js": "afdbcd000cf5e5f3adc0b5d18bca1225e4ba3a8f232db10e6b88e4aafb98762d",
-  "index.html": "aeb30047abdd5d9ad59eab7c67f7b56d703ca6680a90b72f5bdbc676bfceead6",
-  "profiles.js": "645abd36d8aaaf06869cbe11d69ecb2a8728c7685f149456dcab0391b78a4c13",
-  "version.txt": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+  "index.html": "0a601cf1405b4985850a88b11c801b957ec11f409e68a0b1226c239a7f1edb00",
+  "profiles.js": "a9aedb013dcd52b7e9aa746bac9c2915293cb3558a608d69010968230e30fb18",
+  "version.txt": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
  }
 }

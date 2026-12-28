@@ -785,6 +785,19 @@
   .dbtns svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .cmp{margin:0 0 12px}.cmp div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--border)}.cmp dt{color:var(--ink-soft)}.cmp dd{margin:0;font-weight:600;text-align:right}
   .dbtns.ask{margin-top:18px}.dbtns .keep{background:var(--surface-2);color:var(--ink);border:1px solid var(--border)}.dbtns .kill{background:var(--stop);color:#fff}
+  /* Version 16: nye brugere vælger program */
+  .su{padding-bottom:28px}
+  .su-ask{min-height:100vh;min-height:100dvh;background:var(--panel);color:#fff;padding:28px max(22px,calc(50% - 230px)) 32px}
+  .su-ask h2{font:700 2.6rem/1.02 "Barlow Condensed",sans-serif;margin:0 0 12px;text-wrap:balance}.su-ask p{color:#d5e0ff;line-height:1.5;margin:0}
+  .su-ask .pback,.su-ask .link-btn{color:#fff}.su-ask .link-btn{min-height:48px;margin-top:16px}.su-ask button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .su-at{margin:8px 0 8px!important;font-size:.95rem}.su-bar{height:6px;border-radius:3px;background:rgba(0,0,0,.28);margin:0 0 26px;overflow:hidden}.su-bar i{display:block;height:100%;border-radius:3px;background:#fff}
+  .su-list{display:grid;gap:8px;margin:20px 0 0}.su-list button{display:flex;align-items:center;min-height:56px;padding:10px 16px;border-radius:14px;background:rgba(0,0,0,.22);color:#fff;text-align:left;touch-action:manipulation}
+  .su-list b{display:block;font-weight:600;font-size:1.1rem}.su-list small{display:block;margin-top:3px;font-size:.95rem;line-height:1.35;color:#d5e0ff}
+  .su-list button[aria-pressed=true]{background:#fff;color:#10286b}.su-ask .go{margin-top:20px}.su-ask .go:disabled{background:rgba(255,255,255,.16);color:#d5e0ff;font-size:1.25rem}
+  .su-ask .su-note{margin-top:20px;font-size:.92rem}.su-wait{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .su-use{position:sticky;bottom:0;margin:20px -16px -28px;padding:12px 16px 16px;background:var(--bg)}.su-use .go{background:var(--accent);color:var(--accent-ink)}
+  .su-ask .su-list button[aria-pressed=true]::after{content:"";flex:none;width:8px;height:15px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+  .su-ask .link-btn{margin-left:-6px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1724,6 +1737,7 @@ const weekSorted = p => [...p].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKD
 function openProgram(view){ progView=view; progDay=null; progAsk=null; render(); scrollTo(0,0); }
 /* Tilbage-knappen på telefonen: ét trin tilbage i fanen. false = fanen er helt fremme ved dit program */
 function programBack(){
+  if (setupMode()) return setupBack();
   if (currentTab!=='Program') return false;
   if (editingDay){ toast(L('Gem eller annuller dagen først.','Save or cancel the day first.')); return true; }
   if (progView==='mine') return false;
@@ -1760,15 +1774,21 @@ function renderProgram(){
     ${n?dayRows(STATE.program,true):`<p class="muted">${L('Du har ikke noget program endnu. Få et forslag, eller lav dine egne dage.','You have no program yet. Get a suggestion or create your own days.')}</p>`}
     <div class="pacts">${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button></div></section>`;
 }
+/* Svarmulighederne. Bruges både af Skift program og af spørgsmålene til nye brugere (web/setup.js) */
+const planOpts = () => ({
+  goal:[['muscle',L('Større muskler','Bigger muscles')],['strength',L('Mere styrke','More strength')],['health',L('Sund og i form','Healthy and fit')]],
+  min:[30,45,60,75,90].map(v=>[v,v+' min']),
+  exp:[['new',L('Under et halvt år','Under six months')],['some',L('Et halvt til to år','Six months to two years')],['adv',L('Over to år','Over two years')]],
+  eq:[['gym',L('Fitnesscenter','Gym')],['home',L('Håndvægte og bænk','Dumbbells and bench')],['bw',L('Kun kroppen','Just bodyweight')]],
+  avoid:[['knee',L('Dybe knæbøj','Deep knee bends')],['over',L('Pres over hovedet','Overhead pressing')],['back',L('Tung belastning af lænden','Heavy lower back load')]]
+});
+const barText = () => L('Jeg har også en trækstang og dipsbarre','I also have a pull-up and dip bar');
+const healthNote = () => L('Har du smerter, en skade, en sygdom eller er du gravid, så tal med en læge eller fysioterapeut, før du vælger program.','If you have pain, an injury or illness, or are pregnant, talk to a doctor or physio before choosing a program.');
 /* Skift program: ét svar pr. linje, tryk for at ændre */
 function newProgram(){
-  const f=planner(), opt=(k,opts)=>({opts,now:(opts.find(o=>String(o[0])===String(f[k]))||[])[1]||'',html:`<div class="opts">${opts.map(([v,l])=>`<button type="button" data-action="plan-set" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===String(v)}">${l}</button>`).join('')}</div>`});
-  const goal=opt('goal',[['muscle',L('Større muskler','Bigger muscles')],['strength',L('Mere styrke','More strength')],['health',L('Sund og i form','Healthy and fit')]]);
-  const min=opt('min',[30,45,60,75,90].map(v=>[v,v+' min']));
-  const exp=opt('exp',[['new',L('Under et halvt år','Under six months')],['some',L('Et halvt til to år','Six months to two years')],['adv',L('Over to år','Over two years')]]);
-  const eq=opt('eq',[['gym',L('Fitnesscenter','Gym')],['home',L('Håndvægte og bænk','Dumbbells and bench')],['bw',L('Kun kroppen','Just bodyweight')]]);
-  if (f.eq!=='gym') eq.html+=`<div class="opts"><button type="button" data-action="plan-bar" aria-pressed="${f.bar}">${L('Jeg har også en trækstang og dipsbarre','I also have a pull-up and dip bar')}</button></div>`;
-  const av=[['knee',L('Dybe knæbøj','Deep knee bends')],['over',L('Pres over hovedet','Overhead pressing')],['back',L('Tung belastning af lænden','Heavy lower back load')]];
+  const f=planner(), O=planOpts(), opt=(k,opts=O[k])=>({now:(opts.find(o=>String(o[0])===String(f[k]))||[])[1]||'',html:`<div class="opts">${opts.map(([v,l])=>`<button type="button" data-action="plan-set" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===String(v)}">${l}</button>`).join('')}</div>`});
+  const goal=opt('goal'), min=opt('min'), exp=opt('exp'), eq=opt('eq'), av=O.avoid;
+  if (f.eq!=='gym') eq.html+=`<div class="opts"><button type="button" data-action="plan-bar" aria-pressed="${f.bar}">${barText()}</button></div>`;
   const days=ALL_WEEKDAYS.filter(d=>f.days.includes(d)).map(d=>dayLabel(d).slice(0,3)).join(', ');
   const q=[['goal',L('Mål','Goal'),goal.now,goal.html],
     ['days',L('Dage','Days'),days||L('Vælg mindst én','Choose at least one'),`<div class="opts wd">${ALL_WEEKDAYS.map(d=>`<button type="button" data-action="plan-day" data-v="${d}" aria-pressed="${f.days.includes(d)}" aria-label="${dayLabel(d)}">${dayLabel(d).slice(0,3)}</button>`).join('')}</div>`],
@@ -1780,12 +1800,13 @@ function newProgram(){
     ${pre?`<div class="answer"><p>${L('Det passer bedst til dine svar','The best fit for your answers')}</p><h3>${L(...pre.n)}</h3><p class="big">${L(...pre.s)}</p><button type="button" class="go" data-action="prog-go" data-v="plan">${L('Se programmet','See the program')}</button></div>`:''}
     <div class="pacts"><button type="button" class="btn-secondary" data-action="prog-go" data-v="known">${L('Vælg selv et kendt split','Pick a known split yourself')}</button></div>
     ${old.length?`<h3>${L('Tidligere programmer','Earlier programs')}</h3><div class="choice">${old.map((p,i)=>`<button type="button" data-action="restore-program" data-idx="${i}"><b>${escHtml(p.name)}</b><small>${L('Gemt','Saved')} ${escHtml(p.date)}. ${L('Tryk for at skifte tilbage.','Tap to switch back.')}</small></button>`).join('')}</div>`:''}
-    <p class="muted pnote">${L('Har du smerter, en skade, en sygdom eller er du gravid, så tal med en læge eller fysioterapeut, før du vælger program.','If you have pain, an injury or illness, or are pregnant, talk to a doctor or physio before choosing a program.')}</p>`;
+    <p class="muted pnote">${healthNote()}</p>`;
 }
-function knownSplits(){
-  const f=planner(), rec=recommendId(f);
-  return `${progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))}<div class="splits">${PRESETS.filter(p=>possible(p.id,f)).sort((a,b)=>(b.id===rec)-(a.id===rec)).map(p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="plan-pick" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${L(...p.n)}</b><small>${L(...p.s)}</small></span></button>`).join('')}</div>`;
+function splitList(f,act){
+  const rec=recommendId(f);
+  return `<div class="splits">${PRESETS.filter(p=>possible(p.id,f)).sort((a,b)=>(b.id===rec)-(a.id===rec)).map(p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="${act}" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${L(...p.n)}</b><small>${L(...p.s)}</small></span></button>`).join('')}</div>`;
 }
+function knownSplits(){ return progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))+splitList(planner(),'plan-pick'); }
 function planPage(){
   const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
   return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>
@@ -1801,6 +1822,68 @@ function handleProgramClick(e){
   if (a==='prog-back'){ programBack(); return true; }
   if (a==='prog-go'){ planPick=null; openProgram(v); return true; }
   if (a==='plan-pick'){ planPick=v; openProgram('plan'); return true; }
+  return false;
+}
+/* ---------- Nye brugere: vælg program, før appen går i gang ----------
+   Vises kun, når der hverken er et program eller en log. Ingen egne datanøgler: svarene ligger i settings.planner som ved Skift program. */
+let setupShown=false, suPath=null, suStep=0, suSeen={};   // suPath: null | guide | known
+const SU_STEPS={guide:['goal','days','min','exp','eq','avoid','plan'],known:['eq','days','list','plan']};
+const DAYS_MIN=2;
+/* false = brug appen som normalt, 'wait' = kontoens log er på vej, 'ask' = stil spørgsmålene */
+function setupMode(){
+  if (!STATE || STATE.program.length || STATE.log.length || importPending || Profiles.demo()) return false;
+  return Profiles.fetching()?'wait':'ask';
+}
+function suGo(n){ suStep=n; progDay=null; render(); scrollTo(0,0); }
+function setupBack(){
+  if (!suPath) return false;
+  if (suStep) suGo(suStep-1); else { suPath=null; suGo(0); }
+  return true;
+}
+const suPlan = f => planPick&&possible(planPick,f)?planPick:recommendId(f);
+function suList(items){ return `<div class="su-list">${items.join('')}</div>`; }
+const suBtn = (act,label,on,data='',sub='') => `<button type="button" data-action="${act}" ${data} ${on==null?'':`aria-pressed="${on}"`}><span><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
+const suNext = (label,off) => `<button type="button" class="go" data-action="su-next" ${off?'disabled':''}>${label}</button>`;
+function renderSetup(){
+  if (setupShown==='wait'){
+    const s=Profiles.fetchState(), bad=['offline','error','signin'].includes(s);
+    return `<main class="su su-ask su-wait"><div role="status"><h2>${bad?L('Din log kunne ikke hentes','Could not get your log'):L('Henter dit program og din log','Getting your program and log')}</h2><p>${s==='signin'?L('Log ind igen for at hente den.','Log in again to get it.'):bad?L('Tjek din forbindelse, og prøv igen. Der er ikke slettet noget.','Check your connection and try again. Nothing has been deleted.'):L('Det tager normalt få sekunder.','This usually takes a few seconds.')}</p></div>
+      ${bad&&s!=='signin'?`<button type="button" class="go" data-app="sync">${L('Prøv igen','Try again')}</button>`:''}<button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
+  }
+  const f=planner(), O=planOpts();
+  if (!suPath) return `<main class="su su-ask"><h2>${L('Hvilket program vil du have?','Which program do you want?')}</h2><p>${L('Du kan altid skifte det senere under Program.','You can always change it later under Program.')}</p>
+    ${suList([suBtn('su-path',L('Find et til mig','Find one for me'),null,'data-v="guide"',L('Svar på seks korte spørgsmål','Answer six short questions')),
+      suBtn('su-path',L('Vælg et kendt split','Pick a known split'),null,'data-v="known"',L('Fx Full body, Upper / Lower eller Push / Pull / Legs','Such as Full body, Upper / Lower or Push / Pull / Legs')),
+      suBtn('add-day',L('Lav mit eget','Make my own'),null,'',L('Vælg selv dage og øvelser','Choose the days and exercises yourself'))])}
+    <button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
+  const steps=SU_STEPS[suPath], k=steps[suStep], asks=steps.filter(x=>O[x]||x==='days'), at=asks.indexOf(k)+1;
+  const back=`<button type="button" class="pback" data-action="su-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${L('Tilbage','Back')}</button>`;
+  if (k==='list') return `<div class="wrap"><main class="su page">${back}<h2>${L('Kendte splits','Known splits')}</h2>${splitList(f,'su-pick')}</main></div>`;
+  if (k==='plan'){
+    const plan=buildPlan(suPlan(f),f), why=reasons(f,plan,recommendId(f));
+    return `<div class="wrap"><main class="su page">${back}${suPath==='guide'&&!planPick?`<p class="muted">${L('Det passer bedst til dine svar','The best fit for your answers')}</p>`:''}<h2>${L(...plan.pre.n)}</h2><p class="muted">${L(...plan.pre.s)} ${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>
+      ${dayRows(plan.program,false)}
+      <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
+      ${suPath==='guide'?`<div class="pacts"><button type="button" class="btn-secondary" data-action="su-path" data-v="known" data-at="list">${L('Se andre programmer','See other programs')}</button></div>`:''}
+      <div class="su-use"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button></div></main></div>`;
+  }
+  const Q={goal:L('Hvad vil du helst opnå?','What do you want most?'),days:L('Hvilke dage kan du træne?','Which days can you train?'),min:L('Hvor lang tid har du pr. gang?','How long is each session?'),exp:L('Hvor længe har du styrketrænet?','How long have you done strength training?'),eq:L('Hvad har du at træne med?','What do you have to train with?'),avoid:L('Er der noget, du vil undgå?','Anything you want to avoid?')}[k];
+  const last=steps[suStep+1]==='plan', on=v=>!!suSeen[k]&&String(f[k])===String(v); let body;
+  if (k==='days') body=suList(ALL_WEEKDAYS.map(d=>suBtn('plan-day',dayLabel(d),f.days.includes(d),`data-v="${d}"`)))+suNext(f.days.length<DAYS_MIN?L('Vælg mindst to dage','Choose at least two days'):L(`Videre med ${f.days.length} dage`,`Continue with ${f.days.length} days`),f.days.length<DAYS_MIN);
+  else if (k==='avoid') body=suList(O.avoid.map(([v,l])=>suBtn('plan-avoid',l,f.avoid.includes(v),`data-v="${v}"`)))+suNext(f.avoid.length?L('Vis mit program','Show my program'):L('Nej, vis mit program','No, show my program'))+`<p class="su-note">${healthNote()}</p>`;
+  else { body=suList(O[k].map(([v,l])=>suBtn('su-set',l,on(v),`data-k="${k}" data-v="${v}"`)));
+    if (k==='eq'&&suSeen.eq&&f.eq!=='gym') body+=`<div class="su-list su-more">${suBtn('plan-bar',barText(),f.bar)}</div>`+suNext(L('Videre','Continue')); }
+  return `<main class="su su-ask">${back}<p class="su-at">${L(`Spørgsmål ${at} af ${asks.length}`,`Question ${at} of ${asks.length}`)}</p><div class="su-bar" aria-hidden="true"><i style="width:${at/asks.length*100}%"></i></div><h2>${Q}</h2>${body}</main>`;
+}
+function handleSetupClick(e){
+  if (!setupShown) return false;
+  const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v, f=planner();
+  if (a==='su-back') return setupBack();
+  if (a==='su-path'){ suPath=v; planPick=null; suGo(b.dataset.at?SU_STEPS[v].indexOf(b.dataset.at):0); return true; }
+  if (a==='su-next'){ suGo(suStep+1); return true; }
+  if (a==='su-pick'){ planPick=v; suGo(suStep+1); return true; }
+  if (a==='su-set'){ const k=b.dataset.k; f[k]=k==='min'?Number(v):v; suSeen[k]=true; planPick=null; touch(); if (k==='eq'&&v!=='gym') render(); else suGo(suStep+1); return true; }
+  if (a==='add-day') currentTab='Program';
   return false;
 }
 function archiveProgram(){
@@ -2382,6 +2465,7 @@ function ensureDefaults(state){
 function loadInitialState(){
   const raw = document.getElementById('state-data').textContent;
   let base = JSON.parse(raw);
+  base.program = [];
   try {
     const backupRaw = AppStore.getItem(STORE) || AppStore.getItem('jernloggen-state-backup');
     if (backupRaw){
@@ -2602,7 +2686,7 @@ function renderSettingsPanel(){
     </div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 15</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 16</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -2741,6 +2825,9 @@ function renderMain(){
 function render(){
   Native.keepOn(!PAGES.includes(currentTab) && STATE.log.some(e=>e.date===todayISO()));
   const app = document.getElementById('app');
+  setupShown = setupMode();
+  if (setupShown){ app.innerHTML = renderSetup(); return; }
+  suPath = null;
   app.innerHTML = `<div class="wrap">${Profiles.banner()}${renderHeader()}<main>${renderMain()}</main></div>${renderDock()}`;
 }
 
@@ -2831,7 +2918,7 @@ function syncNoteDraftFromDOM(){
 function handleInput(e){ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); }
 
 function handleClick(e){
-  if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn){ progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
   const toggleCsvExportBtn = e.target.closest('[data-action="toggle-csv-export"]');
