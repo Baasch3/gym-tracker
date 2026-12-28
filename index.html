@@ -755,6 +755,8 @@
   .page>details.wp{margin-top:0;border-top:0;border-bottom:1px solid var(--border)}.page>details.wp summary{min-height:56px}.page>.answer+details.wp{margin-top:12px}
   .wp>section{padding-bottom:12px}
   .pnote{font-size:.92rem;margin-top:24px!important}
+  .demo-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px 8px;padding:4px 8px 4px 16px;background:#ffd54a;color:#1d1a08;font-weight:600;line-height:1.3}
+  .demo-bar button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:#1d1a08;color:#fff;font-weight:700}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1115,7 +1117,7 @@ function renderRestTimer(){
 }
 function paintRest(){ const el=document.getElementById('rest-slot'); if (el) el.innerHTML=renderRestTimer(); }
 function setRest(end){
-  Native.rest(end==null?0:end);
+  if (!Profiles.demo()) Native.rest(end==null?0:end);
   restTimerEndAt = end;
   try { end==null ? AppStore.removeItem(STORE+'-rest') : AppStore.setItem(STORE+'-rest', JSON.stringify([end,restTotal])); } catch(e){}
   paintRest();
@@ -2561,8 +2563,11 @@ function renderSettingsPanel(){
         <button type="button" class="btn-primary" data-action="confirm-import">${t('confirmImportBtn')}</button>
       </div>
     </div>` : ''}
+    ${Profiles.demoBtn()}
+    ${Profiles.demo()?'':`
     <h2 class="settings-subhead">${t('dataHeading')}</h2>
     <button type="button" class="btn-danger-ghost ${resetConfirming ? 'confirming' : ''}" data-action="reset-all">${resetConfirming ? t('resetConfirm') : t('resetBtn')}</button>
+    `}
 
     <h2 class="settings-subhead">${t('appearanceHeading')}</h2>
     <div class="seg-toggle">${themeToggle}</div>
@@ -2596,7 +2601,7 @@ function renderSettingsPanel(){
     ${logEditorHtml}
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 9</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 10</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -2735,7 +2740,7 @@ function renderMain(){
 function render(){
   Native.keepOn(!PAGES.includes(currentTab) && STATE.log.some(e=>e.date===todayISO()));
   const app = document.getElementById('app');
-  app.innerHTML = `<div class="wrap">${renderHeader()}<main>${renderMain()}</main></div>${renderDock()}`;
+  app.innerHTML = `<div class="wrap">${Profiles.banner()}${renderHeader()}<main>${renderMain()}</main></div>${renderDock()}`;
 }
 
 

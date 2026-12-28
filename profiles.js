@@ -9,10 +9,29 @@
   const normRec=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const mk=(v)=>{ const salt=hex(rnd(16)); return {salt,h:N.hash(v,salt)}; }, ok=(v,x)=>N.hash(v,x.salt)===x.h;
   const key=k=>me.id+(k.endsWith('-rest')?'-rest':'-data');
+  /* Testdata: to ugers eksempler oven på profilens eget program. Findes kun i hukommelsen: intet gemmes på telefonen eller i skyen,
+     og næste start af appen viser altid den rigtige log. */
+  let demo=false;
+  function demoState(){
+    let st=null; try { st=JSON.parse(N.load(me.id+'-data')); } catch(e){}
+    if (!st||!Array.isArray(st.program)||!st.program.some(d=>d.exercises.length)) st={...JSON.parse(document.getElementById('state-data').textContent),settings:st&&st.settings||{language:en()?'en':'da'}};
+    const KG={'squat':70,'benchpress':60,'hip thrust':80,'romanian deadlift':70,'single leg rdl':16,'leg extension':45,'leg curl':35,'lat pulldown':50,'shoulder press':18,'lateral raise':8,'bent over rows':50,'seatet rows':50,'triceps pushdown':25,'incline dumbbells':22,'chest flyes':14,'face pull':20,'skullcrusher':20,'preacher curl':20,'hammer curls':12,'bicep curl cable':20,'rear delt fly':8,'cable crunch':30,'calv raise':60,'adduktor':50,'abduktor':50};
+    const EQ0={bar:40,db:12,cable:20,machine:40,kb:16,bw:0}, today=todayISO(), monday=plusDays(today,-wdIndex(today));
+    Object.assign(st,{log:[],goals:[],measures:[],currentWeek:3,bodyweight:[{week:1,kg:78},{week:2,kg:78.4}]}); delete st.week; restoreSwaps(st,true);
+    for (let w=1;w<=3;w++) st.program.forEach((d,di)=>{
+      const date=plusDays(monday,(w-3)*7+ALL_WEEKDAYS.indexOf(d.day)); if (date>=today) return;
+      d.exercises.forEach((x,xi)=>{
+        const lib=findLib(x.name), kind=x.kind||guessKind(x.name), k0=kind==='bw'?0:KG[x.name.toLowerCase()]??(lib?EQ0[lib.eq]:20)??20, top=x.target||8;
+        const step=k0>=40?2.5:k0>=16?2:1, flat=(di+xi)%4===3, up=k0&&!flat&&(di+xi)%2===0;   // nogle øvelser stiger i vægt, nogle i reps, og nogle står stille
+        for (let s=1;s<=(x.sets||3);s++) st.log.push({w,day:d.day,ex:x.name,s,r:Math.max(1,top+2-s+(up||flat?0:w-1)),k:k0+(up?step*(w-1):0),t:top,p:d.title,date});
+      });
+    });
+    st.updatedAt=new Date().toISOString(); return JSON.stringify(st);
+  }
   window.AppStore={
-    getItem:k=>me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
-    setItem:(k,v)=>{ if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
-    removeItem:k=>{ if (me) N.remove(key(k)); }
+    getItem:k=>demo?(k.endsWith('-rest')||!k.startsWith('workoutmaxing-kopi')?null:demoState()):me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
+    setItem:(k,v)=>{ if (demo) return; if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
+    removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
   const field=(id,l,type,ac)=>`<label for="${id}">${l}</label><input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`;
   function show(html){ if (!box){ box=document.createElement('div'); box.className='gate'; document.body.appendChild(box); box.addEventListener('submit',e=>{ e.preventDefault(); act(e.target.dataset.do); }); box.addEventListener('click',e=>{ const b=e.target.closest('button[data-go]'); if (b){ e.preventDefault(); go(b.dataset.go,b.dataset.id); } }); } box.innerHTML=`<div class="gate-in"><h1>Workoutmaxing</h1>${html}<p class="err" role="alert"></p></div>`; scrollTo(0,0); const f=box.querySelectorAll('input'); if (f.length===1) f[0].focus(); }  // tastaturet må ikke dække en lang formular
@@ -83,21 +102,25 @@
     if (x.s==='error') return T('Synkroniseringen lykkedes ikke. Loggen er gemt på telefonen, og appen prøver igen.','Sync failed. Your log is saved on this phone and the app will try again.');
     return at?T('Sidst synkroniseret ','Last synced ')+at:T('Venter på at synkronisere.','Waiting to sync.'); };
   let begin=null;
-  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } begin(); link(); }
+  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } begin(); if (!demo) link(); }
   window.Profiles={
     start(cb){
-      begin=cb; const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
+      begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
       if (sel && (!sel.lock || N.session()===sel.id)) return enter();
       if (!P.length) go(C?'join':'new'); else if (P.length===1) go('login',P[0].id); else go('list');
     },
+    demo:()=>demo,
+    banner(){ return !demo?'':`<div class="demo-bar" role="status"><span>${T('Testdata. Din egen log er ikke rørt.','Test data. Your own log is untouched.')}</span><button type="button" data-app="demo-off">${T('Afslut','Exit')}</button></div>`; },
+    demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med to ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with two weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
     html(){
+      if (demo) return '';
       const B=JSON.parse(N.backups(me.id)||'[]');
       return `<h2>${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button></div>
         ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}
         <h2 class="settings-subhead">${T('Sikr din log','Protect your log')}</h2><p class="lede-small">${T('Gem en fil i fx Google Drev. Så har du loggen, selvom telefonen bliver væk.','Save a file to Google Drive, for example. Then you have your log even if you lose the phone.')}</p><div class="opts"><button type="button" data-app="save">${T('Gem backup-fil','Save backup file')}</button><button type="button" data-app="open">${T('Hent backup-fil','Load backup file')}</button></div>
         ${B.length?`<details class="picker"><summary>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}</summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(b)}</button>`).join('')}</div></details>`:''}`;
     },
-    del(){ if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
+    del(){ if (demo) return ''; if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
       return `<h2 class="settings-subhead">${T('Slet profil','Delete profile')}</h2><p class="lede-small">${T('Sletter profilen og hele dens log fra telefonen. Det kan ikke fortrydes.','Deletes the profile and its whole log from this phone. This cannot be undone.')}</p><button type="button" class="btn-danger-ghost" data-app="del">${T('Slet','Delete')} ${esc(me.name)}</button>`; },
     /* Kun app 1.3 og nyere kan selv lede efter nyt og skifte uden genstart. */
     update(){ return !N.checkUpdate?'':`<div class="opts"><button type="button" data-app="update">${N.updateReady()?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates')}</button></div>`; },
@@ -106,6 +129,8 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-app]'); if (!b) return; const a=b.dataset.app;
     if (a==='logout') Profiles.logout();
+    if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
+    if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
     if (a==='lock'){ me.lock=!me.lock; upd(me); if (me.lock) N.remove('last'); else N.save('last',me.id); render(); }
     if (a==='save') N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',JSON.stringify(STATE));
     if (a==='open') N.openBackup();
@@ -148,7 +173,7 @@
     me.code=mk(c); writeP(readP().map(p=>p.id===me.id?me:p)); sheet.close(); toast(T('Koden er skiftet.','Code changed.'));
   });
   window.onBackupFile=raw=>{
-    if (!me) return;
+    if (!me||demo) return;
     try { const p=JSON.parse(raw.replace(/</g,'‹')); if (!p||!Array.isArray(p.program)||!Array.isArray(p.log)||!p.settings) throw 0; importPending={parsed:p}; currentTab='Indstillinger'; render(); const c=$('.import-confirm'); if (c) c.scrollIntoView({block:'center'}); }
     catch(e){ toast(t('invalidBackupFile')); }
   };
