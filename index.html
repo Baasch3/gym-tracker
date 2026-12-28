@@ -1051,7 +1051,7 @@ function renderDock(){
   const home = isDay ? currentTab : (STATE.program.some(d=>d.day===lastDay) ? lastDay : defaultTabForToday());
   const tab = (key,icon,label,on)=>`<button type="button" data-tab="${key}" class="${on?'active':''}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg>${label}</button>`;
   return `<div class="dock"><div id="rest-slot">${renderRestTimer()}</div><nav class="tabs">
-${tab(home==='Øvelseslog'?'':home,'train',t('tabTrain'),isDay)}${tab('Bibliotek','lib',L('Øvelser','Exercises'),currentTab==='Bibliotek')}${tab('Program','log','Program',currentTab==='Program')}${tab('Fremgang','prog',t('tabProgress'),currentTab==='Fremgang')}${tab('Indstillinger','set',L('Mere','More'),['Indstillinger','Øvelseslog'].includes(currentTab))}</nav></div>`;
+${tab(home==='Øvelseslog'?'':home,'train',t('tabTrain'),isDay)}${tab('Fremgang','prog',t('tabProgress'),currentTab==='Fremgang')}${tab('Program','log','Program',currentTab==='Program')}${tab('Bibliotek','lib',L('Øvelser','Exercises'),currentTab==='Bibliotek')}${tab('Indstillinger','set',L('Mere','More'),['Indstillinger','Øvelseslog'].includes(currentTab))}</nav></div>`;
 }
 
 function restLeft(){ return restTimerEndAt==null ? 0 : Math.max(0, Math.ceil((restTimerEndAt-Date.now())/1000)); }
@@ -2436,7 +2436,7 @@ function renderSettingsPanel(){
     ${canAddDay ? `<button type="button" class="btn-secondary" data-action="add-day">${t('addDayBtn')}</button>` : ''}
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 5</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 6</p>
   </section>`;
 }
 
