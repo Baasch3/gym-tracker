@@ -712,6 +712,7 @@
   .snum{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:18px 0 0}.snum>div{white-space:nowrap}
   .snum strong{font:700 5.6rem/.8 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.snum em{font:600 1.7rem/1 "Barlow Condensed",sans-serif;margin-left:6px;color:#d5e0ff}
   .snum p{margin:0;color:#d5e0ff;line-height:1.35}.snum div+p{text-align:right}
+  .snum p b{color:#fff;font:700 1.7rem/1.1 "Barlow Condensed",sans-serif}.sr{fill:#fff;font:600 13px "Barlow",sans-serif;pointer-events:none}.shero .bar-pic{margin:8px 0 14px}
   .sgrow{margin:14px 0 4px;font-size:1.05rem;color:#d5e0ff}.sgrow b{color:#fff;font-weight:700}
   .schart{display:block;width:100%;height:auto;touch-action:manipulation}
   .sa{fill:rgba(255,255,255,.1)}.sl{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.sl.gap{stroke-dasharray:2 8;opacity:.6}
@@ -723,7 +724,7 @@
   .srec p b,.snext p:first-child b{font:700 1.6rem/1.1 "Barlow Condensed",sans-serif}.srec small,.snext p:first-child b{margin-left:auto}
   .sbar{height:12px;border-radius:6px;background:rgba(0,0,0,.28);overflow:hidden;margin:10px 0 8px}.sbar i{display:block;height:100%;border-radius:6px;background:#f2c230}
   .shero .tools button{min-height:44px}
-  .slist{list-style:none;margin:14px 0 0;padding:0}.slist li{display:grid;grid-template-columns:minmax(0,1fr) 78px 62px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+  .slist{list-style:none;margin:14px 0 0;padding:0}.slist li{display:grid;grid-template-columns:minmax(0,1fr) 78px 84px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
   .slist .hbtn{font-weight:600;min-height:28px}.slist small{display:block;color:var(--ink-soft);font-size:.92rem}
   .slist li>b{text-align:right;font:700 1.5rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink-soft)}.slist li>b.up{color:var(--good)}.slist li>b.new{font:500 .95rem/1 "Barlow",sans-serif}
   .spark{width:78px;height:30px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spark circle{fill:var(--accent);stroke:none}
@@ -758,6 +759,10 @@
   .pnote{font-size:.92rem;margin-top:24px!important}
   .demo-bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px 8px;padding:4px 8px 4px 16px;background:#ffd54a;color:#1d1a08;font-weight:600;line-height:1.3}
   .demo-bar button{flex:none;min-height:44px;padding:0 14px;border-radius:10px;background:#1d1a08;color:#fff;font-weight:700}
+  .slist li>b small{display:inline;margin-left:3px;font:600 .95rem/1 "Barlow",sans-serif;color:inherit}
+  .smax{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+  .smax span,.smax small{display:block;color:#d5e0ff;font-size:.95rem}.smax b{display:block;font:700 2.2rem/1.1 "Barlow Condensed",sans-serif}
+  .smax button{min-height:44px;margin-top:8px;padding:0 14px;border-radius:10px;background:#fff;color:#10286b;font-weight:600}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seatet rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calv raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1887,10 +1892,10 @@ function histSheet(n){
   const d=STATE.program.find(d=>d.exercises.some(e=>e.name===n)), ex=d&&d.exercises.find(e=>e.name===n), g=(STATE.goals||[]).filter(g=>g.ex===n);
   const sg=ex?suggestion(n,ex.target,d.day):null;
   sheetMode='hist';
-  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${kindOf(n)==='bw'?'+':''}${fmtLoad(pr.k)}</b><span>${L('kg i rekord','kg record')}<br>${fmtLoad(pr.r)} reps</span></div><div><b>${W.length?fmtLoad(Math.round(Math.max(...W.map(p=>p.v)))):'–'}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div><div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
-    <h3>${L('Udvikling','Progress')}</h3><div class="chart-wrap">${buildChartSVG([{name:n,data:weeklyBestForExercise(n)}])}</div>`:`<p>${L('Du har ikke logget øvelsen endnu.','You have not logged this exercise yet.')}</p>`}
+  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${kindOf(n)==='bw'?'+':''}${fmtLoad(pr.k)}</b><span>${L('kg i rekord','kg record')}<br>${fmtLoad(pr.r)} reps</span></div>${isCompound(n)&&W.length?`<div><b>${fmtLoad(Math.round(Math.max(...W.map(p=>p.v))))}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div>`:(G=>`<div><b>${G.gain>0?'+'+fmtLoad(G.gain):G.gain===0?'0':'–'}</b><span>${G.gu||'kg'} ${L('siden første uge','since first week')}</span></div>`)(growth(n))}<div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
+    <h3>${growth(n).unit==='kg'?L('Tungeste sæt pr. uge, kg','Heaviest set per week, kg'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</h3><div class="chart-wrap">${buildChartSVG([{name:n,data:weeklyBestForExercise(n)}])}</div>`:`<p>${L('Du har ikke logget øvelsen endnu.','You have not logged this exercise yet.')}</p>`}
     ${sg&&sg.weight!=null?`<h3>${L('Næste gang','Next time')}: ${kgText(n,sg.weight)}</h3><p>${sg.detail}</p>`:''}
-    ${g.map(q=>`<h3>${L('Mål','Goal')}: ${goalText(q)}</h3><p>${goalInfo(q).text}</p>`).join('')}
+    ${g.map(q=>`<h3>${L('Mål','Goal')}: ${goalText(q)}</h3><p>${goalNote(q,goalInfo(q))}</p>`).join('')}
     ${exNote(n)?`<h3>${L('Note','Note')}</h3><p style="white-space:pre-wrap">${escHtml(exNote(n))}</p>`:''}
     ${S.length?`<h3>${L('Alle træninger','All sessions')}</h3><ul class="plain">${S.slice(0,10).map(row).join('')}</ul>${S.length>10?`<details class="picker"><summary>${L(`Vis ${S.length-10} ældre`,`Show ${S.length-10} older`)}</summary><ul class="plain">${S.slice(10).map(row).join('')}</ul></details>`:''}`:''}
     ${x?`<button type="button" class="btn-ghost" data-action="show-ex" data-name="${escAttr(x.n)}" style="margin-top:16px">${L('Se teknik og muskler','See technique and muscles')}</button>`:''}`);
@@ -2016,7 +2021,7 @@ function weeklyE1(name){
   return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([w,p])=>({w,...p}));
 }
 function goalNeed(g){ return e1of(g.reps, g.kg+(kindOf(g.ex)==='bw'?bodyweightAt(STATE.currentWeek):0)); }
-function goalHit(g){ return STATE.log.find(e=>e.ex===g.ex && e.k>=g.kg && e.r>=g.reps); }
+function goalHit(g){ return STATE.log.find(e=>e.ex===g.ex && e.k>=g.kg && e.r>=g.reps) || (g.reps<=1 && (STATE.maxes||[]).find(m=>m.ex===g.ex && m.kg>=g.kg)); }
 function goalInfo(g){
   const need=goalNeed(g), hit=goalHit(g), P=weeklyE1(g.ex), cur=P.length?Math.max(...P.slice(-3).map(p=>p.v)):0, start=g.start||cur;
   if (hit) return {need,cur,pct:100,hit,text:L('Nået! Flot klaret.','Reached! Well done.')};
@@ -2040,9 +2045,9 @@ function goalSheet(name){
     <button type="button" class="btn-primary" data-action="goal-save">${L('Gem mål','Save goal')}</button><p class="muted" style="margin-top:12px">${L('Budget på hvornår er et skøn ud fra dine seneste uger. Fremgangen går som regel langsommere, jo stærkere du bliver.','The estimate is based on your recent weeks. Progress usually slows as you get stronger.').replace('Budget på hvornår','Tidspunktet')}</p>`:`<p>${L('Lav et program først.','Create a program first.')}</p>`);
 }
 function goalLines(series,yFor,x1,x2,top){
-  return series.map(s=>{ const g=(STATE.goals||[]).filter(g=>g.ex===s.name && !goalHit(g)).map(goalNeed).filter(v=>v<=top); return g.map(v=>`<line class="goalline line-s${colorSlotFor(s.name)}" x1="${x1}" x2="${x2}" y1="${yFor(v).toFixed(1)}" y2="${yFor(v).toFixed(1)}"/><text class="pt-label pt-label-s${colorSlotFor(s.name)}" x="${x1+4}" y="${(yFor(v)-5).toFixed(1)}">${L('Mål','Goal')}</text>`).join(''); }).join('');
+  return series.map(s=>{ const g=(STATE.goals||[]).filter(g=>g.ex===s.name && !goalHit(g) && growth(g.ex).unit==='kg').map(g=>g.kg).filter(v=>v<=top); return g.map(v=>`<line class="goalline line-s${colorSlotFor(s.name)}" x1="${x1}" x2="${x2}" y1="${yFor(v).toFixed(1)}" y2="${yFor(v).toFixed(1)}"/><text class="pt-label pt-label-s${colorSlotFor(s.name)}" x="${x1+4}" y="${(yFor(v)-5).toFixed(1)}">${L('Mål','Goal')}</text>`).join(''); }).join('');
 }
-function goalTops(series,maxV){ return series.flatMap(s=>(STATE.goals||[]).filter(g=>g.ex===s.name && !goalHit(g)).map(goalNeed)).filter(v=>v<=maxV*1.5).map(v=>v*1.03); }
+function goalTops(series,maxV){ return series.flatMap(s=>(STATE.goals||[]).filter(g=>g.ex===s.name && !goalHit(g) && growth(g.ex).unit==='kg').map(g=>g.kg)).filter(v=>v<=maxV*1.5).map(v=>v*1.03); }
 
 /* ---------- Ugens opsummering ---------- */
 let sumWeek=null;
@@ -2099,50 +2104,67 @@ function renderMeasures(){
 /* ---------- Styrke-fanen: ét løft ad gangen, og hvor meget hver øvelse er vokset ---------- */
 let strEx=null, strAll=false;
 const half=v=>fmtLoad(Math.round(v*2)/2);
-/* Udvikling pr. uge. Måles i estimeret maks, og i reps når øvelsen altid laves uden vægt og uden logget kropsvægt */
+const heavier=(a,b)=>!b||a.k>b.k||(a.k===b.k&&a.r>b.r);
+/* Udvikling i det, der faktisk er løftet: ugens tungeste sæt. Er vægten den samme alle uger, følges reps i stedet.
+   P: [{w,e,v}] pr. uge, rec: det bedste sæt, gain: rekorden i forhold til første uge i kg, ellers i reps på samme vægt */
 function growth(name){
-  const E=exerciseLog(name).filter(e=>!e.dl); let P=weeklyE1(name), unit='kg';
-  if (P.some(p=>p.v<=0)){
-    if (E.some(e=>e.k>0)) return {name,P:[],unit:null,pct:null};
-    const m=new Map(); E.forEach(e=>m.set(e.w,Math.max(m.get(e.w)||0,e.r))); P=[...m].sort((a,b)=>a[0]-b[0]).map(([w,v])=>({w,v})); unit='reps';
-  }
-  if (P.length<2) return {name,P,unit,pct:null,cur:P.length?P[0].v:0};
-  const cur=Math.max(...P.slice(1).slice(-3).map(p=>p.v)), first=P[0].v;
-  return {name,P,unit,cur,first,diff:cur-first,pct:first>0?(cur/first-1)*100:null};
+  const m=new Map(); exerciseLog(name).filter(e=>!e.dl).forEach(e=>{ if (heavier(e,m.get(e.w))) m.set(e.w,e); });
+  const E=[...m.entries()].sort((a,b)=>a[0]-b[0]), unit=E.some(x=>x[1].k!==E[0][1].k)?'kg':'reps', P=E.map(([w,e])=>({w,e,v:unit==='kg'?e.k:e.r}));
+  const rec=P.reduce((b,p)=>heavier(p.e,b)?p.e:b,null)||personalRecord(name), g={name,P,unit,rec,gain:null};
+  if (P.length<2) return g;
+  const a=P[0].e, dk=rec.k-a.k; g.gain=dk||rec.r-a.r; g.gu=dk?'kg':'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30;
+  return g;
 }
+/* Estimeret maks vises kun på store løft */
+function estMax(name){ const P=isCompound(name)?weeklyE1(name).slice(-3):[]; return P.length?Math.max(...P.map(p=>p.v)):0; }
+/* Rigtige 1-rep PR'er. STATE.maxes = [{ex,kg,date}] ligger uden for loggen, så de aldrig rammer vægtforslagene. Et logget sæt på 1 rep tæller også */
+const maxesOf=name=>(STATE.maxes||[]).filter(m=>m.ex===name).sort((a,b)=>b.kg-a.kg||a.date.localeCompare(b.date));
+function realMax(name){
+  const s=exerciseLog(name).filter(e=>e.r===1&&e.k>0).map(e=>({kg:e.k,date:e.date}));
+  return [...maxesOf(name),...s].reduce((b,m)=>!b||m.kg>b.kg?m:b,null);
+}
+const shortDate=d=>d?dateOf(d).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{day:'numeric',month:'short',year:d.slice(0,4)===todayISO().slice(0,4)?undefined:'numeric'}):'';
+function maxSheet(name){
+  const M=maxesOf(name).sort((a,b)=>b.date.localeCompare(a.date)); sheetMode='max';
+  openSheet(L('1-rep PR','1-rep PR')+': '+escHtml(name), `<div class="form2"><label for="mx-kg">Kg<input class="field" id="mx-kg" type="text" inputmode="decimal" autocomplete="off"></label><label for="mx-date">${L('Dato','Date')}<input class="field" id="mx-date" type="date" value="${todayISO()}" max="${todayISO()}"></label></div>
+    <button type="button" class="btn-primary" data-action="max-save" data-ex="${escAttr(name)}">${L('Gem PR','Save PR')}</button>
+    ${M.length?`<h3>${L('Dine PR\'er','Your PRs')}</h3><ul class="plain">${M.map(m=>`<li style="align-items:center"><span>${shortDate(m.date)}</span><span><b>${fmtLoad(m.kg)} kg</b> <button type="button" class="link-btn" style="min-height:44px;margin-left:12px" data-action="max-del" data-i="${STATE.maxes.indexOf(m)}">${L('Fjern','Remove')}</button></span></li>`).join('')}</ul>`:''}`);
+}
+function goalNote(g,x){ return !x.hit&&x.cur>=x.need&&!isCompound(g.ex)?L('Du er tæt på. Prøv løftet, når du er frisk.','You are close. Try it when you are fresh.'):x.text; }
 function strengthNames(){
   const n=new Map(); STATE.log.forEach(e=>n.set(e.ex,(n.get(e.ex)||0)+1));
   const goal=x=>(STATE.goals||[]).some(g=>g.ex===x&&!goalHit(g)), rank=x=>(goal(x)?2:0)+(isCompound(x)?1:0);
   return [...n.keys()].sort((a,b)=>rank(b)-rank(a)||n.get(b)-n.get(a)||a.localeCompare(b,'da'));
 }
-function signed(v,txt){ return `${v>0?'+':v<0?'−':''}${txt}`; }
-function pctText(g){ const r=Math.round(g.pct); return signed(r,`${Math.abs(r)} %`); }
-function bestOfWeek(name,w){ return exerciseLog(name).filter(e=>e.w===w&&!e.dl).reduce((m,e)=>{ const v=e1of(e.r,loadOf(e)); return !m||v>m.v||(v===m.v&&e.r>m.e.r)?{e,v}:m; },null); }
-function strInfo(name,w,unit){
-  const b=bestOfWeek(name,w); if (!b) return '';
-  return `<b>${t('weekHeading',w)}</b> ${setText(b.e)}${unit==='kg'?`<span>${L('svarer til','equals')} 1 × ${half(b.v)} kg</span>`:''}`;
+function strInfo(name,w){
+  const p=growth(name).P.find(p=>p.w===w); if (!p) return '';
+  const S=exerciseLog(name).filter(e=>e.w===w&&!e.dl&&e.day===p.e.day);
+  return `<b>${t('weekHeading',w)}</b> ${setsShort(S)}`;
 }
 function strengthChart(g,goal){
-  const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), H=190, x0=6, x1=W-14, y0=26, y1=H-26, V=P.map(p=>p.v);
-  const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goalNeed(goal)<=hi*1.35?goalNeed(goal):null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
+  const P=g.P, W=Math.max(280,Math.min(688,innerWidth-32)), H=200, x0=12, x1=W-14, y0=44, y1=H-26, V=P.map(p=>p.v);
+  const lo=Math.min(...V), hi=Math.max(...V), need=goal&&g.unit==='kg'&&goal.kg>hi&&goal.kg<=hi*1.35?goal.kg:null, top=Math.max(hi,need||0), pad=Math.max((top-lo)*.12,top*.02);
   const X=w=>x0+(x1-x0)*(w-P[0].w)/(P[P.length-1].w-P[0].w), Y=v=>y1-(y1-y0)*(v-lo+pad)/(top-lo+pad), f=v=>v.toFixed(1), at=p=>`${f(X(p.w))} ${f(Y(p.v))}`;
-  let best=-1; const rec=P.map(p=>{ const r=p.v>best+1e-6; best=Math.max(best,p.v); return r; });
+  let best=null; const rec=P.map(p=>{ const r=heavier(p.e,best); if (r) best=p.e; return r; }), roomy=P.every((p,i)=>!i||X(p.w)-X(P[i-1].w)>=22);
   const last=P.length-1, line=P.map((p,i)=>i?`<path class="sl ${p.w-P[i-1].w>1?'gap':''}" d="M${at(P[i-1])}L${at(p)}"/>`:'').join('');
   const every=Math.ceil((P[last].w-P[0].w+1)/7), ticks=P.filter((p,i)=>i===last||((p.w-P[0].w)%every===0&&P[last].w-p.w>=every));
   const mid=i=>i<0?0:i>=last?W:(X(P[i].w)+X(P[i+1].w))/2;
   return `<svg class="schart" viewBox="0 0 ${W} ${H}" role="group" aria-label="${escAttr(L(`${g.name} uge for uge`,`${g.name} week by week`))}">
     <path class="sa" d="M${at(P[0])}${P.slice(1).map(p=>'L'+at(p)).join('')}L${f(X(P[last].w))} ${y1}L${x0} ${y1}Z"/>
+    <text class="st" x="0" y="13">${g.unit==='kg'?L('Tungeste sæt i kg, reps over prikkerne','Heaviest set in kg, reps above the dots'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</text>
     ${need?`<line class="sg" x1="0" x2="${W}" y1="${f(Y(need))}" y2="${f(Y(need))}"/><text class="st" x="0" y="${f(Y(need)-7)}">${L('Mål','Goal')} ${half(need)} kg</text>`:''}
-    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/>`).join('')}
+    ${line}${P.map((p,i)=>`<circle class="sd ${rec[i]?'rec':''} ${i===last?'on':''}" data-w="${p.w}" cx="${f(X(p.w))}" cy="${f(Y(p.v))}" r="${rec[i]?5:4}"/>${roomy||i===last?`<text class="sr" x="${f(X(p.w))}" y="${f(Y(p.v)-13)}" text-anchor="middle">${fmtLoad(p.e.r)}</text>`:''}`).join('')}
     ${ticks.map(p=>`<text class="st" x="${f(X(p.w))}" y="${H-6}" text-anchor="${p===P[0]?'start':p===P[last]?'end':'middle'}">${t('weekAxisAbbrev',p.w)}</text>`).join('')}
-    ${P.map((p,i)=>`<rect class="sh" x="${f(mid(i-1))}" y="0" width="${f(mid(i)-mid(i-1))}" height="${H}" tabindex="0" role="button" data-action="str-week" data-v="${p.w}" aria-label="${t('weekHeading',p.w)}: ${g.unit==='kg'?half(p.v)+' kg':p.v+' reps'}"/>`).join('')}
+    ${P.map((p,i)=>`<rect class="sh" x="${f(mid(i-1))}" y="0" width="${f(mid(i)-mid(i-1))}" height="${H}" tabindex="0" role="button" data-action="str-week" data-v="${p.w}" aria-label="${t('weekHeading',p.w)}: ${escAttr(setText(p.e))}"/>`).join('')}
   </svg>`;
 }
-/* Næste mål: dit eget, hvis du har sat et. Ellers det næste runde tal over dit estimerede maks */
+/* Næste mål: dit eget, hvis du har sat et. Ellers det næste runde tal over det tungeste, du har løftet */
 function nextTarget(name,g){
-  const i=(STATE.goals||[]).findIndex(q=>q.ex===name&&!goalHit(q)); if (i>=0) return {g:STATE.goals[i],own:true,i};
-  if (g.unit!=='kg'||g.pct==null||kindOf(name)==='bw') return null;
-  const s=g.cur<20?2.5:g.cur<50?5:10; return {g:{ex:name,kg:(Math.floor(g.cur*1.005/s)+1)*s,reps:1,start:g.first}};
+  const i=(STATE.goals||[]).findIndex(q=>q.ex===name&&!goalHit(q));
+  if (i>=0){ const q=STATE.goals[i], x=goalInfo(q); return {g:q,own:true,i,pct:x.pct,text:goalNote(q,x)}; }
+  if (g.gain==null||kindOf(name)==='bw'||!g.rec.k) return null;
+  const mx=isCompound(name)&&realMax(name), k=Math.max(g.rec.k,mx?mx.kg:0), s=k<20?2.5:k<50?5:10, kg=(Math.floor(k/s+1e-6)+1)*s, a=Math.min(g.P[0].e.k,kg-s);
+  return {g:{ex:name,kg,reps:1},pct:Math.max(3,(k-a)/(kg-a)*100),text:L(`${fmtLoad(kg-k)} kg mere end din rekord.`,`${fmtLoad(kg-k)} kg more than your record.`)};
 }
 /* Vælg øvelse: alle loggede øvelser samlet efter muskel, så man kun ser nedad */
 function strengthSheet(){
@@ -2152,14 +2174,14 @@ function strengthSheet(){
 }
 function strengthHero(names){
   if (!names.includes(strEx)) strEx=names[0];
-  const n=strEx, g=growth(n), pr=personalRecord(n), nx=nextTarget(n,g), x=nx&&goalInfo(nx.g), bw=bodyweightAt(STATE.currentWeek), cur=g.unit==='reps'?g.cur:Math.round(g.cur*2)/2;
-  const last=g.P.length?g.P[g.P.length-1].w:null, rel=g.unit==='kg'&&bw&&kindOf(n)!=='bw'&&isCompound(n)?fmtLoad(Math.round(g.cur/bw*10)/10):null, d=g.unit==='reps'?g.diff:Math.round(g.diff*2)/2;
+  const n=strEx, g=growth(n), r=g.rec, nx=nextTarget(n,g), bw=bodyweightAt(STATE.currentWeek), est=estMax(n), body=kindOf(n)==='bw', reps=body&&!r.k, last=g.P.length?g.P[g.P.length-1].w:null;
   return `<div class="shero"><button type="button" class="sname" data-action="str-pick" aria-haspopup="dialog"><b>${escHtml(n)}</b><span>${L('Skift øvelse','Change')}</span></button>
-    ${g.unit&&g.P.length?`<div class="snum"><div><strong>${fmtLoad(cur)}</strong><em>${g.unit}</em></div><p>${g.unit==='kg'?L('estimeret maks','estimated max'):L('flest reps','most reps')}${rel?`<br>${rel} × ${L('din kropsvægt','your bodyweight')}`:''}</p></div>
-    ${g.pct!=null?`<p class="sgrow">${d>0?`<b>+${fmtLoad(d)} ${g.unit}</b> ${L('siden uge','since week')} ${g.P[0].w}`:d<0?`${fmtLoad(-d)} ${g.unit} ${L('under uge','below week')} ${g.P[0].w}`:`${L('Samme niveau som i uge','Same level as in week')} ${g.P[0].w}`}</p>
-    ${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last,g.unit)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}`:`<div class="snum"><p>${L('Skriv din kropsvægt under Krop, så kan styrken regnes ud her.','Add your bodyweight under Body to calculate your strength here.')}</p></div>`}
-    <div class="srec"><p><span>${L('Rekord','Record')}</span><b>${setText(pr)}</b><small>${t('weekHeading',pr.w)}</small></p>${kindOf(n)==='bar'&&pr.k>=20?`<div class="bar-pic">${barbell(pr.k)}</div>`:''}</div>
-    ${x?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${x.pct}%"></i></div><p class="why">${x.text}</p></div>`:''}
+    <div class="snum"><div><strong>${reps?fmtLoad(r.r):(body?'+':'')+fmtLoad(r.k)}</strong><em>${reps?'reps':'kg'}</em></div><p>${reps?t('bwShort'):`<b>${fmtLoad(r.r)} reps</b>`}<br>${L('tungeste sæt, uge','heaviest set, week')} ${r.w}</p></div>
+    ${g.gain!=null?`<p class="sgrow">${g.gain>0?`<b>+${fmtLoad(g.gain)} ${g.gu}</b> ${g.gu==='reps'&&!reps?L('på samme vægt siden uge','at the same weight since week'):L('siden uge','since week')} ${g.P[0].w}`:L(`Dit tungeste sæt er fra din første uge`,`Your heaviest set is from your first week`)}</p>`:''}
+    ${kindOf(n)==='bar'&&r.k>=20?`<div class="bar-pic">${barbell(r.k)}</div>`:''}
+    ${g.gain!=null?`${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}
+    ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
+    ${nx?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${nx.pct}%"></i></div><p class="why">${nx.text}</p></div>`:''}
     <div class="tools">${nx&&nx.own?`<button type="button" data-action="goal-del" data-idx="${nx.i}">${L('Fjern målet','Remove goal')}</button>`:`<button type="button" data-action="goal-new" data-ex="${escAttr(n)}">${L('Sæt dit eget mål','Set your own goal')}</button>`}<button type="button" data-action="show-hist" data-ex="${escAttr(n)}">${L('Alle træninger','All sessions')}</button></div></div>`;
 }
 function spark(P){
@@ -2167,25 +2189,32 @@ function spark(P){
   return `<svg class="spark" viewBox="0 0 78 30" aria-hidden="true"><path d="M${P.map(pt).join('L')}"/><circle cx="${e[0]}" cy="${e[1]}" r="3.5"/></svg>`;
 }
 function strengthList(names){
-  const G=names.map(growth).sort((a,b)=>(b.pct==null?-1e9:b.pct)-(a.pct==null?-1e9:a.pct)), M=G.filter(g=>g.pct!=null), up=M.filter(g=>Math.round(g.pct)>0).length, show=strAll?G:G.slice(0,8);
+  const G=names.map(growth).sort((a,b)=>(b.gain==null?-1:b.rank)-(a.gain==null?-1:a.rank)), M=G.filter(g=>g.gain!=null), up=M.filter(g=>g.gain>0).length, show=strAll?G:G.slice(0,8);
   return `<h2>${M.length?(up===M.length&&up>1?L(`Alle ${up} øvelser er gået frem`,`All ${up} exercises are up`):L(`${up} af ${M.length} øvelser er gået frem`,`${up} of ${M.length} exercises are up`)):L('Dine øvelser','Your exercises')}</h2><p class="muted">${M.length?L('Siden første uge, du loggede dem. Størst fremgang øverst.','Since the first week you logged them. Biggest gain first.'):L('Efter to ugers log kan du se, hvor meget hver øvelse er vokset.','After two logged weeks you can see how much each exercise has grown.')}</p>
-  <ul class="slist">${show.map(g=>`<li><div>${histBtn(g.name)}<small>${setText(personalRecord(g.name))}</small></div>${g.pct!=null?`${spark(g.P)}<b class="${Math.round(g.pct)>0?'up':''}">${pctText(g)}</b>`:`<i></i><b class="new">${g.unit?L('Ny','New'):'–'}</b>`}</li>`).join('')}</ul>
+  <ul class="slist">${show.map(g=>`<li><div>${histBtn(g.name)}<small>${setText(g.rec)}</small></div>${g.gain!=null?`${spark(g.P)}<b class="${g.gain>0?'up':''}">${g.gain>0?`+${fmtLoad(g.gain)}<small>${g.gu}</small>`:'0'}</b>`:`<i></i><b class="new">${L('Ny','New')}</b>`}</li>`).join('')}</ul>
   ${G.length>8?`<button type="button" class="btn-ghost" style="width:100%;margin-top:12px" data-action="str-all">${strAll?L('Vis færre','Show fewer'):L(`Vis alle ${G.length}`,`Show all ${G.length}`)}</button>`:''}`;
 }
 function otherGoals(){
   const own=(STATE.goals||[]).findIndex(q=>q.ex===strEx&&!goalHit(q)), G=(STATE.goals||[]).map((g,i)=>({g,i})).filter(o=>o.i!==own);
-  return G.length?`<h2>${own>=0?L('Dine andre mål','Your other goals'):L('Dine mål','Your goals')}</h2>${G.map(({g,i})=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Fjern','Remove')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${x.text}</p></div>`; }).join('')}`:'';
+  return G.length?`<h2>${own>=0?L('Dine andre mål','Your other goals'):L('Dine mål','Your goals')}</h2>${G.map(({g,i})=>{ const x=goalInfo(g); return `<div class="goal ${x.hit?'hit':''}"><div class="top2"><b>${escHtml(g.ex)}: ${goalText(g)}</b><button type="button" class="link-btn" data-action="goal-del" data-idx="${i}">${L('Fjern','Remove')}</button></div><div class="bar2"><i style="width:${x.pct}%"></i></div><p>${goalNote(g,x)}</p></div>`; }).join('')}`:'';
 }
 function renderStrength(){
   const names=strengthNames();
   if (!names.length) return `<div class="shero"><div class="snum"><p>${L('Her kan du følge, hvor stærk du bliver. Afslut dit første sæt under Træning, så begynder det.','Follow how strong you get here. Finish your first set under Workout to begin.')}</p></div><div class="tools"><button type="button" data-action="goal-new">${L('Sæt et mål','Set a goal')}</button></div></div>${otherGoals()}${renderWeak()}`;
-  return strengthHero(names)+otherGoals()+strengthList(names)+`<p class="epley-note">${t('epleyNote')}</p>`+renderWeak();
+  return strengthHero(names)+otherGoals()+strengthList(names)+`${names.some(isCompound)?`<p class="epley-note">${L('Estimeret maks er et skøn over, hvad du kan løfte én gang: kg × (1 + reps/30). Det vises kun på de store løft.','Estimated max is a guess at your one-rep lift: kg × (1 + reps/30). Only shown for the big lifts.')}</p>`:''}`+renderWeak();
 }
 function handleStrengthClick(e){
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
   if (a==='str-pick'){ strengthSheet(); return true; }
   if (a==='str-ex'){ strEx=v; sheet.close(); render(); scrollTo(0,0); return true; }
-  if (a==='str-week'){ document.querySelectorAll('.sd').forEach(c=>c.classList.toggle('on',c.dataset.w===v)); document.getElementById('str-info').innerHTML=strInfo(strEx,Number(v),growth(strEx).unit); return true; }
+  if (a==='str-week'){ document.querySelectorAll('.sd').forEach(c=>c.classList.toggle('on',c.dataset.w===v)); document.getElementById('str-info').innerHTML=strInfo(strEx,Number(v)); return true; }
+  if (a==='max-open'){ maxSheet(b.dataset.ex); return true; }
+  if (a==='max-save'){
+    const ex=b.dataset.ex, kg=num(document.getElementById('mx-kg').value), date=document.getElementById('mx-date').value, old=realMax(ex);
+    if (isNaN(kg)||kg<=0||kg>600){ toast(t('needKg')); return true; } if (!/^\d{4}-\d\d-\d\d$/.test(date)||date>todayISO()){ toast(L('Vælg en dato, der ikke er i fremtiden.','Choose a date that is not in the future.')); return true; }
+    const open=(STATE.goals||[]).filter(g=>!goalHit(g)); STATE.maxes=[...(STATE.maxes||[]),{ex,kg:Math.round(kg*100)/100,date}]; touch(); sheet.close(); render();
+    const hit=open.find(goalHit); toast(hit?L(`Mål nået: ${hit.ex} ${goalText(hit)}!`,`Goal reached: ${hit.ex} ${goalText(hit)}!`):!old||kg>old.kg?L(`Ny 1-rep PR: ${ex} ${fmtLoad(kg)} kg!`,`New 1-rep PR: ${ex} ${fmtLoad(kg)} kg!`):L('PR er gemt.','PR saved.')); return true; }
+  if (a==='max-del'){ const i=Number(b.dataset.i), m=STATE.maxes[i]; STATE.maxes=STATE.maxes.filter((x,j)=>j!==i); touch(); render(); maxSheet(m.ex); return true; }
   if (a==='str-all'){ strAll=!strAll; render(); return true; }
   return false;
 }
@@ -2289,14 +2318,7 @@ function personalRecord(name){
 
 function e1rm(r,k){ return k*(1+r/30); }
 
-function weeklyBestForExercise(name){
-  const weeks = [...new Set(STATE.log.map(e=>e.w))].sort((a,b)=>a-b);
-  return weeks.map(w=>{
-    const entries = STATE.log.filter(e=>e.w===w && e.ex===name);
-    if (!entries.length) return {week:w, value:null};
-    return {week:w, value: Math.max(...entries.map(e=>e1rm(e.r,loadOf(e))))};
-  });
-}
+function weeklyBestForExercise(name){ return growth(name).P.map(p=>({week:p.w,value:p.v})); }
 
 function ensureDefaults(state){
   if (!Array.isArray(state.settings.compoundExercises)){
@@ -2549,7 +2571,7 @@ function renderSettingsPanel(){
     </div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 13</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 14</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -2600,7 +2622,7 @@ function buildChartSVG(seriesList){
   const labels = ends.map(p=>`<text class="pt-label pt-label-s${colorSlotFor(p.name)}" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}">${fmtKg(p.v)}</text>`).join('');
 
   return `
-  <svg viewBox="0 0 ${W} ${H}" class="progress-chart" role="img" aria-label="${escAttr(t('chartAriaLabel'))}">
+  <svg viewBox="0 0 ${W} ${H}" class="progress-chart" role="img" aria-label="${escAttr(L('Udvikling uge for uge','Progress week by week'))}">
     ${grid}
     ${lines}
     ${points}
@@ -2984,6 +3006,7 @@ function handleClick(e){
     } else {
       resetConfirming = false;
       STATE.log = [];
+      STATE.maxes = [];
       STATE.bodyweight = [];
       STATE.currentWeek = 1;
       STATE.updatedAt = new Date().toISOString();
