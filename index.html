@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-1rkFmGZS/q5fSa194+oEhgtYueUDpHp2fhmDACE5dQo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-9Patvurnkp3T3XdPxkAiAWk7QiPBDqtJEb7RGUE69+0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1166,7 +1166,7 @@ const STRINGS = {
     weekAxisAbbrev: w => `U${w}`,
     bwTitle: 'Kropsvægt', bwPlaceholder: 'fx 82,5', logWeekBtn: week => `Log uge ${week}`,
     bwEmptyChart: 'Log din vægt herover for at se grafen.',
-    noTrainingDays: 'Ingen træningsdage endnu — opret en under Indstillinger → Træningsdage.',
+    noTrainingDays: 'Ingen træning på denne dag.',
     fillAtLeastOneSet: 'Udfyld mindst ét sæt med reps og kg først.',
     newPr: names => `Ny PR i ${names}!`, dayLogged: (day,n) => `${day} logget — ${n} sæt gemt.`,
     weekStarted: w => `Uge ${w} startet.`,
@@ -1267,7 +1267,7 @@ const STRINGS = {
     weekAxisAbbrev: w => `W${w}`,
     bwTitle: 'Bodyweight', bwPlaceholder: 'e.g. 82.5', logWeekBtn: week => `Log week ${week}`,
     bwEmptyChart: 'Log your weight above to see the chart.',
-    noTrainingDays: 'No training days yet — create one under Settings → Training days.',
+    noTrainingDays: 'No training on this day.',
     fillAtLeastOneSet: 'Fill in at least one set with reps and kg first.',
     newPr: names => `New PR in ${names}!`, dayLogged: (day,n) => `${day} logged — ${n} sets saved.`,
     weekStarted: w => `Week ${w} started.`,
@@ -4035,7 +4035,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 32</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 33</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -4127,7 +4127,7 @@ function renderMain(){
   if (currentTab === 'Fremgang') return renderProgressPanel();
   if (currentTab === 'Indstillinger') return renderSettingsPanel();
   const dayObj = STATE.program.find(d=>d.day===currentTab);
-  if (!dayObj) return `<section class="log-panel"><p class="empty">${t('noTrainingDays')}</p></section>`;
+  if (!dayObj) return `<section class="log-panel"><p class="empty">${t('noTrainingDays')}</p><div class="pacts"><button type="button" class="btn-secondary" data-tab="Program">${L('Åbn Program','Open program')}</button></div></section>`;
   return renderDayPanel(dayObj);
 }
 
