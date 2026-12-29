@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-YgqwrVEzFerHCNlD+m67EDDPqB4qTYX+IcF0KXVnN3I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-05lcfS0Ic4i9OTy07Zntpw57Gk2SqgIUMuAJNf+avw0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1040,6 +1040,16 @@ dialog.sheet{border-radius:22px 22px 0 0;animation:up .34s cubic-bezier(.2,.9,.2
 .dbtns{display:flex;flex-wrap:wrap}.dbtns button{flex:1 1 calc(50% - 4px)}.btn-ghost{white-space:normal;height:auto}.listhead{flex-wrap:wrap}.step{min-width:0}.step div button{min-width:0;padding-left:0;padding-right:0}.days button>span{display:block;white-space:nowrap}
 .step input{height:auto!important;min-height:46px;line-height:1.05!important;font-size:calc(2.9rem*var(--fn,1))!important}
 @media(max-width:350px){.step input{font-size:calc(2.3rem*var(--fn,1))!important}}
+/* Version 29. Tekst kan ikke markeres ved et langt tryk, undtagen det man selv skriver, og gendannelseskoden */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],.rec,.exnote,.sheet .in p{-webkit-user-select:text;user-select:text}
+.track{align-items:flex-start}.slide:not(.hasbar) .thumb{width:138px;height:138px}.thumb>svg.i{padding:0;border-radius:50%;background:var(--c)}
+.rir{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px 8px 8px}.rir>span{grid-column:1/-1;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}.rir button{min-height:44px}
+h2,h3,.nm,.sn>span,.phead b,.sname b,.lib b,.dayp,.sheet .bar b{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:14 5 4}
+.srow>b.down{color:var(--ink-soft)}
+@media(max-width:350px){.slide:not(.hasbar) .thumb{width:112px;height:112px}.rir{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Dansk forklaring under det engelske navn (version 29) */
+.lib small.daname,.swlist small.daname{color:var(--ink)}.in>small.daname{display:block;font-size:1.05rem;margin:0 0 10px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1289,7 +1299,7 @@ Object.assign(STRINGS.da, {
   perSide:x=>`Pr. side: ${x} kg`, onlyBar:'Kun stangen, 20 kg', belowBar:'Under stangens 20 kg', bwShort:'kropsvægt',
   dayDone:x=>`${x} er i hus`, sumSets:'sæt', sumLift:'kg løftet', sumPr:'PR\'er', prsHeading:'Dine PR\'er', prsEmpty:'Dine bedste sæt dukker op her, når du har logget.',
   strengthHeading:'Styrke over tid', kindLoad:'Vægt eller maskine', kindBar:'Stang', kindBw:'Kropsvægt + ekstra',
-  restHeading:'Pause mellem sæt', restLede:'Pausen starter selv, når du afslutter et sæt. Automatisk giver længere pause ved tunge øvelser. Slår du den fra, kommer der hverken ur eller alarm.', dayEmpty:'Dagen har ingen øvelser endnu. Tryk Ret for at tilføje dem.',
+  restHeading:'Pause mellem sæt', restLede:'Pausen starter selv, når du afslutter et sæt. Automatisk giver længere pause ved tunge øvelser. Slår du den fra, kommer der hverken ur eller alarm.', dayEmpty:'Dagen har ingen øvelser endnu. Tryk på Ret dagen for at tilføje dem.',
   sugOlder:w=>`Samme vægt som i uge ${w}, hvor du sidst lavede øvelsen.`, sugThisWeek:'Samme vægt som tidligere på ugen.',
   sugNoHistory:'Ingen historik endnu. Vælg din egen startvægt.', restFinishedToast:'Pausen er slut. Næste sæt!',
   epleyNote:'Estimeret 1RM pr. uge (kg × (1 + reps/30)) ud fra ugens bedste sæt. Ved kropsvægtøvelser lægges din loggede kropsvægt til.',
@@ -1304,7 +1314,7 @@ Object.assign(STRINGS.en, {
   perSide:x=>`Per side: ${x} kg`, onlyBar:'Empty bar, 20 kg', belowBar:'Below the 20 kg bar', bwShort:'bodyweight',
   dayDone:x=>`${x} is done`, sumSets:'sets', sumLift:'kg lifted', sumPr:'PRs', prsHeading:'Your PRs', prsEmpty:'Your best sets show up here once you have logged.',
   strengthHeading:'Strength over time', kindLoad:'Weight or machine', kindBar:'Barbell', kindBw:'Bodyweight + extra',
-  restHeading:'Rest between sets', restLede:'Rest starts by itself when you finish a set. Automatic gives heavy exercises longer rest. Turn it off and there is no timer or alarm.', dayEmpty:'No exercises on this day yet. Press Edit to add some.',
+  restHeading:'Rest between sets', restLede:'Rest starts by itself when you finish a set. Automatic gives heavy exercises longer rest. Turn it off and there is no timer or alarm.', dayEmpty:'No exercises on this day yet. Press Edit day to add some.',
   sugOlder:w=>`Same weight as in week ${w}, when you last did this.`, sugThisWeek:'Same weight as earlier this week.',
   sugNoHistory:'No history yet. Choose your own starting weight.', restFinishedToast:'Rest is over. Next set!',
   epleyNote:'Estimated 1RM per week (kg × (1 + reps/30)) from the best set that week. Bodyweight exercises add your logged bodyweight.',
@@ -1333,7 +1343,7 @@ function bodyweightAt(week){
   return (bw.filter(e=>e.week<=week).pop() || bw[0]).kg;
 }
 function loadOf(e){ return e.k + (kindOf(e.ex)==='bw' ? bodyweightAt(e.w) : 0); }
-function num(v){ return parseFloat(String(v).replace(',','.')); }
+function num(v){ const s=String(v).trim().replace(',','.'); return /^-?(\d+\.?\d*|\.\d+)\s*[a-zæøå]*\.?$/i.test(s)&&!/^-?[\d.]+e/i.test(s)?parseFloat(s):NaN; }
 function kgText(name,k){ return kindOf(name)==='bw' ? (k ? `+${fmtLoad(k)} kg` : t('bwShort')) : `${fmtLoad(k)} kg`; }
 function fmtLoad(k){ const s=String(Math.round(k*100)/100); return lang()==='en' ? s : s.replace('.', ','); }
 function setText(e){ if (e.u==='s') return `${fmtLoad(e.r)} ${SEK()}${e.k?` × ${kgText(e.ex,e.k)}`:''}`; return `${fmtLoad(e.r)} × ${kgText(e.ex,e.k)}`; }
@@ -1438,6 +1448,7 @@ function handleFocusClick(e){
     if (isNaN(k)||k<0){ toast(t('needKg')); kEl.focus(); return true; }
     if (isNaN(r)||r<=0){ toast(isTimed(ex.name)?L('Skriv antal sekunder først.','Enter the seconds first.'):t('needReps')); rEl.focus(); return true; }
     const odd=badKg(k)||badReps(ex.name,r); if (odd){ toast(odd); (badKg(k)?kEl:rEl).focus(); return true; }
+    const far=farOff(ex.name,k,r,loggedSet(d.day,ex.name,s)); if (far){ sureSheet(far); return true; }
     delete typed[typedKey(d.day,ex.name,s)];
     const old=loggedSet(d.day,ex.name,s);
     if (old){ old.k=k; old.r=r; focus.set=null; touch(); render(); return true; }
@@ -1548,7 +1559,7 @@ function rawSuggestion(name, target, day){
   const S=sessionsOf(name,day), top=target+STATE.settings.rangeWidth, bw=kindOf(name)==='bw';
   if (!S.length) return {weight:null, trend:'new', status:'new', detail:L('Ingen historik endnu. Vælg en vægt, hvor du kunne tage 2 reps mere.','No history yet. Pick a weight where you could do 2 more reps.'), last:[], goal:[]};
   const x=S[S.length-1], kg=x.kg, last=x.sets, planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
-  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, upText=loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
+  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, nx=loose?nextStep(name):'', upText=nx?L(`Skift til ${nx}`,`Move on to ${nx}`):loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
   const out=(weight,trend,status,detail,goal)=>({...base,weight,trend,status,detail,goal:goal||[],next:plus});
   const days=x.date?(Date.now()-new Date(x.date+'T12:00').getTime())/DAYMS:0;
   if (kg>0 && (STATE.currentWeek-x.w>=3 || days>=21)) return out(lower(name,kg,.9),'down','back',L('Du har haft en pause fra øvelsen. Start 10 % lettere, så er du hurtigt tilbage.','You have had a break from this. Start 10% lighter and you will be back soon.'));
@@ -1560,9 +1571,10 @@ function rawSuggestion(name, target, day){
   const big=!bw && kg>0 && step/kg>.1;   // et stort hop i procent kræver flere reps først
   const need=top+(big?2:0);
   const same=Math.min(need,Math.max(target,evenAim(last,1))), goalUp=()=>Array(20).fill(x.min<target?target:same);
+  if (enough && even && x.min>=need && nx) return out(kg,'flat','step',L(`Du tog mindst ${need} reps i alle sæt. Du er klar til ${nx}. Tryk på Tilpas og Byt øvelse.`,`You got at least ${need} reps on every set. You are ready for ${nx}. Tap Adjust, then Swap exercise.`),goalUp());
   if (enough && even && x.min>=need && loose) return {...out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt. Tag den mindste ekstra vægt, du har.`,`Go up! You got at least ${need} reps on every set. Use the smallest extra weight you have.`),[]),small:true};
   if (enough && even && x.min>=need) return out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`,`Go up! You got at least ${need} reps on every set.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`),[]);
-  if (enough && even && !big && rir>=3 && x.min>=target+1) return out(plus,'up','up',L('Op i vægt! Du havde 3 eller flere reps tilbage sidst.','Go up! You had 3 or more reps left last time.'),[]);
+  if (enough && even && !big && !nx && rir>=3 && x.min>=target+1) return out(plus,'up','up',L('Op i vægt! Du havde 3 eller flere reps tilbage sidst.','Go up! You had 3 or more reps left last time.'),[]);
   const run=[]; for (let i=S.length-1;i>=0 && S[i].kg===kg;i--) run.unshift(S[i]);
   if (x.min<target){
     if (run.length>=2 && run[run.length-2].min<target && kg>0) return out(lower(name,kg,.93),'down','miss',L(`Under ${target} reps to gange i træk. Gå lidt ned, og byg op igen.`,`Below ${target} reps twice in a row. Drop a little and build back up.`));
@@ -1660,8 +1672,9 @@ function stReasons(f,plan){
 }
 let rirAsk=null;
 function rirRow(){
-  if (!rirAsk || !STATE.log.includes(rirAsk)) return '';
-  return `<div class="rir"><span>${L('Hvor mange reps havde du tilbage?','How many reps did you have left?')}</span>${[0,1,2,3].map(n=>`<button type="button" data-action="set-rir" data-v="${n}">${n===3?'3+':n}</button>`).join('')}<button type="button" data-action="set-rir" data-v="" aria-label="${L('Spring over','Skip')}">×</button></div>`;
+  if (!rirAsk || !STATE.log.includes(rirAsk) || rirAsk.day!==currentTab || editingDay) return '';
+  if (Date.now()-rirAt>RIR_MS){ rirAsk=null; return ''; }
+  return `<div class="rir"><span>${L(`Hvor mange reps havde du tilbage i <b>${escHtml(rirAsk.ex)}</b>?`,`How many reps did you have left in <b>${escHtml(rirAsk.ex)}</b>?`)}</span>${[0,1,2,3].map(n=>`<button type="button" data-action="set-rir" data-v="${n}">${n===3?'3+':n}</button>`).join('')}<button type="button" data-action="set-rir" data-v="" aria-label="${L('Spring over','Skip')}">×</button></div>`;
 }
 const STATUS={ up:['Op i vægt','Go up'], reps:['Flere reps','More reps'], hold:['Bliv','Hold'], miss:['Lidt ned','Drop a bit'], stall:['Gået i stå','Stalled'], back:['Efter pause','After a break'], convert:['Omregnet','Recalculated'], new:['Ny','New'], deload:['Let uge','Light week'], time:['Længere tid','Longer'], step:['Nyt trin','Next step'], restart:['Forfra','Start over'] };
 function planRows(){ return [...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day)).map(d=>({d,ex:d.exercises.flatMap(ex=>ex.tmp?(ex.tmp.ex?[ex.tmp.ex]:[]):[ex]).map(ex=>({ex,s:suggestion(ex.name,ex.target,d.day)}))})); }
@@ -1784,6 +1797,39 @@ Ab rollout|ab-rollout-on-knees-with-barbell|abs|bar|ab|bk|2|ab wheel
 Side plank|side-plank|abs|bw|ob|ab|1|sideplanke
 `.trim().split('\n').map(r=>{ const [n,img,p,eq,a,b,lv,al]=r.split('|'); return {n,img,p,eq,m1:a.split(','),m2:b?b.split(','):[],lv:+lv,al:al?al.split(','):[]}; });
 const BODY = {"f":[["chest",["51.8 41.6 51.0 55.1 58.0 58.0 67.8 55.5 70.6 47.3 62.0 41.6","29.8 46.5 31.4 55.5 40.8 58.0 48.2 55.1 47.8 42.0 37.6 42.0"]],["obliques",["68.6 63.3 67.3 57.1 58.8 59.6 60.0 64.1 60.4 83.3 65.7 78.8 66.5 69.8","33.9 78.4 33.1 71.8 31.0 63.3 32.2 57.1 40.8 59.2 39.2 63.3 39.2 83.7"]],["abs",["56.3 59.2 58.0 64.1 58.4 78.0 58.4 92.7 56.3 98.4 55.1 104.1 51.4 107.8 51.0 84.5 50.6 67.3 51.0 57.1","43.7 58.8 48.6 57.1 49.0 67.3 48.6 84.5 48.2 107.3 44.5 103.7 40.8 91.4 40.8 78.4 41.2 64.5"]],["biceps",["16.7 68.2 18.0 71.4 22.9 66.1 29.0 53.9 27.8 49.4 20.4 55.9","71.4 49.4 70.2 54.7 76.3 66.1 81.6 71.8 82.9 69.0 78.8 55.5"]],["triceps",["69.4 55.5 69.4 61.6 75.9 72.7 77.6 70.2 75.5 67.3","22.4 69.4 29.8 55.5 29.8 60.8 22.9 73.1"]],["neck",["55.5 23.7 50.6 33.5 50.6 39.2 61.6 40.0 70.6 44.9 69.4 36.7 63.3 35.1 58.4 30.6","29.0 44.9 30.2 37.1 36.3 35.1 41.2 30.2 44.5 24.5 49.0 33.9 48.6 39.2 38.0 39.6"]],["front_deltoids",["78.4 53.1 79.6 47.8 79.2 41.2 75.9 38.0 71.0 36.3 72.2 42.9 71.4 47.3","28.2 47.3 21.2 53.1 20.0 47.8 20.4 40.8 24.5 37.1 28.6 37.1 26.9 43.3"]],["head",["42.4 2.9 40.0 11.8 42.0 19.6 46.1 23.3 49.8 25.3 54.7 22.4 57.6 19.2 59.2 10.2 57.1 2.4 49.8 0.0"]],["abductors",["52.7 110.2 54.3 124.9 60.0 110.2 62.0 100.0 64.9 94.3 60.0 92.7 56.7 104.5","47.8 110.6 44.9 125.3 42.0 115.9 40.4 113.1 39.6 107.3 38.0 102.4 34.7 93.9 39.6 92.2 41.6 99.2 43.7 105.3"]],["quadriceps",["34.7 98.8 37.1 108.2 37.1 127.8 34.3 137.1 31.0 132.7 29.4 120.0 28.2 111.4 29.4 100.8 32.2 94.7","63.3 105.7 64.5 100.0 66.9 94.7 70.2 101.2 71.0 111.8 68.2 133.1 65.3 137.6 62.4 128.6 62.0 111.4","38.8 129.4 38.4 112.2 41.2 118.4 44.5 129.4 42.9 135.1 40.0 146.1 36.3 146.5 35.5 140.0","59.6 145.7 55.5 129.0 60.8 113.9 61.2 130.2 64.1 139.6 62.9 146.5","32.7 138.4 26.5 145.7 25.7 136.7 25.7 127.3 26.9 114.3 29.4 133.5","71.8 113.1 73.9 124.1 73.9 140.4 72.7 145.7 66.5 138.4 70.2 133.5"]],["knees",["33.9 140.0 34.7 143.3 35.5 147.3 36.3 151.0 35.1 156.7 29.8 156.7 27.3 152.7 27.3 147.3 30.2 144.1","65.7 140.0 72.2 147.8 72.2 152.2 69.8 157.1 64.9 156.7 62.9 151.0"]],["calves",["71.4 160.4 73.5 153.5 76.7 161.2 79.6 167.8 78.4 187.8 79.6 195.5 74.7 195.5","24.9 194.7 27.8 164.9 28.2 160.4 26.1 154.3 24.9 157.6 22.4 161.6 20.8 167.8 22.0 188.2 20.8 195.5","72.7 195.1 69.8 159.2 65.3 158.4 64.1 162.4 64.1 165.3 65.7 177.1","35.5 158.4 35.9 162.4 35.9 166.9 35.1 172.2 35.1 176.7 32.2 182.0 30.6 187.3 26.9 194.7 27.3 187.8 28.2 180.4 28.6 175.5 29.0 169.8 29.8 164.1 30.2 158.8"]],["forearm",["6.1 88.6 10.2 75.1 14.7 70.2 16.3 74.3 19.2 73.5 4.5 97.6 0.0 100.0","84.5 69.8 83.3 73.5 80.0 73.1 95.1 98.4 100.0 100.4 93.5 89.4 89.8 76.3","77.6 72.2 77.6 77.6 80.4 84.1 85.3 89.8 92.2 101.2 94.7 99.6","6.9 101.2 13.5 90.6 18.8 84.1 21.6 77.1 21.2 71.8 4.9 98.8"]]],"b":[["head",["50.6 0.0 46.0 0.9 40.9 5.5 40.4 12.8 45.1 20.0 55.7 20.0 59.1 13.6 59.6 4.7 55.7 1.3"]],["trapezius",["44.7 21.7 47.7 21.7 47.2 38.3 47.7 64.7 38.3 53.2 35.3 40.9 31.1 36.6 39.1 33.2 43.8 27.2","52.3 21.7 55.7 21.7 56.6 27.2 60.9 32.8 68.9 36.6 64.7 40.4 61.7 53.2 52.3 64.7 53.2 38.3"]],["back_deltoids",["29.4 37.0 23.0 39.1 17.4 44.3 18.3 53.6 24.3 49.4 27.2 46.4","71.1 37.0 78.3 39.6 82.6 44.7 81.7 53.6 74.9 48.9 72.3 45.1"]],["upper_back",["31.1 38.7 28.1 48.9 28.5 55.3 34.0 75.3 47.2 71.1 47.2 66.4 36.6 54.0 33.6 41.3","68.9 38.7 71.9 49.4 71.5 56.2 66.0 75.3 52.8 71.1 52.8 66.4 63.4 54.5 66.4 41.7"]],["triceps",["26.8 49.8 17.9 55.7 14.5 72.3 16.6 81.7 21.7 63.8 26.8 55.7","73.6 50.2 82.1 55.7 86.0 73.2 83.4 82.1 77.9 63.0 73.2 55.7","26.8 58.3 26.8 68.5 23.0 75.3 19.1 77.4 22.6 65.5","72.8 58.3 77.0 64.7 80.4 77.4 76.6 75.3 72.8 68.9"]],["lower_back",["47.7 72.8 34.5 77.0 35.3 83.4 49.4 102.1 46.8 83.0","52.3 72.8 65.5 77.0 64.7 83.4 50.6 102.1 53.2 83.8"]],["forearm",["86.4 75.7 91.1 83.4 93.2 94.0 100.0 106.4 96.2 104.3 88.1 89.4 84.3 83.8","13.6 75.7 8.9 83.8 6.8 93.6 0.0 106.4 3.8 104.3 12.3 88.5 15.7 83.0","81.3 79.6 77.4 77.9 79.1 84.7 91.1 103.8 93.2 108.9 94.5 104.7","18.7 79.6 22.1 77.9 20.9 84.3 9.4 103.0 6.8 108.5 5.1 104.7"]],["gluteal",["44.7 99.6 30.2 108.5 29.8 118.7 31.5 126.0 47.2 121.3 49.4 114.9","55.3 99.1 51.1 114.5 52.3 120.9 68.1 126.0 69.8 119.1 69.4 108.5"]],["abductor",["48.1 123.0 44.7 123.0 41.3 125.5 45.1 144.3 48.5 135.7 48.9 129.4","51.9 122.6 55.7 123.4 59.1 126.0 54.9 144.3 51.9 136.2 51.1 129.4"]],["hamstring",["28.9 122.1 31.1 129.4 36.6 126.0 35.3 135.3 34.5 150.2 29.4 158.3 28.9 146.8 27.7 141.3 27.2 131.5","71.5 121.7 69.4 128.9 63.8 126.0 65.5 136.6 66.4 150.2 71.1 158.3 71.5 147.7 72.8 142.1 73.6 131.9","38.7 125.5 44.3 146.0 40.4 166.8 36.2 152.8 37.0 135.3","61.7 125.5 63.4 136.2 64.3 153.2 60.0 166.8 56.2 146.4"]],["knees",["34.5 153.2 31.1 159.1 33.6 166.4 37.4 162.6","66.4 153.6 63.0 163.0 66.8 166.4 69.4 159.1"]],["calves",["29.4 160.4 28.5 167.2 24.7 179.6 23.8 192.8 25.5 197.0 28.5 193.2 29.8 180.0 31.9 171.1 31.9 166.8","37.4 165.1 35.3 167.7 33.2 171.9 31.1 180.4 30.2 191.9 34.0 200.0 38.7 190.6 39.1 168.9","63.0 165.1 61.3 168.5 61.7 190.6 66.4 199.6 70.6 191.9 68.9 179.6 66.8 170.2","70.6 160.4 72.3 168.5 75.7 179.1 76.6 192.8 74.5 196.6 72.3 193.6 70.6 179.6 68.1 168.1"]],["left_soleus",["28.5 195.7 30.2 195.7 33.6 201.7 30.6 220.0 28.5 213.6 26.8 198.3"]],["right_soleus",["69.8 195.7 71.9 195.7 73.6 198.3 71.9 213.2 70.2 219.6 67.2 202.1"]]]};
+/* ---------- Øvelser uden vægte (version 29) ----------
+   da = dansk forklaring under navnet, cue = egen tekst [dansk, engelsk], next = næste trin, når den er blevet let, bar = kræver stang.
+   Navnet er engelsk som i LIB og er nøglen i loggen, så det må ikke ændres. Tegningerne ligger i web/billeder2.js. */
+const NYE=[
+{"n": "Wall push ups", "img": "wall-push-ups", "p": "hpress", "eq": "bw", "m1": ["ch"], "m2": ["tr", "sh"], "lv": 1, "al": ["push up mod væg", "wall push up", "push up mod væggen"], "da": "Push up mod væg", "cue": ["Stå en armslængde fra væggen. Sænk brystet mod den med lige krop, og pres væk igen.", "Stand an arm's length from the wall. Lower your chest to it with a straight body and press away."], "next": "Incline push ups"},
+{"n": "Incline push ups", "img": "incline-push-ups", "p": "hpress", "eq": "bw", "m1": ["ch"], "m2": ["tr", "sh"], "lv": 1, "al": ["push up mod bænk eller bord", "incline push up", "skrå push up"], "da": "Push up mod bænk eller bord", "cue": ["Sæt hænderne på en bænk eller et bord. Jo højere de står, jo lettere er den.", "Put your hands on a bench or table. The higher they are, the easier it gets."], "next": "Knee push ups"},
+{"n": "Knee push ups", "img": "knee-push-ups", "p": "hpress", "eq": "bw", "m1": ["ch"], "m2": ["tr", "sh"], "lv": 1, "al": ["push up på knæ", "knee push up", "pushup på knæ", "push-up på knæ", "armbøjninger på knæ"], "da": "Push up på knæ", "cue": ["Hold kroppen lige fra knæ til skuldre. Sænk brystet til gulvet, og pres op uden at svaje i lænden.", "Keep your body straight from knees to shoulders. Lower your chest to the floor and press up without arching your lower back."], "next": "Push ups"},
+{"n": "Negative dips", "img": "negative-dips", "p": "hpress", "eq": "bw", "m1": ["ch", "tr"], "m2": ["sh"], "lv": 1, "al": ["dips, kun ned", "negative dip"], "da": "Dips, kun ned", "cue": ["Hop op til strakte arme, og sænk dig langsomt i 3 til 5 sekunder.", "Jump up to straight arms and lower yourself slowly for 3 to 5 seconds."], "next": "Dips", "bar": 1},
+{"n": "Bent knee inverted row", "img": "bent-knee-inverted-row", "p": "row", "eq": "bw", "m1": ["bk"], "m2": ["bi", "rd"], "lv": 1, "al": ["roning under stang, bøjede knæ"], "da": "Roning under stang, bøjede knæ", "cue": ["Hæng under stangen med fødderne i gulvet og bøjede knæ. Træk brystet op til stangen.", "Hang under the bar with knees bent and feet on the floor. Pull your chest to the bar."], "next": "Inverted row", "bar": 1},
+{"n": "Dead hang", "img": "dead-hang", "p": "vpull", "eq": "bw", "m1": ["fa"], "m2": ["bk"], "lv": 1, "al": ["hæng i stang", "dead hangs", "deadhang"], "da": "Hæng i stang", "cue": ["Hæng med strakte arme og rolige skuldre, og tæl sekunderne.", "Hang with straight arms and calm shoulders, and count the seconds."], "bar": 1},
+{"n": "Scapular pull ups", "img": "scapular-pull-ups", "p": "shrug", "eq": "bw", "m1": ["bk"], "m2": ["tp"], "lv": 1, "al": ["skuldertræk i stang", "scapular pull up", "scap pulls"], "da": "Skuldertræk i stang", "cue": ["Hæng med strakte arme. Træk kun skulderbladene ned, så kroppen løfter sig lidt.", "Hang with straight arms. Pull only your shoulder blades down so your body rises a little."], "next": "Negative pull ups", "bar": 1},
+{"n": "Negative pull ups", "img": "negative-pull-ups", "p": "vpull", "eq": "bw", "m1": ["bk"], "m2": ["bi"], "lv": 1, "al": ["pull up, kun ned", "negative pull up", "negativ pull up"], "da": "Pull up, kun ned", "cue": ["Start med hagen over stangen, og sænk dig langsomt i 3 til 5 sekunder.", "Start with your chin over the bar and lower yourself slowly for 3 to 5 seconds."], "next": "Pull ups", "bar": 1},
+{"n": "Chair squat", "img": "chair-squat", "p": "squat", "eq": "bw", "m1": ["qu", "gl"], "m2": [], "lv": 1, "al": ["squat til stol", "box squat til stol"], "da": "Squat til stol", "cue": ["Sæt dig roligt ned på en stol, og rejs dig uden at bruge hænderne.", "Sit down on a chair under control and stand up without using your hands."], "next": "Bodyweight squat"},
+{"n": "Wall sit", "img": "wall-sit", "p": "squat", "eq": "bw", "m1": ["qu"], "m2": ["gl"], "lv": 1, "al": ["sid mod væg", "wallsit", "wall sits"], "da": "Sid mod væg", "cue": ["Sid med ryggen mod væggen og knæene bøjet 90 grader, og tæl sekunderne.", "Sit with your back against the wall and knees at 90 degrees, and count the seconds."]},
+{"n": "Plank", "img": "plank", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["ob"], "lv": 1, "al": ["planke", "planken", "front plank", "planks"], "da": "Planke", "cue": ["Hold kroppen lige fra hoved til hæl. Spænd mave og baller, og tæl sekunderne.", "Keep your body straight from head to heel. Brace abs and glutes and count the seconds."]},
+{"n": "Hollow hold", "img": "hollow-hold", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": [], "lv": 1, "al": ["lig med skuldre og ben løftet", "hollow body hold"], "da": "Lig med skuldre og ben løftet", "cue": ["Pres lænden i gulvet, og løft skuldre og ben lidt. Hold.", "Press your lower back into the floor and lift shoulders and legs a little. Hold."]},
+{"n": "Dead bug", "img": "dead-bug", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["ob"], "lv": 1, "al": ["på ryg, modsat arm og ben", "dead bugs", "deadbug"], "da": "På ryg, modsat arm og ben", "cue": ["Lig på ryggen, og stræk modsat arm og ben ud. Hold lænden i gulvet.", "Lie on your back and extend opposite arm and leg. Keep your lower back on the floor."]},
+{"n": "Hanging knee raise", "img": "hanging-knee-raise", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["fa"], "lv": 1, "al": ["hængende knæløft", "hanging knee raises"], "da": "Hængende knæløft", "cue": ["Hæng i stangen, og træk knæene op mod brystet uden at svinge.", "Hang from the bar and pull your knees towards your chest without swinging."], "bar": 1},
+{"n": "Mountain climbers", "img": "mountain-climbers", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["sh", "qu"], "lv": 1, "al": ["knæ frem fra push up-stilling", "mountain climber"], "da": "Knæ frem fra push up-stilling", "cue": ["Stå som i en push up, og før skiftevis knæene frem mod brystet.", "Start as in a push up and bring your knees to your chest one at a time."]},
+{"n": "Single leg glute bridge", "img": "single-leg-glute-bridge", "p": "thrust", "eq": "bw", "m1": ["gl"], "m2": ["ha"], "lv": 1, "al": ["bækkenløft på ét ben", "single leg bridge"], "da": "Bækkenløft på ét ben", "cue": ["Lig på ryggen med én fod i gulvet, og løft hoften, til kroppen er lige.", "Lie on your back with one foot on the floor and lift your hips until your body is straight."]},
+{"n": "Bodyweight calf raise", "img": "bodyweight-calf-raise", "p": "calf", "eq": "bw", "m1": ["ca"], "m2": [], "lv": 1, "al": ["tåhævning uden vægt", "tåhævninger uden vægt"], "da": "Tåhævning uden vægt", "cue": ["Gå helt op på tæerne, hold kort, og sænk langsomt.", "Go all the way up on your toes, pause briefly and lower slowly."]},
+{"n": "Pike push ups", "img": "pike-push-ups", "p": "vpress", "eq": "bw", "m1": ["sh"], "m2": ["tr"], "lv": 2, "al": ["push up med hoften højt", "pike push up"], "da": "Push up med hoften højt", "cue": ["Løft hoften højt, og sænk hovedet mod gulvet foran hænderne.", "Lift your hips high and lower your head to the floor in front of your hands."]},
+{"n": "Archer push ups", "img": "archer-push-ups", "p": "hpress", "eq": "bw", "m1": ["ch"], "m2": ["tr", "sh"], "lv": 2, "al": ["push up til én side", "archer push up"], "da": "Push up til én side", "cue": ["Stå med brede hænder. Sænk dig mod den ene hånd, mens den anden arm er strakt.", "Place your hands wide. Lower towards one hand while the other arm stays straight."]},
+{"n": "Handstand push ups", "img": "handstand-push-ups", "p": "vpress", "eq": "bw", "m1": ["sh"], "m2": ["tr"], "lv": 2, "al": ["push up i håndstand", "handstand push up", "hspu"], "da": "Push up i håndstand", "cue": ["Stå på hænder op ad en væg. Sænk hovedet mod gulvet, og pres op.", "Stand on your hands against a wall. Lower your head to the floor and press up."]},
+{"n": "Wide grip pull ups", "img": "wide-grip-pull-ups", "p": "vpull", "eq": "bw", "m1": ["bk"], "m2": ["bi"], "lv": 2, "al": ["pull up med bredt greb", "wide grip pull up"], "da": "Pull up med bredt greb", "cue": ["Tag fat bredere end skuldrene, og træk brystet op mod stangen.", "Grip wider than your shoulders and pull your chest towards the bar."], "bar": 1},
+{"n": "Hanging leg raise", "img": "hanging-leg-raise", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["fa"], "lv": 2, "al": ["hængende benløft", "hanging leg raises"], "da": "Hængende benløft", "cue": ["Løft strakte ben op foran dig uden at svinge, og sænk langsomt.", "Lift straight legs in front of you without swinging and lower slowly."], "bar": 1},
+{"n": "L-sit", "img": "l-sit", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["tr", "qu"], "lv": 2, "al": ["løft med strakte ben frem", "l sit"], "da": "Løft med strakte ben frem", "cue": ["Pres dig op på strakte arme, og hold benene strakt frem foran dig.", "Press up on straight arms and hold your legs straight out in front of you."]},
+{"n": "Pistol squat", "img": "pistol-squat", "p": "squat", "eq": "bw", "m1": ["qu", "gl"], "m2": ["ha"], "lv": 2, "al": ["squat på ét ben", "pistol squats"], "da": "Squat på ét ben", "cue": ["Stræk det ene ben frem, og gå ned på det andet, så dybt du kan styre.", "Extend one leg forward and lower on the other as deep as you can control."]},
+{"n": "Nordic curl", "img": "nordic-curl", "p": "kneeflex", "eq": "bw", "m1": ["ha"], "m2": ["gl"], "lv": 2, "al": ["sænk dig frem fra knæ", "nordic curls", "nordic hamstring curl"], "da": "Sænk dig frem fra knæ", "cue": ["Stå på knæ med fødderne holdt fast, og sænk kroppen langsomt forover.", "Kneel with your feet held down and lower your body slowly forward."]}
+]; LIB.push(...NYE);
+const daName = x => x&&x.da&&lang()==='da' ? `<small class="daname">${x.da}</small>` : '';
+const cueOf = x => L(...(x.cue||CUE[x.p]));
+const nextStep = name => (findLib(name)||{}).next||'';
 const libIndex = new Map(); LIB.forEach(x=>[x.n,...x.al].forEach(k=>libIndex.set(k.toLowerCase(),x)));
 function findLib(name){ return libIndex.get(String(name||'').trim().toLowerCase()) || null; }
 const EQ = { bar:['Stang','Barbell'], db:['Håndvægte','Dumbbells'], cable:['Kabel','Cable'], machine:['Maskine','Machine'], bw:['Kropsvægt','Bodyweight'], kb:['Kettlebell','Kettlebell'] };
@@ -1910,7 +1956,7 @@ function swapScore(x,y){
   let s=both.length*3+(y.p===x.p?4:0)+(y.m1[0]===x.m1[0]?2:0)+y.m2.filter(m=>x.m2.includes(m)).length*.5;
   y.m1.forEach(m=>{ if (!x.m1.includes(m)) s-=x.m2.includes(m)?.5:1.5; });
   if (!both.length) s=helps.length*.5-(y.m1.length-helps.length)*.2;   // kun som nødløsning, når næsten intet andet træner musklen
-  return Math.max(.1, s-(y.lv>1?.4:0));
+  return Math.max(.1, s-(y.lv>1?.4:0)-(y.da&&x.eq!=='bw'?1.5:0)+(y.next===x.n||x.next===y.n||isTimed(x.n)&&isTimed(y.n)&&x.p===y.p?3:0));
 }
 /* Højst seks. Dem, man ikke har udstyr til eller vil undgå, er kun i den fulde liste. Blander udstyr, så der er noget, når maskinen er optaget */
 function swapSimilar(x){
@@ -1925,7 +1971,7 @@ function swapSimilar(x){
 const musAnd = a => { const N=a.map(m=>L(...MUS[m])); return N.length>1?N.slice(0,-1).join(', ')+L(' og ',' and ')+N[N.length-1]:N.join(''); };
 const upFirst = s => s.charAt(0).toUpperCase()+s.slice(1);
 function swapRowHtml(y){
-  return `<button type="button" data-action="swap-to" data-name="${escAttr(y.n)}">${picHtml(y)}<span><b>${escHtml(y.n)}</b><small>${upFirst(musAnd(y.m1))}${y.m2.length?L(`, lidt ${musAnd(y.m2)}`,`, some ${musAnd(y.m2)}`):''}</small><small>${L(...EQ[y.eq])}</small></span></button>`;
+  return `<button type="button" data-action="swap-to" data-name="${escAttr(y.n)}">${picHtml(y)}<span><b>${escHtml(y.n)}</b>${daName(y)}<small>${upFirst(musAnd(y.m1))}${y.m2.length?L(`, lidt ${musAnd(y.m2)}`,`, some ${musAnd(y.m2)}`):''}</small><small>${L(...EQ[y.eq])}</small></span></button>`;
 }
 function swapSheet(){
   sheetMode='swap'; const ex=swapEx(), x=findLib(ex.name), name=escHtml((ex.name||'').trim()), S=swapSimilar(x), all=swapAll||!S.length;
@@ -2016,7 +2062,7 @@ function pickDays(have,k){
   return best;
 }
 const FALL={ squat:['lunge','thrust'], lunge:['squat','thrust'], hinge:['backext','thrust','kneeflex'], kneeflex:['thrust','hinge'], kneeext:['lunge','squat','thrust'], thrust:['hinge'], vpull:['row','pullover'], row:['vpull','rear','pullover'], ipress:['hpress','fly'], hpress:['ipress','fly'], fly:['hpress','ipress'], vpress:['lraise','ipress'], lraise:['rear','vpress'], rear:['row'], pullover:['row'], shrug:[], fraise:['lraise'], curl:[], tri:[], calf:[], abs:[] };
-const NEEDS_BAR=['Pull ups','Chin ups','Inverted row','Dips'];
+const NEEDS_BAR=['Pull ups','Chin ups','Inverted row','Dips',...NYE.filter(x=>x.bar).map(x=>x.n)];
 function allowed(x,f){
   if (f.eq==='home' && !['db','bw'].includes(x.eq)) return false;
   if (f.eq==='bw' && x.eq!=='bw') return false;
@@ -2040,7 +2086,7 @@ function buildPlan(id,f){
       if (today.length>=8) break;
       if (full) break;
       for (const p of [slot,...FALL[slot]]){
-        const c=LIB.filter(x=>x.p===p && allowed(x,f) && !today.includes(x)).map((x,k)=>({x,s:k*.5+(used[x.n]||0)*(f.goal==='strength'?1:4)-(mine.has(x)?1.5:0)-(f.goal==='strength'&&libKind(x)==='bar'?3:0)})).sort((a,b)=>a.s-b.s)[0];
+        const c=LIB.filter(x=>x.p===p && !x.da && allowed(x,f) && !today.includes(x)).map((x,k)=>({x,s:k*.5+(used[x.n]||0)*(f.goal==='strength'?1:4)-(mine.has(x)?1.5:0)-(f.goal==='strength'&&libKind(x)==='bar'?3:0)})).sort((a,b)=>a.s-b.s)[0];
         if (c && today.length>=3 && libMinutes([...today,c.x],f)>f.min+2) { full=true; break; }
         if (c){ today.push(c.x); used[c.x.n]=(used[c.x.n]||0)+1; break; }
       }
@@ -2804,7 +2850,8 @@ addEventListener('resize',()=>{ if (innerWidth!==fullW){ fullW=innerWidth; fullH
 document.addEventListener('visibilitychange',()=>{ if (!document.hidden){ tabFit={}; fitTabs(); } });
 
 /* ---------- Version 28: nyt design. Hver træningsdag har en vægtskivefarve, øvelserne ligger side om side, og knappen er fast i bunden ---------- */
-const colOf=day=>{ const i=weekSorted(STATE.program).findIndex(d=>d.day===day); return 'c'+(i<0?4:i); };
+/* Farven hører til ugedagen, så gamle dage i kalenderen beholder deres farve, når programmet ændres (version 29) */
+const colOf=day=>{ const i=ALL_WEEKDAYS.indexOf(day); return 'c'+(i<0?4:i); };
 const exCol=name=>{ const d=STATE.program.find(d=>d.exercises.some(e=>e.name===name)); return d?colOf(d.day):'c4'; };
 const SVGI=(...d)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d.map(x=>`<path d="${x}"/>`).join('')}</svg>`;
 const I_OK=SVGI('M5 12.5l5 5 9.5-11'), I_TUNE=SVGI('M4 8h9M19 8h1M4 16h1M11 16h9','M16 5.500v5M8 13.500v5'), I_INFO=SVGI('M12 3a9 9 0 100 18 9 9 0 000-18z','M12 11v6M12 7.500v.1');
@@ -2902,7 +2949,7 @@ function renderDayPanel(d){
     const sets = STATE.log.filter(e=>e.w===STATE.currentWeek && e.day===d.day);
     const before = STATE.log.filter(e=>!sets.includes(e));
     const prs = [...new Set(sets.map(e=>e.ex))].filter(n=>{ const b=sets.filter(e=>e.ex===n).reduce((m,e)=>e.k>m.k||(e.k===m.k&&e.r>m.r)?e:m); return isRecord(b,[...before,b]); });
-    const lift = Math.round(sets.reduce((s,e)=>s+(e.u==='s'?0:e.r)*(['vpull'].includes((findLib(e.ex)||{}).p)||(findLib(e.ex)||{}).n==='Dips'?loadOf(e):e.k),0)).toLocaleString(lang()==='en'?'en':'da');
+    const lift = Math.round(sets.reduce((s,e)=>s+(e.u==='s'?0:e.r)*(['vpull'].includes((findLib(e.ex)||{}).p)||/^(Negative d|D)ips$/.test((findLib(e.ex)||{}).n)?loadOf(e):e.k),0)).toLocaleString(lang()==='en'?'en':'da');
     return shell('',`<div class="done">${barsHtml(d)}<h2>${sets.length?t('dayDone',escHtml(d.title)):L('Alt er sprunget over','Everything is skipped')}</h2><div class="sum"><div><b>${sets.length}</b><span>${t('sumSets')}</span></div><div><b>${lift}</b><span>${t('sumLift')}</span></div><div><b>${prs.length}</b><span>${t('sumPr')}</span></div></div>${prs.length?`<p class="why">${prs.map(escHtml).join(', ')}</p>`:''}<div class="tools">${undoBtn(d)}</div></div>`);
   }
   return shell(`<div class="stage-head"><span id="place">${placeText(d)}</span><button type="button" data-action="open-opt" aria-label="${L('Tilpas øvelsen','Adjust exercise')}">${I_TUNE}${L('Tilpas','Adjust')}</button></div><div id="bars">${barsHtml(d)}</div>`,`<ol class="track">${d.exercises.map((_,i)=>slideHtml(d,i)).join('')}</ol><div id="entry">${entryHtml(d)}</div>`);
@@ -2910,7 +2957,7 @@ function renderDayPanel(d){
 function renderQueue(d){
   return `<ol class="queue">${d.exercises.map((ex,i)=>{
     const logged=daySets(d.day,ex.name), total=setTotal(d.day,ex), off=skipped(ex), fin=!off&&logged.length>=total;
-    const sub = logged.length ? logged.map(setText).join(', ') : off ? L('Sprunget over i dag','Skipped today') : (g=>`${g.reps}, ${g.kg}`)(weekGoal(d,ex,suggestion(ex.name,ex.target,d.day)));
+    const sub = logged.length ? logged.map(setText).join(', ') : off ? L('Sprunget over i dag','Skipped today') : (g=>`${g.reps}, ${/\d/.test(g.kg)?g.kg:g.kg.toLowerCase()}`)(weekGoal(d,ex,suggestion(ex.name,ex.target,d.day)));
     return `<li><button type="button" class="${i===focus.ex?'now':''} ${fin?'fin':''}" data-action="focus-ex" data-idx="${i}"><span class="nm">${escHtml(ex.name)}<small>${mateIdx(d,i)>=0?L('Supersæt','Superset')+' · ':''}${sub}</small></span><span class="st">${off&&!logged.length?'–':fin?I_OK:`${logged.length} ${L('af','of')} ${total}`}</span></button></li>`;
   }).join('')}</ol>`;
 }
@@ -2940,7 +2987,7 @@ function trackReady(){
   if (o&&o.day===d.day&&o.n===n&&o.ex!==focus.ex&&!matchMedia('(prefers-reduced-motion:reduce)').matches){ tr.scrollLeft=o.ex*w; gliding=true; tr.scrollTo({left:focus.ex*w,behavior:'smooth'}); }
   else tr.scrollLeft=focus.ex*w;
   trackWas={day:d.day,ex:focus.ex,n};
-  tr.addEventListener('scroll',onTrack,{passive:true}); ['touchstart','pointerdown','wheel'].forEach(k=>tr.addEventListener(k,()=>{ gliding=false; },{passive:true}));
+  watchTrack(); tr.addEventListener('scroll',onTrack,{passive:true}); ['touchstart','pointerdown','wheel'].forEach(k=>tr.addEventListener(k,()=>{ gliding=false; },{passive:true}));
 }
 addEventListener('resize',()=>{ const tr=document.querySelector('.track'); if (tr&&focus.ex>=0&&Math.abs(tr.scrollLeft-focus.ex*tr.clientWidth)>2) tr.scrollLeft=focus.ex*tr.clientWidth; });
 
@@ -2948,9 +2995,9 @@ addEventListener('resize',()=>{ const tr=document.querySelector('.track'); if (t
 function detailSheet(x){
   sheetMode='detail';
   const pr=personalRecord(ownName(x)), days=weekSorted(STATE.program);
-  openSheet(escHtml(x.n), `${x.img?picHtml(x,'big'):''}
+  openSheet(escHtml(x.n), `${daName(x)}${x.img?picHtml(x,'big'):''}
     <div class="maps"><span class="pic">${bodySvg(x,2)}</span><div><p class="key">${L('Træner mest','Trains most')}<b>${musNames(x.m1)}</b></p>${x.m2.length?`<p class="key k2">${L('Hjælper til','Helps')}<b>${musNames(x.m2)}</b></p>`:''}</div></div>
-    <p>${L(...CUE[x.p])}</p><p class="muted">${L('Udstyr','Equipment')}: ${L(...EQ[x.eq]).toLowerCase()}</p>${pr?`<div class="prline"><p>${L('Din PR','Your PR')}<b>${setText(pr)}</b></p><button type="button" class="btn-ghost" data-action="show-hist" data-ex="${escAttr(ownName(x))}">${L('Se historik','See history')}</button></div>`:''}
+    <p>${cueOf(x)}</p><p class="muted">${L('Udstyr','Equipment')}: ${L(...EQ[x.eq]).toLowerCase()}</p>${pr?`<div class="prline"><p>${L('Din PR','Your PR')}<b>${setText(pr)}</b></p><button type="button" class="btn-ghost" data-action="show-hist" data-ex="${escAttr(ownName(x))}">${L('Se historik','See history')}</button></div>`:''}
     ${days.length?`<p class="q">${L('Læg ind på en dag','Add to a day')}</p><div class="opts">${days.map(d=>{ const has=d.exercises.some(e=>findLib(e.name)===x); return `<button type="button" data-action="add-to-day" data-day="${d.day}" data-name="${escAttr(x.n)}" ${has?'disabled':''}>${has?'✓ ':''}${escHtml(dayDisplayName(d.day))}</button>`; }).join('')}</div>`:''}`);
 }
 /* Ruden kan trækkes ned i toppen. Den lukker efter fart, ikke kun afstand, og spørger stadig, hvis noget ikke er gemt */
@@ -3024,7 +3071,7 @@ function renderProgram(){
 }
 
 /* ---------- Øvelser og Krop ---------- */
-function cardHtml(x, action){ const taken=action==='swap-to'&&swapTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox">${artHtml(x)}</span><span><b>${escHtml(x.n)}</b><small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${L(...EQ[x.eq])}</small></span></button>`; }
+function cardHtml(x, action){ const taken=action==='swap-to'&&swapTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox">${artHtml(x)}</span><span><b>${escHtml(x.n)}</b>${daName(x)}<small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${L(...EQ[x.eq])}</small></span></button>`; }
 function renderLibrary(){
   return `<section class="page"><h1 class="ptitle">${L('Øvelser','Exercises')}</h1><p class="muted">${L(`${LIB.length} øvelser. Tryk på en for at se musklerne og lægge den ind på en dag.`,`${LIB.length} exercises. Tap one to see the muscles and add it to a day.`)}</p><div id="lib-controls">${libControls()}</div><div class="lib" id="lib-grid">${libGrid('show-ex')}</div>${CREDIT()}</section>`;
 }
@@ -3149,6 +3196,49 @@ function fitNums(){
 /* Lukkes tastaturet med telefonens tilbageknap, har feltet stadig fokus. Slip det, så næste tryk igen markerer hele tallet */
 let kbWas=false, kbW=innerWidth;
 addEventListener('resize',()=>setTimeout(()=>{ const now=document.documentElement.classList.contains('kbopen'), a=document.activeElement; if (kbWas&&!now&&kbW===innerWidth&&isNum(a)) a.blur(); kbWas=now; kbW=innerWidth; }));
+/* ---------- Version 29: de 9 fund fra gennemgangen af 28 ---------- */
+/* 1: når tastaturet er åbent, rulles feltet op over knappen, så man kan se det, man skriver */
+function showField(){
+  const a=document.activeElement, dock=document.querySelector('.dock'); if (!typesIn(a)||a.closest('dialog')||!dock||!document.documentElement.classList.contains('kbopen')) return;
+  const r=(a.closest('.step')||a).getBoundingClientRect(), low=(dock.offsetHeight?dock.getBoundingClientRect().top:innerHeight)-8; if (r.bottom>low) scrollBy(0,r.bottom-low);
+}
+addEventListener('resize',()=>requestAnimationFrame(showField)); document.addEventListener('focusin',()=>setTimeout(showField,60));
+/* 2: spørgsmålet om reps nævner øvelsen, står kun på dagens træning og går væk efter ti minutter */
+let rirAt=0;
+const RIR_MS=6e5;
+function askRir(e){ rirAsk=e; rirAt=Date.now(); setTimeout(paintRest,RIR_MS+500); }
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden&&rirAsk&&Date.now()-rirAt>RIR_MS) paintRest(); });
+/* 3: hver øvelse har sin egen højde. Mens man stryger, glider højden fra den ene til den anden */
+let slideHs=[], slideWatch=null;
+function fitTrack(){
+  const tr=document.querySelector('.track'), w=tr&&tr.clientWidth; if (!w||!slideHs.length) return;
+  const x=Math.max(0,Math.min(slideHs.length-1,tr.scrollLeft/w)), i=Math.floor(x), a=slideHs[i], b=slideHs[Math.min(i+1,slideHs.length-1)], h=Math.ceil(a+(b-a)*(x-i))+'px'; if (tr.style.height!==h) tr.style.height=h;
+}
+function watchTrack(){
+  if (slideWatch) slideWatch.disconnect(); const tr=document.querySelector('.track'); if (!tr){ slideHs=[]; return; }
+  const S=[...tr.children], read=()=>{ slideHs=S.map(s=>s.offsetHeight); fitTrack(); }; read();
+  if (window.ResizeObserver){ slideWatch=new ResizeObserver(read); S.forEach(s=>slideWatch.observe(s)); }
+  tr.addEventListener('scroll',fitTrack,{passive:true});
+}
+/* 7: et tal, der er langt over det, man plejer, gemmes først efter et ja */
+let sureOk=false;
+function farOff(name,k,r,old){
+  if (sureOk) return ''; const E=exerciseLog(name).filter(e=>e!==old&&e.u!=='s'); if (!E.length||isTimed(name)) return '';
+  const K=Math.max(...E.map(e=>e.k)), R=Math.max(...E.map(e=>e.r));
+  if (k>K*1.7&&k-K>=15) return [`${fmtLoad(k)} kg`,K>0?L(`Dit tungeste sæt i ${escHtml(name)} er ${fmtLoad(K)} kg.`,`Your heaviest set of ${escHtml(name)} is ${fmtLoad(K)} kg.`):L(`Du har kun lavet ${escHtml(name)} uden ekstra vægt.`,`You have only done ${escHtml(name)} without extra weight.`),'f-kg'];
+  if (r>R*2&&r-R>=20) return [`${fmtLoad(r)} reps`,L(`Dit højeste antal i ${escHtml(name)} er ${fmtLoad(R)} reps.`,`Your highest number for ${escHtml(name)} is ${fmtLoad(R)} reps.`),'f-reps'];
+  return '';
+}
+let sureField='f-kg';
+function sureSheet([what,why,field]){
+  sheetMode='sure'; sureField=field;
+  openSheet(L(`Er ${what} rigtigt?`,`Is ${what} right?`),`<p>${why}</p><div class="dbtns ask"><button type="button" class="keep" data-action="sure-yes">${L(`Gem ${what}`,`Save ${what}`)}</button><button type="button" class="yes" data-action="sure-no">${L('Ret tallet','Change it')}</button></div>`);
+}
+sheet.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action^=sure-]'); if (!b) return; e.stopPropagation(); sheet.close();
+  if (b.dataset.action==='sure-no'){ const f=document.getElementById(sureField); if (f){ f.focus(); f.select(); } return; }
+  const go=document.querySelector('.go[data-action="finish-set"]'); sureOk=true; try { if (go) go.click(); } finally { sureOk=false; }
+});
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -3234,7 +3324,7 @@ function histSheet(n){
   const d=STATE.program.find(d=>d.exercises.some(e=>e.name===n)), ex=d&&d.exercises.find(e=>e.name===n), g=(STATE.goals||[]).filter(g=>g.ex===n);
   const sg=ex?suggestion(n,ex.target,d.day):null;
   sheetMode='hist';
-  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${pr.u==='s'&&!pr.k?fmtLoad(pr.r):(kindOf(n)==='bw'?'+':'')+fmtLoad(pr.k)}</b><span>${pr.u==='s'&&!pr.k?L('sek. i PR','sec PR'):L('kg i PR','kg PR')}<br>${fmtLoad(pr.r)} ${pr.u==='s'?SEK():'reps'}</span></div>${isCompound(n)&&W.length?`<div><b>${fmtLoad(Math.round(Math.max(...W.map(p=>p.v))))}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div>`:(G=>`<div><b>${G.gain>0?'+'+fmtLoad(G.gain):G.gain===0?'0':'–'}</b><span>${G.gu||'kg'} ${L('siden første uge','since first week')}</span></div>`)(growth(n))}<div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
+  openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${pr.u==='s'&&!pr.k?fmtLoad(pr.r):(kindOf(n)==='bw'?'+':'')+fmtLoad(pr.k)}</b><span>${pr.u==='s'&&!pr.k?L('sek. i PR','sec PR'):L('kg i PR','kg PR')}<br>${fmtLoad(pr.r)} ${pr.u==='s'?SEK():'reps'}</span></div>${isCompound(n)&&W.length?`<div><b>${fmtLoad(Math.round(Math.max(...W.map(p=>p.v))))}</b><span>${L('bedste est. maks, kg','best est. max, kg')}</span></div>`:(G=>`<div><b>${G.gain>0?'+'+fmtLoad(G.gain):G.gain===0?'0':G.gain<0?'−'+fmtLoad(-G.gain):'–'}</b><span>${G.gu||'kg'} ${L('siden første uge','since first week')}</span></div>`)(growth(n))}<div><b>${S.length}</b><span>${S.length===1?L('gang','time'):L('gange','times')}</span></div></div>
     <h3>${growth(n).unit==='kg'?L('Tungeste sæt pr. uge, kg','Heaviest set per week, kg'):growth(n).sec?L('Sekunder i ugens bedste sæt','Seconds in the best set each week'):L('Reps i ugens bedste sæt','Reps in the best set each week')}</h3><div class="chart-wrap">${buildChartSVG([{name:n,data:weeklyBestForExercise(n)}])}</div>`:`<p>${L('Du har ikke logget øvelsen endnu.','You have not logged this exercise yet.')}</p>`}
     ${sg&&sg.weight!=null?`<h3>${L('Næste gang','Next time')}: ${kgText(n,sg.weight)}</h3><p>${sg.detail}</p>`:''}
     ${g.map(q=>`<h3>${L('Mål','Goal')}: ${goalText(q)}</h3><p>${goalNote(q,goalInfo(q))}</p>`).join('')}
@@ -3335,7 +3425,7 @@ function pairUp(d,ex,other){
 }
 function afterSet(d,ex,s){
   const i=focus.ex, m=mateIdx(d,i), mate=m>=0?d.exercises[m]:null, mn=mate?nextSet(d.day,mate):null, en=nextSet(d.day,ex);
-  if (!en && !isDeload() && !isTimed(ex.name) && !ex.st) rirAsk=STATE.log[STATE.log.length-1];
+  if (!en && !isDeload() && !isTimed(ex.name) && !ex.st) askRir(STATE.log[STATE.log.length-1]);
   if (mn && mn<=s){ focus.ex=m; focus.warm=false; setRest(null); return; }
   if (mate && (mn || en)){ focus.ex = !en ? m : !mn ? i : (mn<en || (mn===en && m<i)) ? m : i; }
   else if (!en) focus.ex=goOn(d,i);
@@ -3398,7 +3488,7 @@ function goalTops(series,maxV){ return series.flatMap(s=>(STATE.goals||[]).filte
 
 /* ---------- Ugens opsummering ---------- */
 let sumWeek=null;
-function liftKg(e){ if (e.u==='s') return 0; const x=findLib(e.ex)||{}; return e.r*(x.p==='vpull'||x.n==='Dips'?loadOf(e):e.k); }
+function liftKg(e){ if (e.u==='s') return 0; const x=findLib(e.ex)||{}; return e.r*(x.p==='vpull'||x.n==='Dips'||x.n==='Negative dips'?loadOf(e):e.k); }
 function weekStats(w){
   const S=STATE.log.filter(e=>e.w===w), before=STATE.log.filter(e=>e.w<w), better=(e,m)=>e.k>m.k||(e.k===m.k&&e.r>m.r);
   const names=[...new Set(S.map(e=>e.ex))], best=(A,n)=>A.filter(e=>e.ex===n).reduce((m,e)=>!m||better(e,m)?e:m,null);
@@ -3456,7 +3546,7 @@ function growth(name){
   const E=[...m.entries()].sort((a,b)=>a[0]-b[0]), moves=E.some(x=>x[1].k!==E[0][1].k), unit=moves||E.some(x=>x[1].k>0)?'kg':'reps', P=E.map(([w,e])=>({w,e,v:unit==='kg'?e.k:e.r,s:moves?e.k:e.r}));
   const rec=P.reduce((b,p)=>heavier(p.e,b)?p.e:b,null)||personalRecord(name), g={name,P,unit,rec,gain:null};
   if (P.length<2) return g;
-  const a=P[0].e, dk=rec.k-a.k; g.gain=dk||rec.r-a.r; g.sec=E[0][1].u==='s'; g.gu=dk?'kg':g.sec?SEK():'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30; g.pct=dk&&kindOf(name)!=='bw'?Math.round(g.rank*100):0;
+  const a=P[0].e, z=P[P.length-1].e, dk=z.k-a.k; g.now=z; g.gain=dk||z.r-a.r; g.sec=E[0][1].u==='s'; g.gu=dk?'kg':g.sec?SEK():'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30; g.pct=dk&&kindOf(name)!=='bw'?Math.round(g.rank*100):0;
   return g;
 }
 /* Estimeret maks vises kun på store løft */
@@ -3465,7 +3555,8 @@ function estMax(name){ const P=isCompound(name)?weeklyE1(name).slice(-3):[]; ret
 const maxesOf=name=>(STATE.maxes||[]).filter(m=>m.ex===name).sort((a,b)=>b.kg-a.kg||a.date.localeCompare(b.date));
 function realMax(name){
   const s=exerciseLog(name).filter(e=>e.r===1&&e.k>0).map(e=>({kg:e.k,date:e.date}));
-  return [...maxesOf(name),...s].reduce((b,m)=>!b||m.kg>b.kg?m:b,null);
+  const best=[...maxesOf(name),...s].reduce((b,m)=>!b||m.kg>b.kg?m:b,null), top=best&&exerciseLog(name).filter(e=>e.u!=='s'&&e.r>1&&e.k>best.kg).reduce((b,e)=>heavier(e,b)?e:b,null);
+  return top?{kg:top.k,date:top.date,r:top.r}:best;   // har man løftet mere to gange, er det mindst ens 1-rep PR
 }
 const shortDate=d=>d?dateOf(d).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{day:'numeric',month:'short',year:d.slice(0,4)===todayISO().slice(0,4)?undefined:'numeric'}):'';
 function maxSheet(name){
@@ -3505,9 +3596,9 @@ function strengthHero(names){
   return `<div class="shero ${exCol(n)}"><button type="button" class="sname" data-action="str-pick" aria-haspopup="dialog"><b>${escHtml(n)}</b><span>${L('Skift øvelse','Change')}</span></button>
     <div class="snum"><div><strong>${reps?fmtLoad(r.r):(body?'+':'')+fmtLoad(r.k)}</strong><em>${reps?(r.u==='s'?SEK():'reps'):'kg'}</em></div></div>
     <div class="sset"><p>${reps?t('bwShort'):`<b>${fmtLoad(r.r)} ${r.u==='s'?SEK():'reps'}</b>`}, ${L('uge','week')} ${r.w}</p></div>${bar?`<div class="bar-pic">${barbell(r.k,n)}</div>`:''}
-    ${g.gain!=null?`<p class="sgrow">${g.gain>0?`<b>+${fmtLoad(g.gain)} ${g.gu}</b> ${g.gu!=='kg'&&!reps?L('på samme vægt siden uge','at the same weight since week'):L('siden uge','since week')} ${g.P[0].w}`:L(`Dit tungeste sæt er fra din første uge`,`Your heaviest set is from your first week`)}</p>`:''}
+    ${g.gain!=null?`<p class="sgrow">${g.gain>0?`<b>+${fmtLoad(g.gain)} ${g.gu}</b> ${g.gu!=='kg'&&!reps?L('på samme vægt siden uge','at the same weight since week'):L('siden uge','since week')} ${g.P[0].w}`:g.gain<0?`<b>−${fmtLoad(-g.gain)} ${g.gu}</b> ${L('siden uge','since week')} ${g.P[0].w}`:L(`Det samme som i uge ${g.P[0].w}`,`The same as in week ${g.P[0].w}`)}</p>`:''}
     ${g.gain!=null?`${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}
-    ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
+    ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${mx.r>1?`${fmtLoad(mx.r)} reps, `:''}${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
     ${nx?`<div class="snext"><p><span>${nx.own?L('Dit mål','Your goal'):gear(n)==='db'?L('Næste mål','Next target'):L('Næste runde tal','Next round number')}</span><b>${goalText(nx.g)}</b></p><div class="sbar"><i style="width:${nx.pct}%"></i></div><p class="why">${nx.text}</p></div>`:''}
     <div class="tools">${nx&&nx.own?`<button type="button" data-action="goal-del" data-idx="${nx.i}">${L('Slet målet','Delete goal')}</button>`:`<button type="button" data-action="goal-new" data-ex="${escAttr(n)}">${L('Sæt dit eget mål','Set your own goal')}</button>`}<button type="button" data-action="show-hist" data-ex="${escAttr(n)}">${L('Alle træninger','All sessions')}</button></div></div>`;
 }
@@ -3517,8 +3608,8 @@ function spark(P){
 }
 function strengthList(names){
   const G=names.map(growth).sort((a,b)=>(b.gain==null?-1:b.rank)-(a.gain==null?-1:a.rank)), M=G.filter(g=>g.gain!=null), up=M.filter(g=>g.gain>0).length, show=strAll?G:G.slice(0,8);
-  return `<h2>${M.length?(up===M.length&&up>1?L(`Alle ${up} øvelser er gået frem`,`All ${up} exercises are up`):L(`${up} af ${M.length} øvelser er gået frem`,`${up} of ${M.length} exercises are up`)):L('Dine øvelser','Your exercises')}</h2><p class="muted">${M.length?L('Siden første uge, du loggede dem. Størst fremgang øverst.','Since the first week you logged them. Biggest gain first.'):L('Efter to ugers log kan du se, hvor meget hver øvelse er vokset.','After two logged weeks you can see how much each exercise has grown.')}</p>
-  <ul class="slist">${show.map(g=>`<li><button type="button" class="srow" data-action="show-hist" data-ex="${escAttr(g.name)}"><i class="plt ${exCol(g.name)}"></i><span class="sn"><span>${escHtml(g.name)}</span><small>${setText(g.rec)}</small></span>${g.gain!=null?`${spark(g.P)}<b class="${g.gain>0?'up':''}">${g.gain>0?(g.gu==='kg'&&g.pct?`+${g.pct} %`:`+${fmtLoad(g.gain)}<small>${g.gu}</small>`):'0'}</b>`:`<i></i><b class="new">${L('Ny','New')}</b>`}</button></li>`).join('')}</ul>
+  return `<h2>${M.length?(up===M.length&&up>1?L(`Alle ${up} øvelser er gået frem`,`All ${up} exercises are up`):L(`${up} af ${M.length} øvelser er gået frem`,`${up} of ${M.length} exercises are up`)):L('Dine øvelser','Your exercises')}</h2><p class="muted">${M.length?L('Din seneste uge i forhold til den første. Størst fremgang øverst.','Your latest week compared with your first. Biggest gain first.'):L('Efter to ugers log kan du se, hvor meget hver øvelse er vokset.','After two logged weeks you can see how much each exercise has grown.')}</p>
+  <ul class="slist">${show.map(g=>`<li><button type="button" class="srow" data-action="show-hist" data-ex="${escAttr(g.name)}"><i class="plt ${exCol(g.name)}"></i><span class="sn"><span>${escHtml(g.name)}</span><small>${setText(g.now||g.rec)}</small></span>${g.gain!=null?`${spark(g.P)}<b class="${g.gain>0?'up':g.gain<0?'down':''}">${g.gain?(g.gu==='kg'&&g.pct?`${g.gain>0?'+':'−'}${Math.abs(g.pct)} %`:`${g.gain>0?'+':'−'}${fmtLoad(Math.abs(g.gain))}<small> ${g.gu}</small>`):'0'}</b>`:`<i></i><b class="new">${L('Ny','New')}</b>`}</button></li>`).join('')}</ul>
   ${G.length>8?`<button type="button" class="btn-ghost" style="width:100%;margin-top:12px" data-action="str-all">${strAll?L('Vis færre','Show fewer'):L(`Vis alle ${G.length}`,`Show all ${G.length}`)}</button>`:''}`;
 }
 function otherGoals(){
@@ -3823,7 +3914,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 28</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 29</p>
     ${Profiles.update()}
   </section>`;
 }
