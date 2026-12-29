@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-05lcfS0Ic4i9OTy07Zntpw57Gk2SqgIUMuAJNf+avw0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-FxGj4IgcjbarM12vyXgBIcPzne5aeo28SsB3DA2PZjM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1050,6 +1050,10 @@ h2,h3,.nm,.sn>span,.phead b,.sname b,.lib b,.dayp,.sheet .bar b{-webkit-hyphens:
 
 /* Dansk forklaring under det engelske navn (version 29) */
 .lib small.daname,.swlist small.daname{color:var(--ink)}.in>small.daname{display:block;font-size:1.05rem;margin:0 0 10px}
+
+/* Version 30: niveau i calisthenics */
+.callv{margin:18px 0 14px}.callv h3{margin:0 0 10px}.callv .muted{margin:8px 0 12px}
+.callv .opts:first-of-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.callv .opts:first-of-type button{padding:0 6px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1559,7 +1563,7 @@ function rawSuggestion(name, target, day){
   const S=sessionsOf(name,day), top=target+STATE.settings.rangeWidth, bw=kindOf(name)==='bw';
   if (!S.length) return {weight:null, trend:'new', status:'new', detail:L('Ingen historik endnu. Vælg en vægt, hvor du kunne tage 2 reps mere.','No history yet. Pick a weight where you could do 2 more reps.'), last:[], goal:[]};
   const x=S[S.length-1], kg=x.kg, last=x.sets, planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
-  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, nx=loose?nextStep(name):'', upText=nx?L(`Skift til ${nx}`,`Move on to ${nx}`):loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
+  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, nx=loose?nextStep(name)||calNext(name):'', upText=nx?L(`Skift til ${nx}`,`Move on to ${nx}`):loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
   const out=(weight,trend,status,detail,goal)=>({...base,weight,trend,status,detail,goal:goal||[],next:plus});
   const days=x.date?(Date.now()-new Date(x.date+'T12:00').getTime())/DAYMS:0;
   if (kg>0 && (STATE.currentWeek-x.w>=3 || days>=21)) return out(lower(name,kg,.9),'down','back',L('Du har haft en pause fra øvelsen. Start 10 % lettere, så er du hurtigt tilbage.','You have had a break from this. Start 10% lighter and you will be back soon.'));
@@ -1823,7 +1827,7 @@ const NYE=[
 {"n": "Handstand push ups", "img": "handstand-push-ups", "p": "vpress", "eq": "bw", "m1": ["sh"], "m2": ["tr"], "lv": 2, "al": ["push up i håndstand", "handstand push up", "hspu"], "da": "Push up i håndstand", "cue": ["Stå på hænder op ad en væg. Sænk hovedet mod gulvet, og pres op.", "Stand on your hands against a wall. Lower your head to the floor and press up."]},
 {"n": "Wide grip pull ups", "img": "wide-grip-pull-ups", "p": "vpull", "eq": "bw", "m1": ["bk"], "m2": ["bi"], "lv": 2, "al": ["pull up med bredt greb", "wide grip pull up"], "da": "Pull up med bredt greb", "cue": ["Tag fat bredere end skuldrene, og træk brystet op mod stangen.", "Grip wider than your shoulders and pull your chest towards the bar."], "bar": 1},
 {"n": "Hanging leg raise", "img": "hanging-leg-raise", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["fa"], "lv": 2, "al": ["hængende benløft", "hanging leg raises"], "da": "Hængende benløft", "cue": ["Løft strakte ben op foran dig uden at svinge, og sænk langsomt.", "Lift straight legs in front of you without swinging and lower slowly."], "bar": 1},
-{"n": "L-sit", "img": "l-sit", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["tr", "qu"], "lv": 2, "al": ["løft med strakte ben frem", "l sit"], "da": "Løft med strakte ben frem", "cue": ["Pres dig op på strakte arme, og hold benene strakt frem foran dig.", "Press up on straight arms and hold your legs straight out in front of you."]},
+{"n": "L-sit", "img": "l-sit", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": ["tr", "qu"], "lv": 2, "al": ["løft med strakte ben frem", "l sit"], "da": "Løft med strakte ben frem", "cue": ["Støt hænderne på to stænger eller stole. Pres dig op, så du hænger frit, og hold benene strakt frem.", "Put your hands on two bars or chairs. Press up so your body is off the ground and hold your legs straight out in front."]},
 {"n": "Pistol squat", "img": "pistol-squat", "p": "squat", "eq": "bw", "m1": ["qu", "gl"], "m2": ["ha"], "lv": 2, "al": ["squat på ét ben", "pistol squats"], "da": "Squat på ét ben", "cue": ["Stræk det ene ben frem, og gå ned på det andet, så dybt du kan styre.", "Extend one leg forward and lower on the other as deep as you can control."]},
 {"n": "Nordic curl", "img": "nordic-curl", "p": "kneeflex", "eq": "bw", "m1": ["ha"], "m2": ["gl"], "lv": 2, "al": ["sænk dig frem fra knæ", "nordic curls", "nordic hamstring curl"], "da": "Sænk dig frem fra knæ", "cue": ["Stå på knæ med fødderne holdt fast, og sænk kroppen langsomt forover.", "Kneel with your feet held down and lower your body slowly forward."]}
 ]; LIB.push(...NYE);
@@ -2029,6 +2033,7 @@ const DAYT = {
 const PRESETS = [
   {id:'f2',d:['fa','fb'],n:['Full body, 2 dage','Full body, 2 days'],s:['Mest for tiden, når du kun har to dage.','The most for your time with only two days.']},
   {id:'f3',d:['fa','fb','fc'],n:['Full body, 3 dage','Full body, 3 days'],s:['Alle muskler op til tre gange. Tåler en misset dag bedst.','Every muscle up to three times. Handles a missed day best.']},
+  {id:'c3',cal:true,d:[0,1,2],n:['Calisthenics, 3 dage','Calisthenics, 3 days'],s:['Hele kroppen uden vægte. Du vælger niveau, og øvelserne bliver sværere, når du bliver stærkere.','Full body without weights. You choose a level, and the exercises get harder as you get stronger.']},
   {id:'g3',d:['ua','la','fc'],n:['Upper / Lower / Full body, 3 dage','Upper / Lower / Full body, 3 days'],s:['En mellemting: to fokuserede dage og én for hele kroppen.','A middle ground: two focused days and one for everything.']},
   {id:'u4',d:['ua','la','ub','lb'],n:['Upper / Lower, 4 dage','Upper / Lower, 4 days'],s:['Overkrop og underkrop skiftevis. Alt to gange om ugen.','Alternating upper and lower. Everything twice a week.']},
   {id:'h4',d:['hu','hl','vu','vl'],n:['PHUL, 4 dage','PHUL, 4 days'],s:['To tunge dage til styrke og to volumendage til muskler.','Two heavy days for strength and two volume days for size.']},
@@ -2048,7 +2053,7 @@ function planner(){
 function idealId(f){
   const n=f.days.length;
   if (f.goal==='strength' && n>=3 && f.min>=45 && stFit(f)) return n===3?'s3':'s4';
-  if (n<=2) return 'f2'; if (n===3) return 'f3'; if (n===4 || f.exp==='new') return 'u4'; return n===5?'x5':'p6';
+  if (n<=2) return 'f2'; if (n===3) return f.eq==='bw'?'c3':'f3'; if (n===4 || f.exp==='new') return 'u4'; return n===5?'x5':'p6';
 }
 /* Et program er kun muligt, hvis hver dag kan fyldes med mindst tre øvelser */
 function possible(id,f){ if (STP[id]) return stFit(f); return buildPlan(id,f).program.every(d=>d.exercises.length>=3); }
@@ -2077,6 +2082,7 @@ function planRest(f){ return f.goal==='strength'?180:f.goal==='muscle'?90:60; }
 function buildPlan(id,f){
   const pre=PRESETS.find(p=>p.id===id), rest=planRest(f);
   if (pre.fix) return stBuild(pre,f);
+  if (pre.cal) return calBuild(pre,f);
   const cap=planCap(f);
   const days=pickDays(f.days,pre.d.length), used={}, mine=new Set(STATE.program.flatMap(d=>d.exercises.map(e=>findLib(e.name))));
   const big=['squat','hinge','hpress','ipress','vpress','row','vpull','lunge','thrust'];
@@ -2103,10 +2109,11 @@ function volumeOf(list){  // list: [{name,sets,day}] → sæt og dage pr. muskel
   return v;
 }
 function volumeHtml(v){ return `<div class="vol">${GROUPS.map(g=>`<span>${L(g[2],g[3])}</span><div><i style="width:${Math.min(100,v[g[0]].sets/16*100)}%"></i></div><span>${fmtLoad(v[g[0]].sets)}</span>`).join('')}</div><p class="muted">${L('Stregen viser 10 sæt om ugen. Hjælpemuskler tæller som et halvt sæt.','The line marks 10 sets a week. Assisting muscles count as half a set.')}</p>`; }
-const SRC={ acsm:['https://acsm.org/resistance-training-guidelines-update-2026/','ACSM 2026'], ramos:['https://pubmed.ncbi.nlm.nih.gov/38595233/','Ramos-Campo 2024'], ralston:['https://pubmed.ncbi.nlm.nih.gov/28755103/','Ralston 2017'] };
+const SRC={ acsm:['https://acsm.org/resistance-training-guidelines-update-2026/','ACSM 2026'], ramos:['https://pubmed.ncbi.nlm.nih.gov/38595233/','Ramos-Campo 2024'], rr:['https://www.reddit.com/r/bodyweightfitness/wiki/kb/recommended_routine','r/bodyweightfitness'], ralston:['https://pubmed.ncbi.nlm.nih.gov/28755103/','Ralston 2017'] };
 const src=k=>`<a href="${SRC[k][0]}">${SRC[k][1]}</a>`;
 function reasons(f,plan,rec){
   if (plan.pre.fix) return stReasons(f,plan);
+  if (plan.pre.cal) return calReasons(f,plan);
   const n=plan.program.length, out=[], v=volumeOf(plan.program.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:e.sets,day:d.day}))));
   if (rec!==idealId(f)) out.push([L('Færre dage end du har','Fewer days than you have'), L('Med dit udstyr og det, du vil undgå, er der ikke øvelser nok til at dele kroppen op. Derfor får du helkrop.','With your equipment and what you want to avoid, there are not enough exercises to split your body up. So you get full body.')]);
   const main=['ch','bk','qu','ha'].map(k=>v[k].days.size), lo=Math.min(...main), hi=Math.max(...main);
@@ -2188,13 +2195,14 @@ function splitList(f,act){
 function knownSplits(){ return progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))+splitList(planner(),'plan-pick'); }
 function planPage(){
   const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
-  return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>
+  return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>${calOpts(plan,f)}
     ${dayRows(plan.program,false)}
     <div class="answer"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p>${L('Din log og dine PR\'er bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and PRs stay. Your current program is saved so you can switch back.')}</p></div>
     <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
     <details class="wp"><summary><b>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</b></summary><section>${volumeHtml(why.v)}</section></details>`;
 }
 function handleProgramClick(e){
+  if (handleCalClick(e)) return true;
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
   if (a==='prog-day'){ progDay=progDay===b.dataset.day?null:b.dataset.day; render(); return true; }
   if (a==='prog-ask'){ progAsk=progAsk===v?null:v; render(); return true; }
@@ -2240,7 +2248,7 @@ function renderSetup(){
   if (k==='list') return `<div class="wrap"><main class="su page">${back}<h2>${L('Kendte splits','Known splits')}</h2>${splitList(f,'su-pick')}</main></div>`;
   if (k==='plan'){
     const plan=buildPlan(suPlan(f),f), why=reasons(f,plan,recommendId(f));
-    return `<div class="wrap"><main class="su page">${back}${suPath==='guide'&&!planPick?`<p class="muted">${L('Det passer bedst til dine svar','The best fit for your answers')}</p>`:''}<h2>${L(...plan.pre.n)}</h2><p class="muted">${L(...plan.pre.s)} ${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>
+    return `<div class="wrap"><main class="su page">${back}${suPath==='guide'&&!planPick?`<p class="muted">${L('Det passer bedst til dine svar','The best fit for your answers')}</p>`:''}<h2>${L(...plan.pre.n)}</h2><p class="muted">${L(...plan.pre.s)} ${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>${calOpts(plan,f)}
       ${dayRows(plan.program,false)}
       <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
       ${suPath==='guide'?`<div class="pacts"><button type="button" class="btn-secondary" data-action="su-path" data-v="known" data-at="list">${L('Se andre programmer','See other programs')}</button></div>`:''}
@@ -2256,6 +2264,7 @@ function renderSetup(){
 }
 function handleSetupClick(e){
   if (!setupShown) return false;
+  if (handleCalClick(e)) return true;
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v, f=planner();
   if (a==='su-back') return setupBack();
   if (a==='su-path'){ suPath=v; planPick=null; suGo(b.dataset.at?SU_STEPS[v].indexOf(b.dataset.at):0); return true; }
@@ -3239,6 +3248,79 @@ sheet.addEventListener('click',e=>{
   if (b.dataset.action==='sure-no'){ const f=document.getElementById(sureField); if (f){ f.focus(); f.select(); } return; }
   const go=document.querySelector('.go[data-action="finish-set"]'); sureOk=true; try { if (go) go.click(); } finally { sureOk=false; }
 });
+/* ---------- Calisthenics, 3 dage (version 30) ----------
+   Et fast program uden vægte med tre niveauer. [let, mellem, svær] for hver plads: [øvelse, reps eller sekunder].
+   Niveauet gemmes ikke. Det følger erfaringen i svarene, til man selv vælger et andet på siden med programmet. */
+const CAL=[
+  ['Helkrop A','Full body A',[
+    [['Chair squat',10],['Bodyweight squat',15],['Pistol squat',5]],
+    [['Knee push ups',8],['Push ups',8],['Archer push ups',5]],
+    [['Bent knee inverted row',8],['Inverted row',8],['Pull ups',8]],
+    [['Glute bridge',12],['Single leg glute bridge',10],['Nordic curl',5]],
+    [['Dead bug',10],['Hanging knee raise',8],['Hanging leg raise',8]],
+    [['Bodyweight calf raise',15],['Bodyweight calf raise',20],['Bodyweight calf raise',25]]]],
+  ['Helkrop B','Full body B',[
+    [['Negative pull ups',5],['Pull ups',5],['Wide grip pull ups',6]],
+    [['Bodyweight lunge',8],['Bodyweight lunge',12],['Bodyweight lunge',20]],
+    [['Incline push ups',10],['Pike push ups',6],['Handstand push ups',5]],
+    [['Superman',12],['Superman',15],['Single leg glute bridge',15]],
+    [['Plank',20],['Hollow hold',20],['L-sit',15]]]],
+  ['Helkrop C','Full body C',[
+    [['Chair squat',10],['Bodyweight squat',15],['Pistol squat',5]],
+    [['Negative dips',5],['Dips',5],['Dips',10]],
+    [['Bent knee inverted row',8],['Inverted row',8],['Inverted row',12]],
+    [['Glute bridge',12],['Single leg glute bridge',10],['Nordic curl',5]],
+    [['Dead hang',20],['Chin ups',5],['Chin ups',8]],
+    [['Mountain climbers',15],['Plank',45],['Hollow hold',40]]]],
+];
+/* Uden trækstang: det nærmeste, der kan laves på gulvet eller en stol. Findes der ikke noget, springes pladsen over */
+const CAL_NOBAR={'Bent knee inverted row':['Superman',12],'Inverted row':['Superman',15],'Pull ups':['Superman',20],'Negative dips':['Bench dips',8],'Dips':['Bench dips',12],'Hanging knee raise':['Leg raise',10],'Hanging leg raise':['Leg raise',15]};
+let calPick=null;   // 0, 1 eller 2, når man selv har valgt
+const calLv = f => calPick==null?{new:0,some:1,adv:2}[f.exp]||0:calPick;
+const calBar = f => f.eq==='gym'||!!f.bar;
+function calBuild(pre,f){
+  const days=pickDays(f.days,pre.d.length), g={...f,exp:'adv',eq:'bw',bar:calBar(f)}, cap=planCap(f);
+  const program=CAL.map((T,i)=>{
+    const got=[];
+    T[2].forEach(s=>{
+      let [n,k]=s[calLv(f)]; if (!g.bar&&NEEDS_BAR.includes(n)){ if (!CAL_NOBAR[n]) return; [n,k]=CAL_NOBAR[n]; }
+      const x=LIB.find(y=>y.n===n); if (!allowed(x,g)||got.some(e=>e[0]===x)||got.length>=3&&libMinutes([...got.map(e=>e[0]),x],f)>f.min+2) return;
+      got.push([x,k]);
+    });
+    return {day:days[i],title:L(T[0],T[1]),subtitle:[...new Set(got.flatMap(e=>e[0].m1))].slice(0,4).map(m=>L(...MUS[m])).join(', '),label:'',notes:[],exercises:got.map(([x,k])=>{ const e=newEntry(x,k); e.target=k; if (autoRest(x,x.n,f.goal)>cap) e.rest=cap; return e; })};
+  });
+  return {pre,program,rest:planRest(f)};
+}
+/* Vælg niveau og stang på siden med programmet */
+function calOpts(plan,f){
+  if (!plan.pre.cal) return '';
+  const lv=calLv(f), T=[[L('Let','Easy'),L('Kan du ikke tage 5 gode push ups eller én pull up endnu, så start her.','If you cannot do 5 good push ups or one pull up yet, start here.')],
+    [L('Mellem','Medium'),L('Til dig, der kan tage cirka 8 push ups og et par pull ups.','For you if you can do about 8 push ups and a few pull ups.')],
+    [L('Svær','Hard'),L('Til dig, der kan tage 8 pull ups og er klar til at øve squat på ét ben og håndstand.','For you if you can do 8 pull ups and are ready to practise one-leg squats and handstands.')]];
+  return `<div class="callv"><h3>${L('Vælg dit niveau','Choose your level')}</h3><div class="opts">${T.map((t,i)=>`<button type="button" data-action="cal-lv" data-v="${i}" aria-pressed="${i===lv}">${t[0]}</button>`).join('')}</div><p class="muted">${calBar(f)?T[lv][1]:[L('Kan du ikke tage 5 gode push ups endnu, så start her.','If you cannot do 5 good push ups yet, start here.'),L('Til dig, der kan tage cirka 8 push ups.','For you if you can do about 8 push ups.'),L('Til dig, der er klar til at øve squat på ét ben og håndstand.','For you if you are ready to practise one-leg squats and handstands.')][lv]}</p>${f.eq==='gym'?'':`<div class="opts"><button type="button" data-action="cal-bar" aria-pressed="${!!f.bar}">${barText()}</button></div>`}</div>`;
+}
+function handleCalClick(e){
+  const b=e.target.closest('[data-action^="cal-lv"],[data-action="cal-bar"]'); if (!b) return false; const f=planner();
+  if (!planPick) planPick='c3';
+  if (b.dataset.action==='cal-lv') calPick=Number(b.dataset.v); else { f.bar=!f.bar; touch(); }
+  const y=scrollY; render(); scrollTo(0,y); return true;
+}
+function calReasons(f,plan){
+  const D=plan.program, v=volumeOf(D.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:e.sets,day:d.day})))), mins=Math.round(Math.max(...D.map(d=>libMinutes(d.exercises.map(e=>findLib(e.name)),f)))), W=STATE.settings.rangeWidth;
+  return {v,list:[
+    [L('Sværere øvelser i stedet for mere vægt','Harder exercises instead of more weight'),L(`Når du når målet og ${W} reps mere i alle sæt, foreslår appen næste trin, fx fra push up på knæ til push ups (${src('rr')}).`,`When you hit the goal plus ${W} reps on every set, the app suggests the next step, such as from knee push ups to push ups (${src('rr')}).`)],
+    [L('Hele kroppen tre gange','Full body three times'),L(`Så øver du bevægelserne tit og misser ikke noget, hvis en dag ryger. Det passer med anbefalingen om mindst to gange pr. muskel (${src('acsm')}).`,`You practise the moves often and still cover everything if you miss a day. It matches the advice of at least twice per muscle (${src('acsm')}).`)],
+    [L('Tiden','Time'),L(`Den længste dag tager cirka ${mins} minutter med 3 sæt pr. øvelse.`,`The longest day takes about ${mins} minutes with 3 sets per exercise.`)],
+    [L('Det får mindst','What gets least'),calBar(f)?L('Baglår er svære at træne uden vægte. Har du adgang til et fitnesscenter, kan du bytte en øvelse til leg curl.','Hamstrings are hard to train without weights. If you have a gym, you can swap one exercise for a leg curl.'):L('Uden trækstang er det svært at træne ryggen nok. En dørstang løser det meste.','Without a pull-up bar it is hard to train your back enough. A door bar solves most of it.')],
+    ...(f.avoid.length?[[L('Det du ville undgå','What you wanted to avoid'),L('De øvelser er taget ud, så nogle muskler får færre sæt.','Those exercises are left out, so some muscles get fewer sets.')]]:[]),
+  ]};
+}
+/* Når det meste af programmet er uden vægte, er næste trin en sværere øvelse. Ellers foreslår appen ekstra vægt som før */
+const CAL_NEXT={'Push ups':'Archer push ups','Pike push ups':'Handstand push ups','Pull ups':'Wide grip pull ups','Bodyweight squat':'Bodyweight lunge','Bodyweight lunge':'Pistol squat','Glute bridge':'Single leg glute bridge','Single leg glute bridge':'Nordic curl','Hanging knee raise':'Hanging leg raise'};
+function calNext(name){
+  const E=STATE.program.flatMap(d=>d.exercises), x=findLib(name), n=x&&CAL_NEXT[x.n];
+  return n&&E.length&&E.filter(e=>kindOf(e.name)==='bw').length/E.length>=.8?n:'';
+}
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -3914,7 +3996,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 29</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 30</p>
     ${Profiles.update()}
   </section>`;
 }
