@@ -1,18 +1,13 @@
 {
- "version": 27,
+ "version": 28,
  "minApp": 2,
  "files": {
   "cloud.js": "484e27ec0ce5020b9067700d8abddd651dbaf465a2e3f68e3e266c64e32bfab0",
   "firebase-config.js": "99bcc6c2b34b3d3c4de3dc79afc4bcac7bdfa33c8dfc3663e75ba437d426228b",
-  "fonts/barlow-400.woff2": "ecda3dececea6918d19387ac89daa048fad345cbbb42abdbc8a151a6bdcf5e3a",
-  "fonts/barlow-500.woff2": "2bb52fb4fc06f72bb4207d0ef3961530ae27fb9cddbda5581d70b14ba44e3d4e",
-  "fonts/barlow-600.woff2": "87bea23eaaaeb69ed2a687734cdb54e8dd37f9abd02b19501d744a20e154e77a",
-  "fonts/barlow-700.woff2": "988f33884418f5bf58b16429866b8aa53e1327c2cdfac43a09a00c86e1a3a133",
-  "fonts/barlow-condensed-600.woff2": "1db1bfc7c7e6edde1d77eadf04a87b4faa074e79a3b3cf8134fa6d1e0553e3a7",
-  "fonts/barlow-condensed-700.woff2": "7b0a1a64379e090390b827e6ec2a31d8829e4cba228c5d779184edb73bad8edf",
+  "fonts/archivo.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82",
   "img.js": "a9acff44101824974b0cef6d99cdd1bc0c2aabf3b8a20745e04c8e3f00e4c93d",
-  "index.html": "b734cf6787704d96c3008ea93f8d8b3a0602c62780ab5278ea8e13225e2b9774",
-  "profiles.js": "39fe7afc2db0929dd9485cdbf016b52ae37f14a859f6cb6546d946651b657a87",
-  "version.txt": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf"
+  "index.html": "11ca5930bfe52caafbd7ed323a41b3e8685aa5fd415cf85f3fa54728af9c28ee",
+  "profiles.js": "04e6f1f5c11a0ca56a7ce6e549f057e04d0325e161c1c823711e4725dc45fd7e",
+  "version.txt": "9961d158a7e0e2f990765971a9e490af826c0743b7d603020f34cc8944319fcb"
  }
 }

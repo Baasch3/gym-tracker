@@ -8,7 +8,7 @@
   const newRec=()=>{ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789', out=[]; while (out.length<12) for (const b of rnd(24)) if (b<A.length*8 && out.length<12) out.push(A[b%A.length]); return out.join('').replace(/(....)(?=.)/g,'$1-'); };
   const normRec=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
   const mk=(v)=>{ const salt=hex(rnd(16)); return {salt,h:N.hash(v,salt)}; }, ok=(v,x)=>N.hash(v,x.salt)===x.h;
-  const key=k=>me.id+((/-(rest|typed)$/.exec(k)||['-data'])[0]);
+  const key=k=>me.id+((/-(rest|typed|draft)$/.exec(k)||['-data'])[0]);
   /* Testdata: fem ugers eksempler oven på profilens eget program. Findes kun i hukommelsen: intet gemmes på telefonen eller i skyen,
      og næste start af appen viser altid den rigtige log. */
   let demo=false;
@@ -30,7 +30,7 @@
     st.updatedAt=new Date().toISOString(); return JSON.stringify(st);
   }
   window.AppStore={
-    getItem:k=>demo?(/-(rest|typed)$/.test(k)||!k.startsWith('workoutmaxing-kopi')?null:demoState()):me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
+    getItem:k=>demo?(/-(rest|typed|draft)$/.test(k)||!k.startsWith('workoutmaxing-kopi')?null:demoState()):me&&k.startsWith('workoutmaxing-kopi')?(N.load(key(k))||null):null,
     setItem:(k,v)=>{ if (demo) return; if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
     removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
@@ -54,7 +54,7 @@
     if (v==='login') show(`<form data-do="login"><p>${T('Hej','Hi')} <b>${esc(sel.name)}</b></p>${field('p-c',sel.uid?T('Adgangskode','Password'):T('Kode','Code'),'password','current-password')}<button class="btn-primary">${T('Log ind','Log in')}</button></form><button class="link-btn" data-go="${sel.uid?'mail':'forgot'}">${sel.uid?T('Glemt adgangskode?','Forgot password?'):T('Glemt kode?','Forgot code?')}</button> <button class="link-btn" data-go="list">${T('Skift profil','Switch profile')}</button>`);
     if (v==='forgot') show(`<form data-do="reset"><p>${T('Skriv den gendannelseskode, du fik, da du oprettede profilen.','Enter the recovery code you got when creating the profile.')}</p>${field('p-r',T('Gendannelseskode','Recovery code'),'text')}${field('p-c1',T('Ny kode, mindst 4 tegn','New code, at least 4 characters'),'password','new-password')}${field('p-c2',T('Gentag den nye kode','Repeat the new code'),'password','new-password')}<button class="btn-primary">${T('Gem ny kode','Save new code')}</button></form><button class="link-btn" data-go="login" data-id="${sel.id}">${T('Tilbage','Back')}</button>`);
     if (v==='rec') show(`<p>${T('Skriv denne gendannelseskode ned. Du skal bruge den, hvis du glemmer din kode.','Write down this recovery code. You need it if you forget your code.')}</p><p class="rec">${pendingRec}</p><button class="btn-primary" data-go="enter">${T('Jeg har skrevet den ned','I have written it down')}</button>`);
-    if (v==='enter') enter();
+    if (v==='enter'){ delete sel.recNew; upd(sel); enter(); }
   }
   const two=()=>{ const a=val('p-c1'); if (a.length<4){ err(T('Koden skal være på mindst 4 tegn.','The code must be at least 4 characters.')); return null; } if (a!==val('p-c2')){ err(T('De to koder er ikke ens.','The two codes do not match.')); return null; } return a; };
   function wait(){ const s=Math.ceil((lockUntil-Date.now())/1000); if (s>0){ err(T(`For mange forsøg. Vent ${s} sekunder.`,`Too many attempts. Wait ${s} seconds.`)); return true; } return false; }
@@ -63,7 +63,7 @@
     const P=readP();
     if (v==='create'){
       const name=val('p-name').trim().slice(0,30); if (!name) return err(T('Skriv et navn.','Enter a name.')); if (P.some(p=>p.name.toLowerCase()===name.toLowerCase())) return err(T('Navnet er allerede i brug.','That name is taken.'));
-      const c=two(); if (!c) return; pendingRec=newRec(); sel={id:'p'+hex(rnd(6)),name,code:mk(c),rec:mk(normRec(pendingRec)),lock:false};
+      const c=two(); if (!c) return; pendingRec=newRec(); sel={id:'p'+hex(rnd(6)),name,code:mk(c),rec:mk(normRec(pendingRec)),recNew:true,lock:false};
       if (!writeP([...P,sel])) return err(T('Profilen kunne ikke gemmes.','Could not save the profile.')); go('rec'); }
     if (v==='login'){
       if (wait()) return; const c=val('p-c'), p=sel;
@@ -104,7 +104,9 @@
     return at?T('Sidst synkroniseret ','Last synced ')+at:T('Venter på at synkronisere.','Waiting to sync.'); };
   let opened=Date.now(); document.addEventListener('visibilitychange',()=>{ if (!document.hidden) opened=Date.now(); });
   let begin=null, upNext=false;   // upNext: der blev trykket Upload under testdata
-  function enter(){ me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
+  /* Koden gemmes kun som aftryk. Lukkes appen, før man har skrevet den ned, laves der derfor en ny næste gang */
+  const freshRec=p=>{ pendingRec=newRec(); p.rec=mk(normRec(pendingRec)); return upd(p); };
+  function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
   window.Profiles={
     start(cb){
       begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); upNext=N.load('aabn-upload')==='1'; if (upNext) N.remove('aabn-upload'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
@@ -138,7 +140,7 @@
     },
     html(){
       if (demo) return '';
-      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button></div>
+      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button>${me.uid?'':`<button type="button" data-app="rec">${T('Ny gendannelseskode','New recovery code')}</button>`}</div>
         ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}`;
     },
     del(){ if (demo) return ''; if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
@@ -155,7 +157,7 @@
     if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
     if (a==='lock'){ me.lock=!me.lock; upd(me); if (me.lock) N.remove('last'); else N.save('last',me.id); render(); }
-    if (a==='save'){ const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
+    if (a==='save'){ savingSheet=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
     if (a==='open'){ if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
     if (a==='sync') C.now();
@@ -169,17 +171,18 @@
         drop:[T('Fjern fra telefonen','Remove from this phone'),`<p>${T('Loggen bliver på din konto, og du kan logge ind igen.','The log stays in your account and you can log in again.')}</p>`,T('Fjern','Remove')],
         erase:[T('Slet konto og log','Delete account and log'),`<p>${T('Hele loggen slettes fra kontoen og denne telefon. Det kan ikke fortrydes.','The whole log is deleted from the account and this phone. This cannot be undone.')}</p>`+cur,T('Slet alt','Delete everything')] }[a];
       openSheet(V[0],`<form data-konto="${a}">${V[1]}<p class="err" role="alert"></p><button class="btn-primary">${V[2]}</button></form>`); return; }
+    if (a==='rec') openSheet(T('Ny gendannelseskode','New recovery code'),`<form data-appform="rec"><p>${T('Du skal bruge den, hvis du glemmer din kode. Den gamle gendannelseskode holder op med at virke.','You need it if you forget your code. The old recovery code stops working.')}</p>${field('x-old',T('Din nuværende kode','Your current code'),'password')}<p class="err" role="alert"></p><button class="btn-primary">${T('Vis ny kode','Show new code')}</button></form>`);
     if (a==='code'||a==='del'){ const del=a==='del';
       openSheet(del?T('Slet profil','Delete profile'):T('Skift kode','Change code'),`<form data-appform="${a}">${field('x-old',T('Din nuværende kode','Your current code'),'password')}${del?'':field('x-1',T('Ny kode, mindst 4 tegn','New code, at least 4 characters'),'password')+field('x-2',T('Gentag den nye kode','Repeat the new code'),'password')}<p class="err" role="alert"></p><button class="btn-primary">${del?T('Slet alt for denne profil','Delete everything for this profile'):T('Gem ny kode','Save new code')}</button></form>`); }
   });
   document.addEventListener('submit',e=>{
     const f=e.target.closest('[data-konto]'); if (!f) return; e.preventDefault(); const a=f.dataset.konto, er=m=>{ $('.err',f).textContent=m; }, v=id=>{ const x=$('#'+id,f); return x?x.value:''; };
     const c=v('x-1'), old=v('x-old'), m=mail(v('x-m')), p=me; if (c||a==='link-new'||a==='code'){ const x=pwOk(c,v('x-2')); if (x){ $('#x-1',f).focus(); return er(x); } }
-    const gone=()=>{ writeP(readP().filter(x=>x.id!==p.id)); me=null; (N.remove(p.id+'-typed'),N.wipe(p.id)); N.remove(p.id+'-foerkonto'); Profiles.logout(); };
+    const gone=()=>{ writeP(readP().filter(x=>x.id!==p.id)); me=null; (N.remove(p.id+'-typed'),N.remove(p.id+'-draft'),N.wipe(p.id)); N.remove(p.id+'-foerkonto'); Profiles.logout(); };
     net(er,async()=>{
       if (a==='link-new'||a==='link-old'){
         if (readP().some(x=>x.email===m)) return er(T('Kontoen er allerede på denne telefon som en anden profil.','That account is already on this phone as another profile.'));
-        const uid=a==='link-new'?await C.signUp(p.id,m,c):await C.signIn(p.id,m,old); p.uid=uid; p.email=m; p.code=mk(c||old); delete p.rec; if (!upd(p)) throw new Error('save');
+        const uid=a==='link-new'?await C.signUp(p.id,m,c):await C.signIn(p.id,m,old); p.uid=uid; p.email=m; p.code=mk(c||old); delete p.rec; delete p.recNew; if (!upd(p)) throw new Error('save');
         link(); sheet.close(); render(); toast(T('Profilen er flyttet til din konto.','The profile was moved to your account.')); }
       if (a==='again'){ await C.signIn(p.id,p.email,old); p.code=mk(old); upd(p); sheet.close(); C.now(); }
       if (a==='code'){ await C.password(p.id,p.email,old,c); p.code=mk(c); upd(p); sheet.close(); toast(T('Adgangskoden er skiftet.','Password changed.')); }
@@ -191,7 +194,8 @@
     const f=e.target.closest('[data-appform]'); if (!f) return; e.preventDefault(); const er=m=>{ $('.err',f).textContent=m; };
     const left=Math.ceil((lockUntil-Date.now())/1000); if (left>0) return er(T(`Vent ${left} sekunder.`,`Wait ${left} seconds.`));
     if (!ok($('#x-old',f).value,me.code)){ if (++tries>=5){ tries=0; lockUntil=Date.now()+30000; } return er(T('Forkert kode.','Wrong code.')); } tries=0;
-    if (f.dataset.appform==='del'){ const id=me.id; writeP(readP().filter(p=>p.id!==id)); me=null; (N.remove(id+'-typed'),N.wipe(id)); Profiles.logout(); return; }
+    if (f.dataset.appform==='del'){ const id=me.id; writeP(readP().filter(p=>p.id!==id)); me=null; (N.remove(id+'-typed'),N.remove(id+'-draft'),N.wipe(id)); Profiles.logout(); return; }
+    if (f.dataset.appform==='rec'){ if (!freshRec(me)) return er(T('Koden kunne ikke gemmes.','Could not save the code.')); openSheet(T('Din gendannelseskode','Your recovery code'),`<p>${T('Skriv koden ned, og gem den et sikkert sted.','Write the code down and keep it somewhere safe.')}</p><p class="rec">${pendingRec}</p><button type="button" class="btn-primary" data-app="reset-no">${T('Jeg har skrevet den ned','I have written it down')}</button>`); return; }
     const c=$('#x-1',f).value; if (c.length<4) return er(T('Koden skal være på mindst 4 tegn.','The code must be at least 4 characters.')); if (c!==$('#x-2',f).value) return er(T('De to koder er ikke ens.','The two codes do not match.'));
     me.code=mk(c); writeP(readP().map(p=>p.id===me.id?me:p)); sheet.close(); toast(T('Koden er skiftet.','Code changed.'));
   });
@@ -206,7 +210,7 @@
     if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere.','New version ready. Switch to it under More.'));
     else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));
   };
-  window.appSaved=ok=>{ if (me) toast(ok?T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
+  window.appSaved=ok=>{ const ark=savingSheet; savingSheet=false; if (me) toast(ok?ark?T('Regnearket er gemt.','The spreadsheet is saved.'):T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
     if (swapBack()) return true;
