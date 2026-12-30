@@ -145,8 +145,6 @@
     },
     /* Skriv et forslag til den, der laver appen. Kræver en konto, så ingen udefra kan fylde databasen */
     feedback(){ return demo||!C?'':`<h2 class="settings-subhead">${T('Forslag til appen','Ideas for the app')}</h2><p class="lede-small">${T('Mangler der noget, eller er der noget, der driller? Skriv det her.','Is something missing or not working? Write it here.')}</p><div class="opts"><button type="button" data-app="feedback">${T('Skriv et forslag','Write a suggestion')}</button></div>`; },
-    del(){ if (demo) return ''; if (C&&me.uid) return `<h2 class="settings-subhead">${T('Slet','Delete')}</h2><p class="lede-small">${T('Fjern profilen fra denne telefon, eller slet kontoen og hele loggen overalt. Sletning kan ikke fortrydes.','Remove the profile from this phone, or delete the account and the whole log everywhere. Deletion cannot be undone.')}</p><div class="opts"><button type="button" data-app="drop">${T('Fjern fra telefonen','Remove from this phone')}</button></div><button type="button" class="btn-danger-ghost" data-app="erase">${T('Slet konto og log','Delete account and log')}</button>`;
-      return `<h2 class="settings-subhead">${T('Slet profil','Delete profile')}</h2><p class="lede-small">${T('Sletter profilen og hele dens log fra telefonen. Det kan ikke fortrydes.','Deletes the profile and its whole log from this phone. This cannot be undone.')}</p><button type="button" class="btn-danger-ghost" data-app="del">${T('Slet','Delete')} ${esc(me.name)}</button>`; },
     /* Kun app 1.3 og nyere kan selv lede efter nyt og skifte uden genstart. */
     update(){ return !N.checkUpdate?'':`<div class="opts"><button type="button" data-app="update">${N.updateReady()?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates')}</button></div>`; },
     logout(){ N.setSession(''); N.remove('last'); location.reload(); }
@@ -164,24 +162,21 @@
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
     if (a==='sync') C.now();
     if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; b.textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
-    if (['link-new','link-old','again','drop','erase','code'].includes(a)&&(a!=='code'||me.uid)){
+    if (['link-new','link-old','again','code'].includes(a)&&(a!=='code'||me.uid)){
       const pw=(id,l,ac)=>field(id,l,'password',ac), cur=pw('x-old',T('Din adgangskode','Your password'),'current-password'), em=field('x-m',T('E-mail','Email'),'email','username');
       const two=pw('x-1',T('Ny adgangskode, mindst 8 tegn','New password, at least 8 characters'),'new-password')+pw('x-2',T('Gentag adgangskoden','Repeat the password'),'new-password');
       const V={ 'link-new':[T('Opret konto','Create account'),em+two,T('Opret og flyt profilen','Create and move profile')],
         'link-old':[T('Flyt til din konto','Move to your account'),`<p>${T('Har kontoen allerede en log, bliver sættene lagt sammen. Er det samme sæt logget begge steder, gælder det nyeste. Kontoens program og indstillinger gælder.','If the account already has a log, the sets are combined. If the same set exists in both, the newest one counts. The account\'s program and settings are used.')}</p>`+em+cur,T('Log ind og flyt profilen','Log in and move profile')],
-        again:[T('Log ind igen','Log in again'),cur,T('Log ind','Log in')], code:[T('Skift adgangskode','Change password'),cur+two,T('Gem ny adgangskode','Save new password')],
-        drop:[T('Fjern fra telefonen','Remove from this phone'),`<p>${T('Loggen bliver på din konto, og du kan logge ind igen.','The log stays in your account and you can log in again.')}</p>`,T('Fjern','Remove')],
-        erase:[T('Slet konto og log','Delete account and log'),`<p>${T('Hele loggen slettes fra kontoen og denne telefon. Det kan ikke fortrydes.','The whole log is deleted from the account and this phone. This cannot be undone.')}</p>`+cur,T('Slet alt','Delete everything')] }[a];
+        again:[T('Log ind igen','Log in again'),cur,T('Log ind','Log in')], code:[T('Skift adgangskode','Change password'),cur+two,T('Gem ny adgangskode','Save new password')] }[a];
       openSheet(V[0],`<form data-konto="${a}">${V[1]}<p class="err" role="alert"></p><button class="btn-primary">${V[2]}</button></form>`); return; }
     if (a==='feedback'){ sheetMode='feedback'; openSheet(T('Forslag til appen','Ideas for the app'),me.uid?`<form data-feedback><label for="fb-t">${T('Hvad skal være anderledes?','What should be different?')}</label><textarea class="field" id="fb-t" rows="6" maxlength="1000">${esc(fbText)}</textarea><p class="fb-count" aria-live="polite">${fbCount(fbText.length)}</p><p class="lede-small">${T('Beskeden går til den, der laver appen. Dit profilnavn og appens version sendes med.','The message goes to the person who makes the app. Your profile name and the app version are included.')}</p><p class="err" role="alert"></p><button class="btn-primary">${T('Send','Send')}</button></form>`:`<p>${T('Du skal have en konto for at sende et forslag. Din log følger med over på kontoen.','You need an account to send a suggestion. Your log moves to the account with you.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`); return; }
     if (a==='rec') openSheet(T('Ny gendannelseskode','New recovery code'),`<form data-appform="rec"><p>${T('Du skal bruge den, hvis du glemmer din kode. Den gamle gendannelseskode holder op med at virke.','You need it if you forget your code. The old recovery code stops working.')}</p>${field('x-old',T('Din nuværende kode','Your current code'),'password')}<p class="err" role="alert"></p><button class="btn-primary">${T('Vis ny kode','Show new code')}</button></form>`);
-    if (a==='code'||a==='del'){ const del=a==='del';
-      openSheet(del?T('Slet profil','Delete profile'):T('Skift kode','Change code'),`<form data-appform="${a}">${field('x-old',T('Din nuværende kode','Your current code'),'password')}${del?'':field('x-1',T('Ny kode, mindst 4 tegn','New code, at least 4 characters'),'password')+field('x-2',T('Gentag den nye kode','Repeat the new code'),'password')}<p class="err" role="alert"></p><button class="btn-primary">${del?T('Slet alt for denne profil','Delete everything for this profile'):T('Gem ny kode','Save new code')}</button></form>`); }
+    if (a==='code'){
+      openSheet(T('Skift kode','Change code'),`<form data-appform="${a}">${field('x-old',T('Din nuværende kode','Your current code'),'password')}${field('x-1',T('Ny kode, mindst 4 tegn','New code, at least 4 characters'),'password')+field('x-2',T('Gentag den nye kode','Repeat the new code'),'password')}<p class="err" role="alert"></p><button class="btn-primary">${T('Gem ny kode','Save new code')}</button></form>`); }
   });
   document.addEventListener('submit',e=>{
     const f=e.target.closest('[data-konto]'); if (!f) return; e.preventDefault(); const a=f.dataset.konto, er=m=>{ $('.err',f).textContent=m; }, v=id=>{ const x=$('#'+id,f); return x?x.value:''; };
     const c=v('x-1'), old=v('x-old'), m=mail(v('x-m')), p=me; if (c||a==='link-new'||a==='code'){ const x=pwOk(c,v('x-2')); if (x){ $('#x-1',f).focus(); return er(x); } }
-    const gone=()=>{ writeP(readP().filter(x=>x.id!==p.id)); me=null; (N.remove(p.id+'-typed'),N.remove(p.id+'-draft'),N.remove(p.id+'-byg'),N.wipe(p.id)); N.remove(p.id+'-foerkonto'); Profiles.logout(); };
     net(er,async()=>{
       if (a==='link-new'||a==='link-old'){
         if (readP().some(x=>x.email===m)) return er(T('Kontoen er allerede på denne telefon som en anden profil.','That account is already on this phone as another profile.'));
@@ -189,15 +184,12 @@
         link(); sheet.close(); render(); toast(T('Profilen er flyttet til din konto.','The profile was moved to your account.')); }
       if (a==='again'){ await C.signIn(p.id,p.email,old); p.code=mk(old); upd(p); sheet.close(); C.now(); }
       if (a==='code'){ await C.password(p.id,p.email,old,c); p.code=mk(c); upd(p); sheet.close(); toast(T('Adgangskoden er skiftet.','Password changed.')); }
-      if (a==='drop'){ await C.now(); if (C.status().s!=='ok'||C.status().waiting) return er(T('Alt er ikke sendt til kontoen endnu. Prøv igen, når der er forbindelse.','Not everything has reached your account yet. Try again when you are online.')); C.close(); await C.leave(p.id); gone(); }
-      if (a==='erase'){ await C.erase(p.id,p.email,old); gone(); }
     });
   });
   document.addEventListener('submit',e=>{
     const f=e.target.closest('[data-appform]'); if (!f) return; e.preventDefault(); const er=m=>{ $('.err',f).textContent=m; };
     const left=Math.ceil((lockUntil-Date.now())/1000); if (left>0) return er(T(`Vent ${left} sekunder.`,`Wait ${left} seconds.`));
     if (!ok($('#x-old',f).value,me.code)){ if (++tries>=5){ tries=0; lockUntil=Date.now()+30000; } return er(T('Forkert kode.','Wrong code.')); } tries=0;
-    if (f.dataset.appform==='del'){ const id=me.id; writeP(readP().filter(p=>p.id!==id)); me=null; (N.remove(id+'-typed'),N.remove(id+'-draft'),N.remove(id+'-byg'),N.wipe(id)); Profiles.logout(); return; }
     if (f.dataset.appform==='rec'){ if (!freshRec(me)) return er(T('Koden kunne ikke gemmes.','Could not save the code.')); openSheet(T('Din gendannelseskode','Your recovery code'),`<p>${T('Skriv koden ned, og gem den et sikkert sted.','Write the code down and keep it somewhere safe.')}</p><p class="rec">${pendingRec}</p><button type="button" class="btn-primary" data-app="reset-no">${T('Jeg har skrevet den ned','I have written it down')}</button>`); return; }
     const c=$('#x-1',f).value; if (c.length<4) return er(T('Koden skal være på mindst 4 tegn.','The code must be at least 4 characters.')); if (c!==$('#x-2',f).value) return er(T('De to koder er ikke ens.','The two codes do not match.'));
     me.code=mk(c); writeP(readP().map(p=>p.id===me.id?me:p)); sheet.close(); toast(T('Koden er skiftet.','Code changed.'));
