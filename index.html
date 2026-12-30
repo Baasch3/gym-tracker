@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-gHv6j/5rhvYQFmRFxmVUdJT9rHb6jvn3xTkWFWM6YFo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-FrGwlompsMRYYMLXntXpqLM5g7tmXIrR7whypKA1rCY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1040,8 +1040,8 @@ dialog.sheet{border-radius:22px 22px 0 0;animation:up .34s cubic-bezier(.2,.9,.2
 .dbtns{display:flex;flex-wrap:wrap}.dbtns button{flex:1 1 calc(50% - 4px)}.btn-ghost{white-space:normal;height:auto}.listhead{flex-wrap:wrap}.step{min-width:0}.step div button{min-width:0;padding-left:0;padding-right:0}.days button>span{display:block;white-space:nowrap}
 .step input{height:auto!important;min-height:46px;line-height:1.05!important;font-size:calc(2.9rem*var(--fn,1))!important}
 @media(max-width:350px){.step input{font-size:calc(2.3rem*var(--fn,1))!important}}
-/* Version 29. Tekst kan ikke markeres ved et langt tryk, undtagen det man selv skriver, og gendannelseskoden */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],.rec,.exnote,.sheet .in p{-webkit-user-select:text;user-select:text}
+/* Version 29. Tekst kan ikke markeres ved et langt tryk, undtagen i felter, man skriver i, og gendannelseskoden. Ellers kan Androids menu (Kopier, Vælg alle, Del) blive hængende (version 47) */
+body,dialog,dialog:modal{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable],.rec{-webkit-user-select:text;user-select:text}
 .track{align-items:flex-start}.slide:not(.hasbar) .thumb{width:138px;height:138px}.thumb>svg.i{padding:0;border-radius:50%;background:var(--c)}
 .rir{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px 8px 8px}.rir>span{grid-column:1/-1;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}.rir button{min-height:44px}
 h2,h3,.nm,.sn>span,.phead b,.sname b,.lib b,.dayp,.sheet .bar b{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:14 5 4}
@@ -4501,7 +4501,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='46';
+const APPV='47';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4736,7 +4736,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 46</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 47</p>
     ${Profiles.update()}
   </section>`;
 }
