@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-hW7clneldjVoThsQzlKswpOwlAgBm8SActrpTg+O4lk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-oOMRz1nabuTIR+SZ4zAUh0spoxG/1n9yiRHPpwaofbY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1960,6 +1960,108 @@ const OEV38=[
 {"n": "Bird dog", "img": "bird-dog", "p": "backext", "eq": "bw", "m1": ["lb", "gl"], "m2": ["ab"], "lv": 1, "al": ["stræk modsat arm og ben", "bird dogs", "bird-dog"], "da": "Stræk modsat arm og ben", "cue": ["Stå på alle fire. Stræk den ene arm og det modsatte ben, hold 3 sekunder, og skift side. Hold ryggen stille.", "Start on all fours. Reach out one arm and the opposite leg, hold for 3 seconds and switch sides. Keep your back still."], "free": 1, "til": ["lænden, fordi ryggen lærer at være stabil uden stor belastning", "the lower back, because it learns to stay stable without heavy load"]},
 {"n": "Abdominal draw in", "img": "abdominal-draw-in", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": [], "lv": 1, "al": ["træk navlen ind", "abdominal draw-in", "stomach vacuum", "drawing in"], "da": "Træk navlen ind", "cue": ["Stå på alle fire. Træk navlen ind mod ryggen, hold 5 sekunder, mens du trækker vejret, og slip.", "Start on all fours. Draw your navel in towards your spine, hold for 5 seconds while breathing and release."], "free": 1, "til": ["lænden, fordi du træner de dybe mavemuskler", "the lower back, because it trains your deep abdominal muscles"]}
 ]; LIB.push(...OEV38);
+/* Version 39: egen note [da,en] til de 98 ældste øvelser, som før delte tekst efter bevægelse (CUE) */
+const NOTER={
+"Benchpress":["Saml skulderbladene, og hold fødderne i gulvet. Sænk stangen til midten af brystet, og pres op.", "Squeeze your shoulder blades together and keep your feet planted. Lower the bar to mid-chest and press up."],
+"Incline bench press":["Stil bænken på cirka 30 grader. Sænk stangen til det øverste af brystet, og pres lige op.", "Set the bench to about 30 degrees. Lower the bar to your upper chest and press straight up."],
+"Dumbbell bench press":["Sænk håndvægtene ned ved siden af brystet, og pres dem op over skuldrene. Hold håndleddene lige.", "Lower the dumbbells beside your chest and press them up over your shoulders. Keep your wrists straight."],
+"Incline dumbbell press":["Stil bænken på cirka 30 grader. Sænk håndvægtene til siden af det øverste bryst, og pres dem op og let sammen.", "Set the bench to about 30 degrees. Lower the dumbbells beside your upper chest and press them up and slightly together."],
+"Decline bench press":["Lås benene fast på bænken. Sænk stangen til den nederste del af brystet, og pres op.", "Lock your legs on the bench. Lower the bar to your lower chest and press up."],
+"Machine chest press":["Stil sædet, så håndtagene er ud for midten af brystet. Pres frem, og slip langsomt tilbage.", "Set the seat so the handles line up with mid-chest. Press forward and return slowly."],
+"Incline machine press":["Stil sædet, så håndtagene er ud for det øverste af brystet. Pres skråt op, og sænk langsomt.", "Set the seat so the handles line up with your upper chest. Press up at an angle and lower slowly."],
+"Smith machine bench press":["Stil bænken, så stangen rammer midten af brystet. Drej stangen fri, sænk roligt, og pres op.", "Place the bench so the bar meets mid-chest. Turn the bar free, lower steadily and press up."],
+"Push ups":["Hold kroppen lige som en planke. Gå ned, til brystet næsten rører gulvet, og pres dig op.", "Keep your body straight like a plank. Lower until your chest almost touches the floor and push up."],
+"Push ups, feet elevated":["Sæt fødderne på en bænk. Hold maven spændt, så hoften ikke synker, og gå helt ned med brystet.", "Put your feet on a bench. Keep your abs tight so your hips do not sag and lower your chest all the way."],
+"Dips":["Læn dig let frem. Gå ned, til overarmene er vandrette, og pres dig op til strakte arme.", "Lean slightly forward. Lower until your upper arms are level and press up until your arms are straight."],
+"Cable crossover":["Tag et skridt frem, og læn dig let. Før hænderne sammen foran dig i en bue med let bøjede albuer.", "Step forward and lean slightly. Bring your hands together in front of you in an arc with slightly bent elbows."],
+"Dumbbell flyes":["Hold albuerne let bøjede. Sænk armene ud til siden, til det strækker i brystet, og saml dem igen i en bue.", "Keep your elbows slightly bent. Lower your arms out to the sides until your chest stretches and bring them back in an arc."],
+"Incline dumbbell flyes":["Stil bænken på cirka 30 grader. Åbn armene i en bue, og saml dem over det øverste af brystet.", "Set the bench to about 30 degrees. Open your arms in an arc and bring them together above your upper chest."],
+"Pec deck":["Hold ryggen mod puden. Før armene sammen foran brystet, hold kort, og åbn langsomt.", "Keep your back against the pad. Bring your arms together in front of your chest, pause and open slowly."],
+"Barbell shoulder press":["Start med stangen ved det øverste af brystet. Pres op over hovedet, og flyt hovedet lidt tilbage, så stangen kan komme forbi.", "Start with the bar at your upper chest. Press overhead and move your head back slightly to let the bar pass."],
+"Dumbbell shoulder press":["Start med håndvægtene ved ørerne. Pres op, til armene næsten er strakte, uden at svaje i lænden.", "Start with the dumbbells at ear height. Press up until your arms are almost straight without arching your lower back."],
+"Machine shoulder press":["Stil sædet, så håndtagene er ud for skuldrene. Pres op med ryggen mod puden, og sænk langsomt.", "Set the seat so the handles are at shoulder height. Press up with your back against the pad and lower slowly."],
+"Arnold press":["Start med håndfladerne mod dig selv. Drej hænderne udad, mens du presser op, og drej tilbage på vej ned.", "Start with your palms facing you. Turn your hands outwards as you press up and turn them back on the way down."],
+"Lateral raise":["Løft armene ud til siden, til de er i skulderhøjde, med let bøjede albuer. Undgå at svinge.", "Raise your arms out to the sides to shoulder height with slightly bent elbows. Avoid swinging."],
+"Front raise":["Løft vægtene frem til skulderhøjde med næsten strakte arme, og sænk langsomt. Læn dig ikke tilbage.", "Raise the weights forward to shoulder height with almost straight arms and lower slowly. Do not lean back."],
+"Upright row":["Træk grebet op langs kroppen med albuerne forrest. Stop, når albuerne er i skulderhøjde.", "Pull the handle up along your body, leading with your elbows. Stop when your elbows are at shoulder height."],
+"Rear delt raise":["Hold brystet i ro. Løft armene ud til siden med let bøjede albuer, til de er på højde med ryggen.", "Keep your chest still. Raise your arms out to the sides with slightly bent elbows until they are level with your back."],
+"Cable rear delt fly":["Læn dig frem med lige ryg. Træk armen ud til siden på tværs af kroppen, og slip langsomt tilbage.", "Lean forward with a straight back. Pull your arm out to the side across your body and return slowly."],
+"Rear delt row":["Støt dig til en bænk. Træk albuen ud til siden og op, ikke ind langs kroppen, så bagskulderen arbejder.", "Support yourself on a bench. Pull your elbow out and up, not along your body, so your rear shoulder does the work."],
+"Face pull":["Sæt trissen i ansigtshøjde eller højere. Træk rebet mod ansigtet, og før hænderne ud til siden af hovedet.", "Set the pulley at face height or higher. Pull the rope towards your face and move your hands out beside your head."],
+"Barbell shrugs":["Hold stangen med strakte arme. Løft skuldrene lige op uden at rulle dem, og hold et øjeblik.", "Hold the bar with straight arms. Lift your shoulders straight up without rolling them and pause."],
+"Dumbbell shrugs":["Lad håndvægtene hænge ved siden. Løft skuldrene mod ørerne, hold et øjeblik, og sænk helt ned.", "Let the dumbbells hang at your sides. Lift your shoulders towards your ears, pause and lower all the way."],
+"Pull ups":["Tag fat lidt bredere end skuldrene. Træk brystet op mod stangen, og sænk dig til strakte arme.", "Grip slightly wider than your shoulders. Pull your chest up towards the bar and lower until your arms are straight."],
+"Chin ups":["Hold med håndfladerne mod dig selv. Træk hagen over stangen, og sænk dig langsomt til strakte arme.", "Grip with your palms facing you. Pull your chin over the bar and lower slowly until your arms are straight."],
+"Lat pulldown":["Træk stangen ned til det øverste af brystet med albuerne nedad. Lad armene blive helt strakte øverst.", "Pull the bar down to your upper chest with your elbows pointing down. Let your arms straighten fully at the top."],
+"Underhand pulldown":["Hold med håndfladerne mod dig selv i skulderbredde. Træk stangen til brystet, og hold albuerne tæt på kroppen.", "Grip with your palms facing you at shoulder width. Pull the bar to your chest and keep your elbows close to your body."],
+"V-bar pulldown":["Træk grebet ned mod det øverste af brystet med albuerne tæt på kroppen. Læn dig kun lidt tilbage.", "Pull the handle down to your upper chest with your elbows close to your body. Lean back only slightly."],
+"Straight arm pulldown":["Hold armene næsten strakte. Træk stangen i en bue ned til lårene, og slip langsomt op igen.", "Keep your arms almost straight. Pull the bar in an arc down to your thighs and let it rise slowly."],
+"Dumbbell pullover":["Hold håndvægten med begge hænder over brystet. Sænk den bag hovedet med let bøjede albuer, og træk den tilbage.", "Hold the dumbbell over your chest with both hands. Lower it behind your head with slightly bent elbows and pull it back."],
+"Seated cable row":["Sid rank med let bøjede knæ. Træk grebet ind til maven, og lad skuldrene glide frem igen.", "Sit tall with slightly bent knees. Pull the handle to your stomach and let your shoulders glide forward again."],
+"Bent over row":["Læn dig frem med lige ryg og let bøjede knæ. Træk stangen ind mod navlen, og sænk langsomt.", "Lean forward with a straight back and slightly bent knees. Pull the bar towards your navel and lower slowly."],
+"Reverse grip row":["Hold stangen med håndfladerne fremad. Læn dig frem, og træk den ind mod maven med albuerne tæt på kroppen.", "Hold the bar with your palms facing forward. Lean over and pull it to your stomach with your elbows close to your body."],
+"T-bar row":["Stå med let bøjede knæ og lige ryg. Træk håndtaget ind mod brystet uden at rejse overkroppen.", "Stand with slightly bent knees and a straight back. Pull the handle towards your chest without raising your upper body."],
+"One arm dumbbell row":["Støt hånd og knæ på en bænk. Træk håndvægten op mod hoften uden at dreje kroppen.", "Support one hand and knee on a bench. Pull the dumbbell up towards your hip without twisting."],
+"Inverted row":["Hæng under stangen med kroppen lige. Træk brystet op til stangen, og sænk dig langsomt.", "Hang under the bar with your body straight. Pull your chest up to the bar and lower slowly."],
+"Deadlift":["Stå med stangen over midten af foden. Spænd ryggen, pres gulvet væk, og hold stangen tæt på benene.", "Stand with the bar over the middle of your feet. Brace your back, push the floor away and keep the bar close to your legs."],
+"Dumbbell deadlift":["Hold håndvægtene foran lårene. Skyd hoften bagud, sænk dem langs benene med lige ryg, og rejs dig.", "Hold the dumbbells in front of your thighs. Push your hips back, lower them along your legs with a straight back and stand up."],
+"Romanian deadlift":["Start stående med let bøjede knæ. Skyd hoften bagud, til det strækker i baglåret, og rejs dig igen.", "Start standing with slightly bent knees. Push your hips back until your hamstrings stretch and stand up again."],
+"Single leg RDL":["Stå på ét ben med let bøjet knæ. Læn dig frem, mens det andet ben løftes bagud, og hold hoften lige.", "Stand on one leg with a slightly bent knee. Lean forward as your other leg lifts behind you and keep your hips level."],
+"Good morning":["Hold stangen på den øverste del af ryggen. Skyd hoften bagud, og læn dig frem med lige ryg. Brug let vægt.", "Hold the bar on your upper back. Push your hips back and lean forward with a straight back. Go light."],
+"Back extension":["Sæt puden lige under hoften. Sænk overkroppen, og løft, til kroppen er lige, uden at svaje.", "Set the pad just below your hips. Lower your upper body and lift until your body is straight without arching."],
+"Superman":["Lig på maven med armene strakt frem. Løft arme, bryst og ben lidt fra gulvet, hold kort, og sænk.", "Lie face down with your arms stretched forward. Lift your arms, chest and legs slightly off the floor, pause and lower."],
+"Squat":["Læg stangen på den øverste del af ryggen. Gå ned mellem hofterne med knæene over tæerne, og rejs dig.", "Rest the bar on your upper back. Sit down between your hips with your knees over your toes and stand up."],
+"Front squat":["Lad stangen hvile foran på skuldrene. Hold albuerne højt og overkroppen rank hele vejen ned og op.", "Rest the bar on the front of your shoulders. Keep your elbows high and your chest up all the way down and up."],
+"Dumbbell squat":["Hold håndvægtene ned langs siden. Gå ned med hele foden i gulvet, og rejs dig uden at falde frem.", "Hold the dumbbells at your sides. Squat with your whole foot on the floor and stand up without tipping forward."],
+"Bodyweight squat":["Stå i skulderbredde. Sæt dig ned og lidt bagud som på en stol, og rejs dig helt op.", "Stand at shoulder width. Sit down and slightly back as if onto a chair and stand all the way up."],
+"Smith machine squat":["Stil fødderne lidt foran stangen. Gå ned, til lårene er vandrette, og pres op gennem hele foden.", "Place your feet slightly in front of the bar. Lower until your thighs are level and push up through your whole foot."],
+"Hack squat":["Hold ryg og hofte mod puden. Sænk dig dybt, og pres op uden at låse knæene hårdt.", "Keep your back and hips against the pad. Lower deep and press up without locking your knees hard."],
+"Leg press":["Sæt fødderne i hoftebredde på pladen. Sænk, så dybt lænden kan blive liggende, og pres op.", "Place your feet hip-width on the plate. Lower as deep as you can with your lower back on the pad and press up."],
+"Kettlebell thruster":["Hold vægtene ved skuldrene. Gå ned i squat, og brug farten fra benene til at presse dem over hovedet.", "Hold the weights at your shoulders. Squat and use the drive from your legs to press them overhead."],
+"Barbell lunge":["Hold stangen på den øverste del af ryggen. Tag et langt skridt frem, sænk det bageste knæ mod gulvet, og skub tilbage.", "Hold the bar on your upper back. Take a long step forward, lower your back knee towards the floor and push back."],
+"Dumbbell lunge":["Tag et langt skridt frem med håndvægtene langs siden. Sænk det bageste knæ, og skub dig tilbage til start.", "Take a long step forward with the dumbbells at your sides. Lower your back knee and push back to the start."],
+"Reverse lunge":["Træd bagud i stedet for frem. Sænk det bageste knæ, og rejs dig med det forreste ben.", "Step backwards instead of forwards. Lower your back knee and stand up with your front leg."],
+"Walking lunge":["Tag et langt skridt, og sænk det bageste knæ. Rejs dig, og gå direkte videre i næste skridt.", "Take a long step and lower your back knee. Stand up and go straight into the next step."],
+"Bodyweight lunge":["Tag et langt skridt frem med rank overkrop. Sænk det bageste knæ næsten til gulvet, og skub tilbage.", "Take a long step forward with your upper body tall. Lower your back knee almost to the floor and push back."],
+"Step up":["Sæt hele foden op på bænken. Rejs dig med det øverste ben uden at sætte af med det nederste.", "Place your whole foot on the bench. Stand up with the top leg without pushing off with the lower one."],
+"Bulgarian split squat":["Læg den bageste fod på en bænk. Gå lige ned, til det forreste lår er vandret, og pres op.", "Rest your back foot on a bench. Go straight down until your front thigh is level and press up."],
+"Leg extension":["Stil maskinen, så puden ligger lige over fødderne. Stræk knæene helt, hold kort, og sænk langsomt.", "Set the machine so the pad sits just above your feet. Straighten your knees fully, pause and lower slowly."],
+"Lying leg curl":["Lig med hoften mod puden. Bøj knæene, så hælene kommer op mod ballerne, og sænk langsomt.", "Lie with your hips against the pad. Bend your knees to bring your heels towards your glutes and lower slowly."],
+"Seated leg curl":["Spænd puden fast over lårene. Træk hælene ned og bagud, og lad benene strække sig langsomt.", "Lock the pad over your thighs. Pull your heels down and back and let your legs straighten slowly."],
+"Hip thrust":["Læg den øverste del af ryggen mod bænken og stangen over hoften. Løft hoften, til kroppen er vandret, og klem ballerne.", "Rest your upper back on the bench with the bar across your hips. Lift your hips until your body is level and squeeze your glutes."],
+"Glute bridge":["Lig på ryggen med bøjede knæ. Pres hælene i gulvet, løft hoften, og klem ballerne et øjeblik.", "Lie on your back with bent knees. Press your heels into the floor, lift your hips and squeeze your glutes for a moment."],
+"Cable kickback":["Sæt remmen om anklen, og støt dig. Før benet bagud med ballen uden at svaje i lænden.", "Strap your ankle and hold on for support. Move your leg back using your glutes without arching your lower back."],
+"Adductor machine":["Sid med ryggen mod puden. Saml benene roligt, hold kort, og lad dem langsomt åbne igen.", "Sit with your back against the pad. Bring your legs together steadily, pause and let them open slowly."],
+"Abductor machine":["Sid med ryggen mod puden. Pres knæene ud til siden, hold kort, og slip langsomt ind igen.", "Sit with your back against the pad. Press your knees out to the sides, pause and return slowly."],
+"Standing calf raise":["Hold knæene strakte. Sænk hælene, til det strækker i læggen, og kom helt op på tæerne.", "Keep your knees straight. Lower your heels until your calves stretch and rise all the way onto your toes."],
+"Seated calf raise":["Læg puden lige over knæene. Sænk hælene dybt, løft dem højt, og hold kort øverst.", "Rest the pad just above your knees. Lower your heels deep, raise them high and pause at the top."],
+"Dumbbell calf raise":["Hold håndvægtene langs siden. Kom op på tæerne, hold et øjeblik, og sænk hælene langsomt.", "Hold the dumbbells at your sides. Rise onto your toes, pause and lower your heels slowly."],
+"Barbell curl":["Hold stangen i skulderbredde. Bøj armene uden at flytte albuerne eller læne dig tilbage.", "Hold the bar at shoulder width. Curl it up without moving your elbows or leaning back."],
+"EZ bar curl":["Tag fat på de skrå steder af stangen, så håndleddene er afslappede. Bøj op, og sænk langsomt.", "Grip the angled parts of the bar so your wrists stay relaxed. Curl up and lower slowly."],
+"Dumbbell curl":["Start med håndvægtene langs siden. Drej håndfladerne opad på vejen op, og sænk helt til strakte arme.", "Start with the dumbbells at your sides. Turn your palms up as you curl and lower until your arms are straight."],
+"Hammer curl":["Hold håndfladerne mod hinanden hele vejen. Løft uden at flytte albuerne, og sænk langsomt.", "Keep your palms facing each other all the way. Curl without moving your elbows and lower slowly."],
+"Incline curl":["Læn dig tilbage på en skrå bænk, og lad armene hænge. Bøj op uden at føre albuerne frem.", "Lean back on an incline bench and let your arms hang. Curl up without moving your elbows forward."],
+"Cable curl":["Stå tæt på den lave trisse. Bøj armene med albuerne ved siden, og slip langsomt ned mod kablet.", "Stand close to the low pulley. Curl with your elbows at your sides and lower slowly against the cable."],
+"Preacher curl":["Hold overarmene mod puden. Bøj op, og sænk, til armene næsten er strakte.", "Keep your upper arms against the pad. Curl up and lower until your arms are almost straight."],
+"Concentration curl":["Sid ned, og støt albuen mod indersiden af låret. Løft håndvægten mod skulderen, og sænk langsomt.", "Sit down and rest your elbow against your inner thigh. Curl the dumbbell towards your shoulder and lower slowly."],
+"Rope pushdown":["Hold albuerne ind til siden. Pres rebet ned, og træk enderne fra hinanden nederst.", "Keep your elbows at your sides. Press the rope down and pull the ends apart at the bottom."],
+"Triceps pushdown":["Stå rank med albuerne ved siden. Pres stangen ned, til armene er strakte, og slip op til brystet.", "Stand tall with your elbows at your sides. Press the bar down until your arms are straight and let it rise to your chest."],
+"Skullcrusher":["Lig på en bænk med overarmene i ro. Sænk stangen mod panden, og stræk armene igen.", "Lie on a bench with your upper arms still. Lower the bar towards your forehead and straighten your arms again."],
+"Overhead triceps extension":["Hold håndvægten over hovedet med begge hænder. Sænk den bag nakken, og stræk armene helt op.", "Hold the dumbbell overhead with both hands. Lower it behind your neck and straighten your arms fully."],
+"Close grip bench press":["Tag fat i skulderbredde. Sænk stangen til den nederste del af brystet med albuerne tæt på kroppen, og pres op.", "Grip at shoulder width. Lower the bar to your lower chest with your elbows close to your body and press up."],
+"Triceps kickback":["Støt dig til en bænk, og hold overarmen vandret. Stræk armen bagud, hold kort, og bøj langsomt.", "Support yourself on a bench and keep your upper arm level. Straighten your arm behind you, pause and bend slowly."],
+"Bench dips":["Sæt hænderne på kanten af bænken. Sænk dig med albuerne bagud, og pres op til strakte arme.", "Place your hands on the edge of the bench. Lower yourself with your elbows pointing back and press up until your arms are straight."],
+"Triceps push up":["Sæt hænderne tæt sammen under brystet. Gå ned med albuerne langs kroppen, og pres op.", "Place your hands close together under your chest. Lower with your elbows along your body and push up."],
+"Cable crunch":["Hold rebet ved hovedet. Rul overkroppen ned med maven, og lad ikke armene trække.", "Hold the rope by your head. Curl your upper body down using your abs and do not pull with your arms."],
+"Crunch":["Lig på ryggen med bøjede ben. Rul skuldrene op fra gulvet uden at trække i nakken, og sænk langsomt.", "Lie on your back with bent legs. Curl your shoulders off the floor without pulling on your neck and lower slowly."],
+"Decline crunch":["Lås fødderne fast på bænken. Rul op med maven, og sænk dig langsomt ned igen.", "Lock your feet on the bench. Curl up with your abs and lower yourself slowly."],
+"Leg raise":["Lig på ryggen, og pres lænden mod gulvet. Løft benene samlet, og sænk dem, uden at de rører gulvet.", "Lie on your back and press your lower back into the floor. Raise your legs together and lower them without touching the floor."],
+"Reverse crunch":["Lig på ryggen med bøjede knæ. Træk knæene op mod brystet, løft hoften lidt, og sænk langsomt.", "Lie on your back with bent knees. Pull your knees towards your chest, lift your hips slightly and lower slowly."],
+"Bicycle crunch":["Før den ene albue mod det modsatte knæ, mens det andet ben strækkes. Skift side roligt uden at rykke.", "Bring one elbow towards the opposite knee while the other leg straightens. Switch sides steadily without jerking."],
+"Ab rollout":["Stå på knæ med hænderne på stangen. Rul langsomt frem med spændt mave, og træk dig tilbage, før lænden svajer.", "Kneel with your hands on the bar. Roll forward slowly with your abs tight and pull back before your lower back arches."],
+"Side plank":["Støt på den ene underarm. Løft hoften, til kroppen er lige fra hoved til fod, og hold.", "Support yourself on one forearm. Lift your hips until your body is straight from head to feet and hold."]
+};
+LIB.forEach(x=>{ if (!x.cue&&NOTER[x.n]) x.cue=NOTER[x.n]; });
 const libIndex = new Map(); LIB.forEach(x=>[x.n,...x.al].forEach(k=>libIndex.set(k.toLowerCase(),x)));
 function findLib(name){ return libIndex.get(String(name||'').trim().toLowerCase()) || null; }
 const EQ = { bar:['Stang','Barbell'], db:['Håndvægte','Dumbbells'], cable:['Kabel','Cable'], machine:['Maskine','Machine'], bw:['Kropsvægt','Bodyweight'], kb:['Kettlebell','Kettlebell'], band:['Elastik','Band'] };
@@ -3915,7 +4017,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='38';
+const APPV='39';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4150,7 +4252,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 38</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 39</p>
     ${Profiles.update()}
   </section>`;
 }
