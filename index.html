@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-oOMRz1nabuTIR+SZ4zAUh0spoxG/1n9yiRHPpwaofbY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-8FnWSWo2uurX0cuqGoVujHLLLzTdgmbHhzRRSfYPxKo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1071,6 +1071,15 @@ dialog.sheet::backdrop{transition:background-color .22s,display .22s allow-discr
 .fb-count{margin:.35rem 0 0;font-size:0.875rem;color:var(--ink-soft);text-align:right}
 /* Øvelser med hjælp fra maskinen logger kun reps (version 36) */
 .step[hidden]{display:none}
+/* Version 40: vælg selv øvelserne */
+.mkh{margin:6px -16px 0;padding:14px 16px 16px;background:var(--c);color:var(--on)}.mkh p{margin:0;font-size:1rem}.mkh p::first-letter{text-transform:uppercase}.mkh b{display:block;font:800 1.75rem/1.1 Archivo,sans-serif;font-stretch:110%;letter-spacing:-.02em;margin:2px 0 12px;overflow-wrap:break-word}
+.mkbar{display:flex;gap:4px}.mkbar i{flex:1;height:6px;border-radius:3px;background:var(--on);opacity:.25}.mkbar .did,.mkbar .now{opacity:1}
+.page h2.mkq{margin:20px 0 4px;text-wrap:balance}.page .mkq+.muted{margin:0 0 10px}
+.mklist em{display:block;font-style:normal;font-weight:650;font-size:.875rem;color:var(--good);margin-bottom:2px}.mklist button[aria-pressed=true]{background:var(--fill);margin:0 -16px;padding:8px 16px;width:calc(100% + 32px)}
+.mkgo{width:100%;min-height:52px;border-radius:12px;margin-top:10px}.su-ask .mkgo{margin-top:16px;background:#fff;color:#15181c}.ptitle+.mkgo{margin:4px 0 12px}
+.mkways{display:grid;gap:10px;margin:16px 0 0}.mkways button{width:100%;min-height:76px;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:left}.mkways b{display:block;font-size:1.1rem;line-height:1.25}.mkways small{display:block;margin-top:3px;font-size:1rem;line-height:1.35;opacity:.85}
+.mkways+.mknote{margin-top:12px}.sutop{display:flex;justify-content:space-between}.su.page h3{margin:26px 0 4px}.page>.pacts+details.wp{margin-top:16px;border-top:1px solid var(--border)}
+@media(min-width:760px){.mkh{margin:6px 0 0;border-radius:18px}}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -2119,7 +2128,7 @@ function libMatches(){
   const q=libFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g=GROUPS.find(g=>g[0]===libFilter.g), name=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[name(x),...x.m1.flatMap(m=>MUS[m]),...EQ[x.eq],...(x.eqn||[]),...(x.til?['genoptræning rehab',...x.til]:[]),WORDS[x.p]||''].join(' ').toLowerCase(), first=x=>q.every(w=>name(x).includes(w))?0:1;
   return LIB.filter(x=>q.every(w=>all(x).includes(w)) && (libFilter.g==='til' ? x.til : !g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq)).sort((a,b)=>first(a)-first(b));
 }
-function libGrid(action){ const m=libMatches(); return m.length ? m.map(x=>cardHtml(x,action)).join('') : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
+function libGrid(action){ const m=libMatches(); if (action==='mk-pick'){ const p=findLib(mk.s[mk.at].x).p; m.sort((a,b)=>(b.p===p)-(a.p===p)); } return m.length ? m.map(x=>cardHtml(x,action)).join('') : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
 function libControls(){
   const b=(k,v,l)=>`<button type="button" data-action="lib-filter" data-k="${k}" data-v="${v}" aria-pressed="${libFilter[k]===v}">${l}</button>`;
   return `<input class="field" id="lib-q" type="search" autocomplete="off" placeholder="${L('Søg efter øvelse, muskel eller udstyr','Search exercise, muscle or equipment')}" aria-label="${L('Søg','Search')}" value="${escAttr(libFilter.q)}">
@@ -2312,9 +2321,7 @@ function buildPlan(id,f){
   const pre=PRESETS.find(p=>p.id===id), rest=planRest(f);
   if (pre.fix) return stBuild(pre,f);
   if (pre.cal) return calBuild(pre,f);
-  const cap=planCap(f);
   const days=pickDays(f.days,pre.d.length), used={}, mine=new Set(STATE.program.flatMap(d=>d.exercises.map(e=>findLib(e.name))));
-  const big=['squat','hinge','hpress','ipress','vpress','row','vpull','lunge','thrust'];
   const program=pre.d.map((ty,i)=>{
     let full=false; const today=[], goal=DAYT[ty][3]||f.goal;
     for (const slot of DAYT[ty][2]){
@@ -2327,9 +2334,8 @@ function buildPlan(id,f){
       }
     }
     today.sort((a,b)=>liftRank(a)-liftRank(b));
-    const reps=x=>x.p==='abs'||x.p==='calf'?12:big.includes(x.p)?(goal==='strength'&&x.eq!=='bw'?(f.exp==='new'?6:4):8):(goal==='strength'?8:12);
     const T=DAYT[ty];
-    return {day:days[i],title:L(T[0],T[1]),subtitle:[...new Set(today.flatMap(x=>x.m1))].slice(0,4).map(m=>L(...MUS[m])).join(', '),label:'',notes:[],exercises:today.map(x=>{ const e=newEntry(x,reps(x)); if (autoRest(x,x.n,f.goal)>cap) e.rest=cap; return e; })};
+    return {day:days[i],title:L(T[0],T[1]),subtitle:[...new Set(today.flatMap(x=>x.m1))].slice(0,4).map(m=>L(...MUS[m])).join(', '),label:'',notes:[],exercises:today.map(x=>planEntry(x,goal,f))};
   });
   return {pre,program,rest};
 }
@@ -2376,14 +2382,13 @@ function reasons(f,plan,rec){
 /* ---------- Program-fanen: dit program først, skift af program i egne trin ---------- */
 let progView='mine', progDay=null, progAsk=null, addedDay=null;   // mine | new | known | plan
 const weekSorted = p => [...p].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day));
-function openProgram(view){ progView=view; progDay=null; progAsk=null; render(); scrollTo(0,0); }
 /* Tilbage-knappen på telefonen: ét trin tilbage i fanen. false = fanen er helt fremme ved dit program */
 function programBack(){
-  if (setupMode()) return setupBack();
+  if (mkView&&(setupMode()||currentTab==='Program')) return mkBack();
+  if (setupMode()||qOn) return setupBack();
   if (editingDay&&editDraft){ leaveEdit(()=>render()); return true; }
   if (currentTab!=='Program') return false;
-  if (progView==='mine') return false;
-  openProgram(progView==='plan'&&planPick?'known':progView==='new'?'mine':'new'); return true;
+  return false;
 }
 function dayMuscles(d){
   const xs=d.exercises.map(e=>findLib(e.name)).filter(Boolean), m1=[...new Set(xs.flatMap(x=>x.m1))];
@@ -2399,52 +2404,20 @@ const planOpts = () => ({
   avoid:[['knee',L('Dybe knæbøj','Deep knee bends')],['over',L('Pres over hovedet','Overhead pressing')],['back',L('Tung belastning af lænden','Heavy lower back load')]]
 });
 const barText = () => L('Jeg har også en trækstang og dipsbarre','I also have a pull-up and dip bar');
-const healthNote = () => L('Har du smerter, en skade, en sygdom eller er du gravid, så tal med en læge eller fysioterapeut, før du vælger program.','If you have pain, an injury or illness, or are pregnant, talk to a doctor or physio before choosing a program.');
 /* Skift program: ét svar pr. linje, tryk for at ændre */
-function newProgram(){
-  const f=planner(), O=planOpts(), opt=(k,opts=O[k])=>({now:(opts.find(o=>String(o[0])===String(f[k]))||[])[1]||'',html:`<div class="opts">${opts.map(([v,l])=>`<button type="button" data-action="plan-set" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===String(v)}">${l}</button>`).join('')}</div>`});
-  const goal=opt('goal'), min=opt('min'), exp=opt('exp'), eq=opt('eq'), av=O.avoid;
-  if (f.eq!=='gym') eq.html+=`<div class="opts"><button type="button" data-action="plan-bar" aria-pressed="${f.bar}">${barText()}</button></div>`;
-  const days=ALL_WEEKDAYS.filter(d=>f.days.includes(d)).map(d=>dayLabel(d).slice(0,3)).join(', ');
-  const q=[['goal',L('Mål','Goal'),goal.now,goal.html],
-    ['days',L('Dage','Days'),days||L('Vælg mindst én','Choose at least one'),`<div class="opts wd">${ALL_WEEKDAYS.map(d=>`<button type="button" data-action="plan-day" data-v="${d}" aria-pressed="${f.days.includes(d)}" aria-label="${dayLabel(d)}">${dayLabel(d).slice(0,3)}</button>`).join('')}</div>`],
-    ['min',L('Tid pr. gang','Time per session'),min.now,min.html],['exp',L('Erfaring','Experience'),exp.now,exp.html],['eq',L('Udstyr','Equipment'),eq.now,eq.html],
-    ['avoid',L('Undgå','Avoid'),av.filter(a=>f.avoid.includes(a[0])).map(a=>a[1]).join(', ')||L('Ingenting','Nothing'),`<div class="opts">${av.map(([v,l])=>`<button type="button" data-action="plan-avoid" data-v="${v}" aria-pressed="${f.avoid.includes(v)}">${l}</button>`).join('')}</div>`]];
-  const pre=f.days.length?PRESETS.find(p=>p.id===recommendId(f)):null, old=STATE.savedPrograms||[];
-  return `${progTop(L('Skift program','Change program'),L('Dit program','Your program'))}
-    <div class="pask">${q.map(([k,l,now,html])=>`<div><button type="button" data-action="prog-ask" data-v="${k}" aria-expanded="${progAsk===k}"><span>${l}</span><b>${now}</b></button>${progAsk===k?html:''}</div>`).join('')}</div>
-    ${pre?`<div class="answer"><p>${L('Det passer bedst til dine svar','The best fit for your answers')}</p><h3>${L(...pre.n)}</h3><p class="big">${L(...pre.s)}</p><button type="button" class="go" data-action="prog-go" data-v="plan">${L('Se programmet','See the program')}</button></div>`:''}
-    <div class="pacts"><button type="button" class="btn-secondary" data-action="prog-go" data-v="known">${L('Vælg selv et kendt split','Pick a known split yourself')}</button></div>
-    ${old.length?`<h3>${L('Tidligere programmer','Earlier programs')}</h3><div class="choice olds">${old.map((p,i)=>`<div><button type="button" data-action="restore-program" data-idx="${i}"><b>${escHtml(p.name)}</b><small>${L('Gemt','Saved')} ${shortDate(p.date)}. ${L('Tryk for at skifte tilbage.','Tap to switch back.')}</small></button><button type="button" class="link-btn" data-action="prog-del" data-idx="${i}" aria-label="${L('Slet','Delete')} ${escAttr(p.name)}">${L('Slet','Delete')}</button></div>`).join('')}</div>`:''}
-    <p class="muted pnote">${healthNote()}</p>`;
-}
-function splitList(f,act){
-  const rec=recommendId(f);
-  return `<div class="splits">${PRESETS.filter(p=>possible(p.id,f)).sort((a,b)=>(b.id===rec)-(a.id===rec)).map(p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="${act}" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${L(...p.n)}</b><small>${L(...p.s)}</small></span></button>`).join('')}</div>`;
-}
-function knownSplits(){ return progTop(L('Kendte splits','Known splits'),L('Skift program','Change program'))+splitList(planner(),'plan-pick'); }
-function planPage(){
-  const f=planner(), rec=recommendId(f), id=planPick&&possible(planPick,f)?planPick:rec, plan=buildPlan(id,f), why=reasons(f,plan,rec);
-  return `${progTop(L(...plan.pre.n),planPick?L('Kendte splits','Known splits'):L('Skift program','Change program'))}<p class="muted">${L(...plan.pre.s)}</p>${calOpts(plan,f)}
-    ${dayRows(plan.program,false)}
-    <div class="answer"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button><p>${L('Din log og dine PR\'er bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and PRs stay. Your current program is saved so you can switch back.')}</p></div>
-    <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
-    <details class="wp"><summary><b>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</b></summary><section>${volumeHtml(why.v)}</section></details>`;
-}
 function handleProgramClick(e){
+  if (handleMkClick(e)) return true;
   if (handleCalClick(e)) return true;
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
   if (a==='prog-day'){ progDay=progDay===b.dataset.day?null:b.dataset.day; render(); return true; }
-  if (a==='prog-ask'){ progAsk=progAsk===v?null:v; render(); return true; }
   if (a==='prog-back'){ programBack(); return true; }
-  if (a==='prog-go'){ planPick=null; openProgram(v); return true; }
-  if (a==='plan-pick'){ planPick=v; openProgram('plan'); return true; }
+  if (a==='prog-go'){ openQuestions(); return true; }
   return false;
 }
 /* ---------- Nye brugere: vælg program, før appen går i gang ----------
    Vises kun, når der hverken er et program eller en log. Ingen egne datanøgler: svarene ligger i settings.planner som ved Skift program. */
 let setupShown=false, suPath=null, suStep=0, suSeen={};   // suPath: null | guide | known
-const SU_STEPS={guide:['goal','days','min','exp','eq','avoid','plan'],known:['eq','days','list','plan']};
+const SU_STEPS={guide:['goal','days','min','exp','eq','avoid','list','plan'],known:['eq','days','list','plan']};
 const DAYS_MIN=2;
 /* false = brug appen som normalt, 'wait' = kontoens log er på vej, 'ask' = stil spørgsmålene */
 function setupMode(){
@@ -2452,51 +2425,18 @@ function setupMode(){
   return Profiles.fetching()?'wait':'ask';
 }
 function suGo(n){ suStep=n; progDay=null; render(); scrollTo(0,0); }
-function setupBack(){
-  if (!suPath) return false;
-  if (suStep) suGo(suStep-1); else { suPath=null; suGo(0); }
-  return true;
-}
 const suPlan = f => planPick&&possible(planPick,f)?planPick:recommendId(f);
 function suList(items){ return `<div class="su-list">${items.join('')}</div>`; }
 const suBtn = (act,label,on,data='',sub='') => `<button type="button" data-action="${act}" ${data} ${on==null?'':`aria-pressed="${on}"`}><span><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
 const suNext = (label,off) => `<button type="button" class="go" data-action="su-next" ${off?'disabled':''}>${label}</button>`;
-function renderSetup(){
-  if (setupShown==='wait'){
-    const s=Profiles.fetchState(), bad=['offline','error','signin'].includes(s);
-    return `<main class="su su-ask su-wait"><div role="status"><h2>${bad?L('Din log kunne ikke hentes','Could not get your log'):L('Henter dit program og din log','Getting your program and log')}</h2><p>${s==='signin'?L('Log ind igen for at hente den.','Log in again to get it.'):bad?L('Tjek din forbindelse, og prøv igen. Der er ikke slettet noget.','Check your connection and try again. Nothing has been deleted.'):L('Det tager normalt få sekunder.','This usually takes a few seconds.')}</p></div>
-      ${bad&&s!=='signin'?`<button type="button" class="go" data-app="sync">${L('Prøv igen','Try again')}</button>`:''}<button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
-  }
-  const f=planner(), O=planOpts();
-  if (!suPath) return `<main class="su su-ask"><h2>${L('Hvilket program vil du have?','Which program do you want?')}</h2><p>${L('Du kan altid skifte det senere under Program.','You can always change it later under Program.')}</p>
-    ${suList([suBtn('su-path',L('Find et til mig','Find one for me'),null,'data-v="guide"',L('Svar på seks korte spørgsmål','Answer six short questions')),
-      suBtn('su-path',L('Vælg et kendt split','Pick a known split'),null,'data-v="known"',L('Fx Full body, Upper / Lower eller Push / Pull / Legs','Such as Full body, Upper / Lower or Push / Pull / Legs')),
-      suBtn('add-day',L('Lav mit eget','Make my own'),null,'',L('Vælg selv dage og øvelser','Choose the days and exercises yourself'))])}
-    <button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
-  const steps=SU_STEPS[suPath], k=steps[suStep], asks=steps.filter(x=>O[x]||x==='days'), at=asks.indexOf(k)+1;
-  const back=`<button type="button" class="pback" data-action="su-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${L('Tilbage','Back')}</button>`;
-  if (k==='list') return `<div class="wrap"><main class="su page">${back}<h2>${L('Kendte splits','Known splits')}</h2>${splitList(f,'su-pick')}</main></div>`;
-  if (k==='plan'){
-    const plan=buildPlan(suPlan(f),f), why=reasons(f,plan,recommendId(f));
-    return `<div class="wrap"><main class="su page">${back}${suPath==='guide'&&!planPick?`<p class="muted">${L('Det passer bedst til dine svar','The best fit for your answers')}</p>`:''}<h2>${L(...plan.pre.n)}</h2><p class="muted">${L(...plan.pre.s)} ${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>${calOpts(plan,f)}
-      ${dayRows(plan.program,false)}
-      <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
-      ${suPath==='guide'?`<div class="pacts"><button type="button" class="btn-secondary" data-action="su-path" data-v="known" data-at="list">${L('Se andre programmer','See other programs')}</button></div>`:''}
-      <div class="su-use"><button type="button" class="go" data-action="use-plan">${L('Brug dette program','Use this program')}</button></div></main></div>`;
-  }
-  const Q={goal:L('Hvad vil du helst opnå?','What do you want most?'),days:L('Hvilke dage kan du træne?','Which days can you train?'),min:L('Hvor lang tid har du pr. gang?','How long is each session?'),exp:L('Hvor længe har du styrketrænet?','How long have you done strength training?'),eq:L('Hvad har du at træne med?','What do you have to train with?'),avoid:L('Er der noget, du vil undgå?','Anything you want to avoid?')}[k];
-  const last=steps[suStep+1]==='plan', on=v=>!!suSeen[k]&&String(f[k])===String(v); let body;
-  if (k==='days') body=suList(ALL_WEEKDAYS.map(d=>suBtn('plan-day',dayLabel(d),f.days.includes(d),`data-v="${d}"`)))+suNext(f.days.length<DAYS_MIN?L('Vælg mindst to dage','Choose at least two days'):L(`Videre med ${f.days.length} dage`,`Continue with ${f.days.length} days`),f.days.length<DAYS_MIN);
-  else if (k==='avoid') body=suList(O.avoid.map(([v,l])=>suBtn('plan-avoid',l,f.avoid.includes(v),`data-v="${v}"`)))+suNext(f.avoid.length?L('Vis mit program','Show my program'):L('Nej, vis mit program','No, show my program'))+`<p class="su-note">${healthNote()}</p>`;
-  else { body=suList(O[k].map(([v,l])=>suBtn('su-set',l,on(v),`data-k="${k}" data-v="${v}"`)));
-    if (k==='eq'&&suSeen.eq&&f.eq!=='gym') body+=`<div class="su-list su-more">${suBtn('plan-bar',barText(),f.bar)}</div>`+suNext(L('Videre','Continue')); }
-  return `<main class="su su-ask">${back}<p class="su-at">${L(`Spørgsmål ${at} af ${asks.length}`,`Question ${at} of ${asks.length}`)}</p><div class="su-bar" aria-hidden="true"><i style="width:${at/asks.length*100}%"></i></div><h2>${Q}</h2>${body}</main>`;
-}
 function handleSetupClick(e){
   if (!setupShown) return false;
+  if (handleMkClick(e)) return true;
   if (handleCalClick(e)) return true;
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v, f=planner();
   if (a==='su-back') return setupBack();
+  if (a==='su-close'){ closeQuestions(); return true; }
+  if (a==='su-last'){ suGo(SU_STEPS.guide.indexOf('list')); return true; }
   if (a==='su-path'){ suPath=v; planPick=null; suGo(b.dataset.at?SU_STEPS[v].indexOf(b.dataset.at):0); return true; }
   if (a==='su-next'){ suGo(suStep+1); return true; }
   if (a==='su-pick'){ planPick=v; suGo(suStep+1); return true; }
@@ -2510,7 +2450,7 @@ function archiveProgram(){
   const name=[...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day)).map(d=>d.title).join(', ');
   STATE.savedPrograms=[{name,date:todayISO(),program:JSON.parse(JSON.stringify(STATE.program))},...(STATE.savedPrograms||[]).filter(p=>JSON.stringify(p.program)!==JSON.stringify(STATE.program))];
 }
-function afterSwitch(msg,back){ if (!back) msg+=weekAfterSwitch(); planPick=null; progView='mine'; progDay=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; typed={}; STATE.week=back||{n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
+function afterSwitch(msg,back){ if (!back) msg+=weekAfterSwitch(); planPick=null; qOn=false; suPath=null; mkView=null; progView='mine'; progDay=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; typed={}; STATE.week=back||{n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
 
 /* ---------- Kropsvægt på ugens første træningsdag ---------- */
 function bwCard(d){
@@ -2526,6 +2466,7 @@ function handlePlanClick(e){
   const b=e.target.closest('[data-action]'); if (e.target===sheet){ closeSheet(); return true; } if (!b) return false;
   const a=b.dataset.action, f=STATE.settings.planner, x=b.dataset.name?findLib(b.dataset.name):null;
   if (a==='close-sheet'){ closeSheet(); return true; }
+  if (handleMkClick(e)) return true;
   if (a==='show-ex'){ detailSheet(x); return true; }
   if (a==='lib-filter'){ libFilter[b.dataset.k]=b.dataset.v; const root=sheet.open?sheet:document; root.querySelectorAll('[data-action="lib-filter"]').forEach(y=>y.setAttribute('aria-pressed',libFilter[y.dataset.k]===y.dataset.v)); paintGrid(); return true; }
   if (a==='add-to-day'){ const d=STATE.program.find(d=>d.day===b.dataset.day), en=newEntry(x); d.exercises.push(en); noteBig(x,en.name); focus.day=null; touch(); render(); detailSheet(x); toast(L(`${x.n} er lagt ind ${dayDisplayName(d.day).toLowerCase()}.`,`${x.n} added to ${dayDisplayName(d.day)}.`)); return true; }
@@ -2903,7 +2844,7 @@ function pickFor(mode,title){
   sheetMode=mode; libFilter={q:'',g:'',eq:''}; const own=allExerciseNames().filter(n=>!findLib(n));
   openSheet(title,`${own.length?`<p class="q" style="margin-top:0">${L('Dine egne','Your own')}</p><div class="opts">${own.map(n=>`<button type="button" data-action="${PICK[mode]}" data-own="${escAttr(n)}">${escHtml(n)}</button>`).join('')}</div>`:''}<div id="lib-controls">${pickControls()}</div><div class="lib" id="lib-grid">${libGrid(PICK[mode])}</div>`);
 }
-const PICK={swap:'swap-to',pick:'pick-ex',today:'today-ex',fixpick:'fix-pick'};
+const PICK={mk:'mk-pick',swap:'swap-to',pick:'pick-ex',today:'today-ex',fixpick:'fix-pick'};
 function picked(b){
   if (!b.dataset.own){ const x=findLib(b.dataset.name), en=newEntry(x); noteBig(x,en.name); return en; }
   const n=b.dataset.own, o=STATE.program.flatMap(d=>d.exercises).find(e=>e.name===n), l=exerciseLog(n).pop(); return {name:n,target:o?o.target:l&&l.t||(isTimed(n)?30:8),sets:3,core:false,kind:kindOf(n)};
@@ -3291,25 +3232,23 @@ function dayRows(program, own){
   const next=own?defaultTabForToday():null;
   return `<div class="pweek">${weekSorted(program).map((d,i)=>{
     const open=progDay===d.day, up=own && d.day===next && !isLogged(d.day), n=d.exercises.length, done=own&&dayDone(d), half=own&&!done&&isLogged(d.day);
-    return `<div class="pday c${i} ${open?'open':''} ${up?'up':''}"><button type="button" class="phead" data-action="prog-day" data-day="${d.day}" aria-expanded="${open}">
+    return `<div class="pday ${colOf(d.day)} ${open?'open':''} ${up?'up':''}"><button type="button" class="phead" data-action="prog-day" data-day="${d.day}" aria-expanded="${open}">
       <span><small>${dayLabel(d.day)}${up?`, ${planned(d.day)===todayISO()?L('i dag','today'):L('næste træning','next session')}`:''}${done?`, <em>${L('trænet','done')}</em>`:half?`, ${L('i gang','in progress')}`:''}</small><b>${escHtml(d.title)||t('dayFallback')}</b><small>${d.subtitle?escHtml(d.subtitle)+', ':''}${n} ${n===1?L('øvelse','exercise'):L('øvelser','exercises')}</small></span><span class="pmap">${bodySvg(dayMuscles(d),2)}</span></button>
       ${open?`<div class="dayp">${d.exercises.map(e=>dayExercise(e,d.day,own)).join('')}${own?`<button type="button" class="btn-secondary" data-action="toggle-edit-program" data-day="${d.day}">${L('Ret dagen','Edit day')}</button>`:''}</div>`:''}</div>`; }).join('')}</div>`;
 }
 function renderProgram(){
   const day=editingDay && STATE.program.find(d=>d.day===editingDay);
   if (day) return renderDayPanelEdit(day);
-  if (progView==='new') return `<section class="page">${newProgram()}</section>`;
-  if (progView==='known') return `<section class="page">${knownSplits()}</section>`;
-  if (progView==='plan') return `<section class="page">${planPage()}</section>`;
+  if (mkView) return `<section class="page">${mkPage()}</section>`;
   const n=STATE.program.length;
-  return `<section class="page"><h1 class="ptitle">${L('Dit program','Your program')}</h1>
+  return `<section class="page"><h1 class="ptitle">${L('Dit program','Your program')}</h1>${mkMore()}
     ${n?`<p class="muted">${L('Tryk på en dag for at se vægtene til næste gang.','Tap a day to see the weights for next time.')}</p>${dayRows(STATE.program,true)}`:`<p class="muted">${L('Du har ikke noget program endnu. Få et forslag, eller lav dine egne dage.','You have no program yet. Get a suggestion or create your own days.')}</p>`}
-    <div class="pacts">${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button></div>
+    <div class="pacts">${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button></div>${oldPrograms()}
     ${n&&STATE.log.length&&!isDeload()?`<button type="button" class="link-btn" data-action="deload-on">${L('Gør denne uge til en let uge','Make this a light week')}</button>`:''}</section>`;
 }
 
 /* ---------- Øvelser og Krop ---------- */
-function cardHtml(x, action){ const taken=action==='swap-to'&&swapTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox">${artHtml(x)}</span><span><b>${escHtml(x.n)}</b>${daName(x)}<small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${eqName(x)}</small></span></button>`; }
+function cardHtml(x, action){ const taken=action==='swap-to'&&swapTaken(x)||action==='mk-pick'&&mkTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox">${artHtml(x)}</span><span><b>${escHtml(x.n)}</b>${daName(x)}<small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${eqName(x)}</small></span></button>`; }
 function renderLibrary(){
   return `<section class="page"><h1 class="ptitle">${L('Øvelser','Exercises')}</h1><p class="muted">${L(`${LIB.length} øvelser. Tryk på en for at se musklerne og lægge den ind på en dag.`,`${LIB.length} exercises. Tap one to see the muscles and add it to a day.`)}</p><div id="lib-controls">${libControls()}</div><div class="lib" id="lib-grid">${libGrid('show-ex')}</div>${CREDIT()}</section>`;
 }
@@ -3575,6 +3514,173 @@ const lightBar=name=>exerciseLog(name).some(e=>e.k>0&&e.k<barOf(name));
 const heavyPlan=()=>STATE.program.some(d=>d.exercises.some(e=>e.st))||((STATE.settings.planner||{}).goal==='strength');
 const bodyPlan=()=>{ const E=STATE.program.flatMap(d=>d.exercises); return E.length>0&&E.filter(e=>kindOf(e.name)==='bw').length/E.length>=.8; };
 const shortBody=()=>bodyPlan()&&STATE.program.length<=3&&(STATE.settings.planner||{}).min<=45;   // så er der ikke tid til lægge
+/* ---------- Version 40: vælg selv øvelserne til en programtype ----------
+   Spørgsmål, splits, og så valget: det færdige program eller "Vælg selv øvelserne". Skift program bruger de samme spørgsmål som nye brugere (qOn).
+   Vælger man selv, går appen programmet igennem plads for plads og viser fire øvelser, der passer. Valgene gemmes på telefonen under <profil>-byg, til programmet er lavet, eller der er gået en uge.
+   mk={id,t,on,f,days:[{day,title}],s:[{d,x,e,g,pick}],at}. x er appens eget valg, pick er undefined (ikke valgt), navn eller false (sprunget over). */
+let mk=null, mkView=null, mkFix=false;   // mkView: null | ask | sum. mkFix = man retter ét valg fra oversigten
+const MKQ={ hpress:['bryst','chest','Pres','Press'], ipress:['øvre bryst','upper chest','Skråt pres','Incline press'], fly:['bryst','chest','Flyes','Flyes'],
+  vpress:['skuldre','shoulders','Pres over hovedet','Overhead press'], lraise:['skuldre','shoulders','Løft ud til siden','Side raise'], fraise:['skuldre','shoulders','Løft foran kroppen','Front raise'], rear:['bagskulder','rear delts','Træk ud og tilbage','Pull out and back'],
+  shrug:['nakke og trapez','traps','Løft af skuldrene','Shrug'], vpull:['ryg','back','Træk ovenfra','Pull from above'], row:['ryg','back','Træk ind mod kroppen','Row'], pullover:['ryg','back','Træk med strakte arme','Straight arm pull'],
+  hinge:['baglår og ryg','hamstrings and back','Løft fra hoften','Hip hinge'], backext:['lænd','lower back','Ryghævning','Back raise'], squat:['ben','legs','Knæbøj eller benpres','Squat or leg press'], lunge:['ben','legs','Ét ben ad gangen','One leg at a time'],
+  kneeext:['forlår','quads','Stræk af knæet','Knee extension'], kneeflex:['baglår','hamstrings','Bøj af knæet','Leg curl'], thrust:['baller','glutes','Pres med hoften','Hip thrust'], calf:['lægge','calves','Hæv op på tæerne','Calf raise'],
+  curl:['biceps','biceps','Curl','Curl'], tri:['triceps','triceps','Stræk af albuen','Elbow extension'], abs:['mave','abs','','' ] };
+const MKT={push:['En push-øvelse','A push exercise'],pull:['En pull-øvelse','A pull exercise'],leg:['En benøvelse','A leg exercise'],abs:['En maveøvelse','An abs exercise'],lb:['En øvelse til lænden','A lower back exercise']};
+const mkKind = p => MKT[['hpress','ipress','fly','vpress','lraise','fraise','tri'].includes(p)?'push':['vpull','row','pullover','curl','rear','shrug'].includes(p)?'pull':p==='abs'?'abs':p==='backext'?'lb':'leg'];
+/* Reps og pause for én øvelse i et program. Bruges også af buildPlan, så egne valg får samme reps som de færdige */
+function planEntry(x,goal,f){
+  const big=['squat','hinge','hpress','ipress','vpress','row','vpull','lunge','thrust'].includes(x.p);
+  const e=newEntry(x,x.p==='abs'||x.p==='calf'?12:big?(goal==='strength'&&x.eq!=='bw'?(f.exp==='new'?6:4):8):(goal==='strength'?8:12));
+  if (autoRest(x,x.n,f.goal)>planCap(f)) e.rest=planCap(f); return e;
+}
+const mkCan = id => !PRESETS.find(p=>p.id===id).fix;   // styrkeprogrammerne regner vægten ud fra faste løft
+const mkF = () => { const f=mk.f; return PRESETS.find(p=>p.id===mk.id).cal?{...f,eq:'bw',bar:calBar(f)}:f; };
+const mkDay = i => mk.s.filter((s,j)=>s.d===mk.s[i].d&&j!==i&&s.pick);
+const mkTaken = x => mkDay(mk.at).some(s=>s.pick===x.n);
+const mkAny = () => !!mk&&mk.s.some(s=>s.pick!==undefined);
+function mkSave(){ try { if (mk) AppStore.setItem(STORE+'-byg',JSON.stringify(mk)); else AppStore.removeItem(STORE+'-byg'); } catch(e){} }
+function mkLoad(){
+  mk=null; mkView=null;
+  try { const x=JSON.parse(AppStore.getItem(STORE+'-byg')); if (x&&x.on>=plusDays(todayISO(),-7)&&PRESETS.some(p=>p.id===x.id)&&x.s.length&&x.s.every(s=>findLib(s.x)&&(!s.pick||findLib(s.pick)))) mk=x; } catch(e){}
+}
+function mkStart(id){
+  const f=planner(), t=JSON.stringify([f,calLv(f),id]);
+  if (!mkAny()||mk.t!==t){
+    const plan=buildPlan(id,f), D=weekSorted(plan.program), ty=d=>plan.pre.cal?null:DAYT[plan.pre.d[plan.program.indexOf(d)]][3];
+    mk={id,t,on:todayISO(),f:JSON.parse(JSON.stringify(f)),at:0,days:D.map(d=>({day:d.day,title:d.title})),s:D.flatMap((d,i)=>d.exercises.map(e=>({d:i,x:findLib(e.name).n,e,g:ty(d)||f.goal})))};
+  }
+  mkOpen();
+}
+function mkOpen(){ mkFix=false; const i=mk.s.findIndex(s=>s.pick===undefined); if (i<0) mkView='sum'; else { mkView='ask'; mk.at=i; } mkShow(); }
+function mkShow(){ progDay=null; render(); scrollTo(0,0); }
+/* De fire, der passer bedst til pladsen: samme bevægelse først, udstyr man har, og helst ikke det samme som på en anden dag */
+function mkBest(i){
+  const s=mk.s[i], x=findLib(s.x), f=mkF(), here=mkDay(i).map(o=>o.pick), else_=mk.s.filter(o=>o.d!==s.d&&o.pick).map(o=>o.pick), out=[];
+  const all=LIB.filter(y=>!y.til&&!here.includes(y.n)&&(y===x||allowed(y,f))).map((y,k)=>({y,raw:y===x?99:swapScore(x,y),k})).filter(c=>c.raw>=1);
+  const same=all.filter(c=>c.y.p===x.p), pool=(same.length>=3?same:all).map(({y,raw,k})=>({y,s:raw+20-(y.p===x.p?0:5)-(isTimed(y.n)!==isTimed(x.n)?3:0)-(else_.includes(y.n)?1.5:0)-(y.lv>1&&f.exp!=='adv'?.8:0)-(y.eq==='bw'&&x.eq!=='bw'&&f.eq==='gym'?1.5:0)-(y.da?.6:0)-k*.004}));
+  while (pool.length&&out.length<4){
+    let b=0, top=-1; pool.forEach((c,j)=>{ const v=c.s-out.filter(o=>o.eq===c.y.eq).length*.8; if (v>top){ top=v; b=j; } });
+    out.push(pool.splice(b,1)[0].y);
+  }
+  return out;
+}
+function mkSet(i,name){ mk.s[i].pick=name; mk.on=todayISO(); }
+function mkNext(){
+  const i=mk.s.findIndex((s,j)=>j>mk.at&&s.pick===undefined);
+  if (mkFix||mk.at+1>=mk.s.length&&i<0){ const day=mkFix?mk.days[mk.s[mk.at].d].day:null; mkFix=false; mkView='sum'; mkSave(); mkShow(); if (day){ progDay=day; render(); document.querySelector('.pday.open').scrollIntoView({block:'start'}); } return; }
+  mk.at++; mkSave(); mkShow();
+}
+/* Tilbage-knappen: ét valg tilbage. Fra det første valg tilbage til programmet */
+function mkBack(){
+  if (!mkView) return false;
+  if (mkFix){ mkFix=false; mkView='sum'; mkShow(); return true; }
+  if (mkView==='sum'){ mkView='ask'; mk.at=mk.s.length-1; mkShow(); return true; }
+  if (mk.at>0) mk.at--; else mkView=null;
+  mkShow(); return true;
+}
+function mkProgram(){
+  const f=mk.f; return mk.days.map((d,i)=>{
+    const E=mk.s.filter(s=>s.d===i&&s.pick).map(s=>s.pick===s.x?{...s.e}:planEntry(findLib(s.pick),s.g,f));
+    return {day:d.day,title:d.title,subtitle:[...new Set(E.flatMap(e=>findLib(e.name).m1))].slice(0,4).map(m=>L(...MUS[m])).join(', '),label:'',notes:[],exercises:E};
+  });
+}
+function mkPage(){
+  const back=`<div class="sutop"><button type="button" class="pback" data-action="mk-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${L('Tilbage','Back')}</button>${qOn?`<button type="button" class="pback" data-action="su-close">${L('Luk','Close')}</button>`:''}</div>`;
+  if (mkView==='sum') return back+mkSum();
+  const s=mk.s[mk.at], x=findLib(s.x), d=mk.days[s.d], day=mk.s.filter(o=>o.d===s.d), no=day.indexOf(s)+1, q=MKQ[x.p]||[musAnd(x.m1.slice(0,1)),musAnd(x.m1.slice(0,1)),'',''], best=mkBest(mk.at), hint=L(q[2],q[3]);
+  const own=s.pick&&!best.some(y=>y.n===s.pick)?findLib(s.pick):null, left=mk.s.filter(o=>o.pick===undefined).length;
+  return `${back}<div class="mkh ${colOf(d.day)}"><p>${dayLabel(d.day)}, ${L(`dag ${s.d+1} af ${mk.days.length}`,`day ${s.d+1} of ${mk.days.length}`)}</p><b>${escHtml(d.title)}</b><div class="mkbar" aria-hidden="true">${day.map((o,i)=>`<i class="${i<no-1?'did':i===no-1?'now':''}"></i>`).join('')}</div></div>
+    <h2 class="mkq">${L(`${no}. øvelse: ${q[0]}`,`Exercise ${no}: ${q[1]}`)}</h2><p class="muted">${L(...mkKind(x.p))}${hint?`. ${hint}`:''}.</p>
+    <div class="swlist mklist">${(own?[own,...best]:best).map(y=>mkRow(y,s,y===best[0])).join('')}</div>
+    <div class="pacts"><button type="button" class="btn-secondary" data-action="mk-all">${L('Vis flere øvelser','Show more exercises')}</button><button type="button" class="btn-secondary" data-action="mk-skip">${s.pick===false&&mkFix?L('Lad den være tom','Leave it empty'):L('Spring over','Skip')}</button></div>
+    ${left>1&&!mkFix?`<button type="button" class="link-btn" data-action="mk-rest">${L('Vælg resten for mig','Choose the rest for me')}</button>`:''}`;
+}
+function mkRow(y,s,first){
+  const o=mk.s.find(o=>o.d!==s.d&&o.pick===y.n), on=s.pick===y.n;
+  return `<button type="button" data-action="mk-pick" data-name="${escAttr(y.n)}" aria-pressed="${on}">${picHtml(y)}<span>${on?`<em>${L('Dit valg','Your choice')}</em>`:first?`<em>${L('Appens forslag','The app suggests')}</em>`:''}<b>${escHtml(y.n)}</b>${daName(y)}<small>${upFirst(musAnd(y.m1))}, ${eqName(y).toLowerCase()}</small>${o?`<small>${L(`Er også valgt ${dayLabel(mk.days[o.d].day).toLowerCase()}`,`Also chosen for ${dayLabel(mk.days[o.d].day)}`)}</small>`:''}</span></button>`;
+}
+function mkSum(){
+  const P=mkProgram();
+  return `<h2>${L('Dit eget program','Your own program')}</h2><p class="muted">${L('Tryk på en dag for at se øvelserne, og tryk på en øvelse for at vælge en anden.','Tap a day to see the exercises, and tap an exercise to choose another.')}</p>
+    <div class="pweek">${P.map((d,i)=>{ const open=progDay===d.day, n=d.exercises.length; let k=0;
+      return `<div class="pday ${colOf(d.day)} ${open?'open':''}"><button type="button" class="phead" data-action="prog-day" data-day="${d.day}" aria-expanded="${open}"><span><small>${dayLabel(d.day)}</small><b>${escHtml(d.title)}</b><small>${d.subtitle?escHtml(d.subtitle)+', ':''}${n} ${n===1?L('øvelse','exercise'):L('øvelser','exercises')}</small></span><span class="pmap">${bodySvg(dayMuscles(d),2)}</span></button>
+      ${open?`<div class="dayp">${mk.s.map((s,j)=>{ if (s.d!==i) return ''; const e=s.pick?d.exercises[k++]:null, q=MKQ[findLib(s.x).p];
+        return `<button type="button" data-action="mk-fix" data-v="${j}">${e?`<span>${escHtml(e.name)}<small>${e.sets} × ${isTimed(e.name)?`${goalOf(e)} ${SEK()}`:`${e.target} reps`}</small></span>`:`<span>${L('Sprunget over','Skipped')}<small>${upFirst(q?L(q[0],q[1]):musAnd(findLib(s.x).m1))}</small></span>`}<span class="k">${e?L('Skift','Change'):L('Vælg','Choose')}</span></button>`; }).join('')}</div>`:''}</div>`; }).join('')}</div>
+    <div class="answer mkuse"><button type="button" class="go" data-action="mk-use">${L('Brug dette program','Use this program')}</button>${STATE.program.length?`<p>${L('Din log og dine PR\'er bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and PRs stay. Your current program is saved so you can switch back.')}</p>`:''}</div>`;
+}
+/* ---------- Spørgsmål, splits og valget mellem færdigt og selv ---------- */
+let qOn=false;   // spørgsmålene er åbnet fra Skift program
+function openQuestions(){ const f=planner(); if (f.days.length<DAYS_MIN) f.days=STATE.program.map(d=>d.day); qOn=true; suPath='guide'; suStep=0; planPick=null; mkView=null; ['goal','min','exp','eq'].forEach(k=>suSeen[k]=true); currentTab='Program'; progView='mine'; progDay=null; render(); scrollTo(0,0); }
+function closeQuestions(){ qOn=false; mkView=null; suPath=null; suStep=0; progDay=null; render(); scrollTo(0,0); }
+function setupBack(){
+  if (!suPath) return false;
+  if (suStep) suGo(suStep-1); else if (qOn) closeQuestions(); else { suPath=null; suGo(0); }
+  return true;
+}
+const splitDays = p => p.d.length;
+/* Splits efter svarene: det bedste først, så dem med samme antal dage, så resten */
+function suSplits(f){
+  const rec=recommendId(f), P=PRESETS.filter(p=>possible(p.id,f)), n=Math.min(6,Math.max(2,f.days.length)), best=P.filter(p=>p.id===rec), same=P.filter(p=>p.id!==rec&&splitDays(p)===n), rest=P.filter(p=>p.id!==rec&&splitDays(p)!==n);
+  const row=p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="su-pick" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${L(...p.n)}</b><small>${L(...p.s)}</small></span></button>`;
+  const part=(h,A)=>A.length?`${h?`<h3>${h}</h3>`:''}<div class="splits">${A.map(row).join('')}</div>`:'';
+  return part('',best)+part(L(`Andre splits med ${n} dage`,`Other splits with ${n} days`),same)+part(L('Med et andet antal dage','With another number of days'),rest);
+}
+function suAnswers(f){
+  const O=planOpts(), now=k=>(O[k].find(o=>String(o[0])===String(f[k]))||[])[1]||'';
+  return (suPath==='guide'?[now('goal'),L(`${f.days.length} dage`,`${f.days.length} days`),now('min'),now('eq')]:[now('eq'),L(`${f.days.length} dage`,`${f.days.length} days`)]).map((x,i)=>i?x.charAt(0).toLowerCase()+x.slice(1):x).join(', ');
+}
+function suWays(plan){
+  const id=plan.pre.id, on=mkAny()&&mk.t===JSON.stringify([planner(),calLv(planner()),id]);
+  return `<div class="mkways"><button type="button" data-action="use-plan"><b>${L('Brug det færdige program','Use the ready-made program')}</b><small>${L('Med de øvelser, du ser herunder.','With the exercises you see below.')}</small></button>
+    ${mkCan(id)?`<button type="button" data-action="mk-start" data-v="${id}"><b>${on?L('Fortsæt med at vælge selv','Keep choosing yourself'):L('Vælg selv øvelserne','Choose the exercises yourself')}</b><small>${L('Du får forslag til én øvelse ad gangen.','You get suggestions for one exercise at a time.')}</small></button>`:''}</div>`;
+}
+function renderSetup(){
+  if (setupShown==='wait'){
+    const s=Profiles.fetchState(), bad=['offline','error','signin'].includes(s);
+    return `<main class="su su-ask su-wait"><div role="status"><h2>${bad?L('Din log kunne ikke hentes','Could not get your log'):L('Henter dit program og din log','Getting your program and log')}</h2><p>${s==='signin'?L('Log ind igen for at hente den.','Log in again to get it.'):bad?L('Tjek din forbindelse, og prøv igen. Der er ikke slettet noget.','Check your connection and try again. Nothing has been deleted.'):L('Det tager normalt få sekunder.','This usually takes a few seconds.')}</p></div>
+      ${bad&&s!=='signin'?`<button type="button" class="go" data-app="sync">${L('Prøv igen','Try again')}</button>`:''}<button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
+  }
+  if (mkView) return `<div class="wrap"><main class="su page">${mkPage()}</main></div>`;
+  const f=planner(), O=planOpts();
+  if (!suPath) return `<main class="su su-ask"><h2>${L('Hvilket program vil du have?','Which program do you want?')}</h2><p>${L('Du kan altid skifte det senere under Program.','You can always change it later under Program.')}</p>
+    ${suList([suBtn('su-path',L('Find et til mig','Find one for me'),null,'data-v="guide"',L('Svar på seks korte spørgsmål, og se de splits, der passer','Answer six short questions and see the splits that fit')),
+      suBtn('su-path',L('Vælg et kendt split','Pick a known split'),null,'data-v="known"',L('Fx Full body, Upper / Lower eller Push / Pull / Legs','Such as Full body, Upper / Lower or Push / Pull / Legs')),
+      suBtn('add-day',L('Lav mit eget','Make my own'),null,'',L('Vælg selv dage og øvelser','Choose the days and exercises yourself'))])}
+    ${mkMore()}<button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
+  const steps=SU_STEPS[suPath], k=steps[suStep], asks=steps.filter(x=>O[x]||x==='days'), at=asks.indexOf(k)+1;
+  const top=`<div class="sutop"><button type="button" class="pback" data-action="su-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${L('Tilbage','Back')}</button>${qOn&&suStep?`<button type="button" class="pback" data-action="su-close">${L('Luk','Close')}</button>`:''}</div>`;
+  if (k==='list') return `<div class="wrap"><main class="su page">${top}<h2>${L('Vælg et split','Choose a split')}</h2><p class="muted">${suAnswers(f)}.</p>${suSplits(f)}</main></div>`;
+  if (k==='plan'){
+    const plan=buildPlan(suPlan(f),f), why=reasons(f,plan,recommendId(f));
+    return `<div class="wrap"><main class="su page">${top}<h2>${L(...plan.pre.n)}</h2><p class="muted">${L(...plan.pre.s)}</p>${suWays(plan)}${STATE.program.length?`<p class="muted mknote">${L('Din log og dine PR\'er bliver. Dit nuværende program gemmes, så du kan skifte tilbage.','Your log and PRs stay. Your current program is saved so you can switch back.')}</p>`:''}${calOpts(plan,f)}
+      <h3>${L('Det færdige program','The ready-made program')}</h3><p class="muted">${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>${dayRows(plan.program,false)}
+      <details class="wp"><summary><b>${L('Hvorfor dette program?','Why this program?')}</b></summary><ul class="why-list">${why.list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul></details>
+      <details class="wp"><summary><b>${L('Sæt pr. muskel om ugen','Sets per muscle per week')}</b></summary><section>${volumeHtml(why.v)}</section></details></main></div>`;
+  }
+  const Q={goal:L('Hvad vil du helst opnå?','What do you want most?'),days:L('Hvilke dage kan du træne?','Which days can you train?'),min:L('Hvor lang tid har du pr. gang?','How long is each session?'),exp:L('Hvor længe har du styrketrænet?','How long have you done strength training?'),eq:L('Hvad har du at træne med?','What do you have to train with?'),avoid:L('Er der noget, du vil undgå?','Anything you want to avoid?')}[k];
+  const on=v=>!!suSeen[k]&&String(f[k])===String(v); let body;
+  if (k==='days') body=suList(ALL_WEEKDAYS.map(d=>suBtn('plan-day',dayLabel(d),f.days.includes(d),`data-v="${d}"`)))+suNext(f.days.length<DAYS_MIN?L('Vælg mindst to dage','Choose at least two days'):L(`Videre med ${f.days.length} dage`,`Continue with ${f.days.length} days`),f.days.length<DAYS_MIN);
+  else if (k==='avoid') body=suList(O.avoid.map(([v,l])=>suBtn('plan-avoid',l,f.avoid.includes(v),`data-v="${v}"`)))+suNext(f.avoid.length?L('Vis splits','Show splits'):L('Nej, vis splits','No, show splits'));
+  else { body=suList(O[k].map(([v,l])=>suBtn('su-set',l,on(v),`data-k="${k}" data-v="${v}"`)));
+    if (k==='eq'&&suSeen.eq&&f.eq!=='gym') body+=`<div class="su-list su-more">${suBtn('plan-bar',barText(),f.bar)}</div>`+suNext(L('Videre','Continue')); }
+  const skip=qOn&&!suStep&&f.days.length>=DAYS_MIN?`<button type="button" class="link-btn" data-action="su-last">${L('Brug mine svar fra sidst','Use my answers from last time')}</button>`:'';
+  return `<main class="su su-ask">${top}<p class="su-at">${L(`Spørgsmål ${at} af ${asks.length}`,`Question ${at} of ${asks.length}`)}</p><div class="su-bar" aria-hidden="true"><i style="width:${at/asks.length*100}%"></i></div><h2>${Q}</h2>${body}${skip}</main>`;
+}
+const mkMore = () => mkAny()?`<button type="button" class="btn-secondary mkgo" data-action="mk-open">${L('Fortsæt dit nye program','Continue your new program')}</button>`:'';
+function handleMkClick(e){
+  const b=e.target.closest('[data-action^="mk-"]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
+  if (a==='mk-start') mkStart(v);
+  else if (a==='mk-open') mkOpen();
+  else if (a==='mk-back') mkBack();
+  else if (a==='mk-pick'){ const x=findLib(b.dataset.name); if (mkTaken(x)) return true; mkSet(mk.at,x.n); if (sheet.open) sheet.close(); mkNext(); }
+  else if (a==='mk-skip'){ const s=mk.s[mk.at]; if (!mkDay(mk.at).length&&!mk.s.some((o,j)=>j>mk.at&&o.d===s.d&&o.pick===undefined)) toast(L('Vælg mindst én øvelse til dagen.','Choose at least one exercise for the day.')); else { mkSet(mk.at,false); mkNext(); } }
+  else if (a==='mk-all'){ const g=GROUPS.find(g=>g[1].includes(findLib(mk.s[mk.at].x).m1[0])); libFilter={q:'',g:g?g[0]:'',eq:''}; sheetMode='mk'; openSheet(L('Vælg øvelse','Choose exercise'),`<div id="lib-controls">${pickControls()}</div><div class="lib" id="lib-grid">${libGrid('mk-pick')}</div>`); }
+  else if (a==='mk-rest'){ mk.s.forEach((s,i)=>{ if (s.pick===undefined){ const y=mkBest(i)[0]; mkSet(i,y?y.n:false); } }); mkView='sum'; mkSave(); mkShow(); }
+  else if (a==='mk-fix'){ mk.at=Number(v); mkFix=true; mkView='ask'; mkShow(); }
+  else if (a==='mk-use'){ const P=mkProgram().filter(d=>d.exercises.length); mk=null; mkView=null; mkSave(); archiveProgram(); STATE.program=P; if (!restOff()) STATE.settings.restMode='auto'; P.forEach(d=>d.exercises.forEach(en=>noteBig(findLib(en.name),en.name))); afterSwitch(L('Dit nye program er klar.','Your new program is ready.')); }
+  return true;
+}
+function oldPrograms(){ const old=STATE.savedPrograms||[]; return old.length?`<details class="wp"><summary><b>${L('Tidligere programmer','Earlier programs')}</b></summary><div class="choice olds">${old.map((p,i)=>`<div><button type="button" data-action="restore-program" data-idx="${i}"><b>${escHtml(p.name)}</b><small>${L('Gemt','Saved')} ${shortDate(p.date)}. ${L('Tryk for at skifte tilbage.','Tap to switch back.')}</small></button><button type="button" class="link-btn" data-action="prog-del" data-idx="${i}" aria-label="${L('Slet','Delete')} ${escAttr(p.name)}">${L('Slet','Delete')}</button></div>`).join('')}</div></details>`:''; }
 let fix=null;
 function openFix(date){
   const G=new Map(); STATE.log.filter(e=>e.date===date).forEach(e=>{ const k=[e.w,e.day,e.ex].join('|'); if (!G.has(k)) G.set(k,{ex:e.ex,rows:[]}); G.get(k).rows.push({e,k:fmtLoad(e.k),r:fmtLoad(e.r)}); });
@@ -4017,7 +4123,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='39';
+const APPV='40';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4252,7 +4358,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 39</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 40</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -4351,7 +4457,7 @@ function renderMain(){
 function render(){
   Native.keepOn(!PAGES.includes(currentTab) && (d=>STATE.log.some(e=>e.date===d))(sessionDate()));
   const app = document.getElementById('app');
-  setupShown = setupMode();
+  setupShown = setupMode()||(qOn&&'ask');
   if (setupShown){ app.innerHTML = renderSetup(); return; }
   suPath = null;
   app.innerHTML = `<div class="wrap">${Profiles.banner()}${renderHeader()}<main>${renderMain()}</main></div>${renderDock()}`; fitTabs(); applyKept(); trackReady();
@@ -4478,7 +4584,7 @@ function handleClick(e){
   if (handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
-  if (tabBtn){ progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
+  if (tabBtn){ mkView=null; progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
   const toggleCsvExportBtn = e.target.closest('[data-action="toggle-csv-export"]');
   if (toggleCsvExportBtn){ exportLog(); return; }
   const closeCsvExportBtn = e.target.closest('[data-action="close-csv-export"]');
@@ -4680,7 +4786,7 @@ function init(saved){
   currentTab = saved.tab || defaultTabForToday();
   if (saved.edit){ editingDay = saved.edit.day; editDraft = saved.edit.ex; noteDraft = saved.edit.notes; }
   if (saved.focus) Object.assign(focus, saved.focus);
-  const kept28=loadDraft(); render(); if (kept28) toast(L('Dine rettelser er her endnu. Husk at gemme dagen.','Your changes are still here. Remember to save the day.'));
+  mkLoad(); const kept28=loadDraft(); render(); if (kept28) toast(L('Dine rettelser er her endnu. Husk at gemme dagen.','Your changes are still here. Remember to save the day.'));
   if (saved.vals && document.getElementById('f-kg')){ document.getElementById('f-kg').value = saved.vals[0]; document.getElementById('f-reps').value = saved.vals[1]; paintBar(); }
   document.getElementById('app').addEventListener('click', handleClick);
   document.getElementById('app').addEventListener('input', handleInput);
