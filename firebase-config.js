@@ -7,3 +7,5 @@ window.WM_FIREBASE={
   messagingSenderId:"963448229104",
   appId:"1:963448229104:web:15627d228b8b3c8f4b0635"
 };
+/* Adressen på scriptet, der sender en mail ved nye forslag. Tom = ingen mail. */
+window.WM_MAIL='https://script.google.com/macros/s/AKfycbz1N_zPfJtZ57IBO3EsW_ZlB1x03C-H4IKq5dAtR856zM57VadB9fvzam3cQqq284QejA/exec';
