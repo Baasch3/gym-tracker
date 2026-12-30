@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-CqrEielcLPmNgp8CHO9xInMjScb6tpuh8WFCY9AiZic='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-7Lk17jA0P7/ofhsPvTnw1LcV6HaAwDGpjEy8sMDSYKU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1068,7 +1068,10 @@ dialog.sheet::backdrop{transition:background-color .22s,display .22s allow-discr
 .hchart{--on:var(--ink);--onr:22,25,29;margin:18px 0 8px}.hchart .sh{pointer-events:none}.chart-wrap{--chart-1:var(--ink);--chart-2:var(--ink)}
 :root[data-theme="dark"] .hchart{--onr:255,255,255}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hchart{--onr:255,255,255}}
 
-.fb-count{margin:.35rem 0 0;font-size:0.875rem;color:var(--ink-soft);text-align:right}</style></head><body>
+.fb-count{margin:.35rem 0 0;font-size:0.875rem;color:var(--ink-soft);text-align:right}
+/* Øvelser med hjælp fra maskinen logger kun reps (version 36) */
+.step[hidden]{display:none}
+</style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
 <script src="img.js"></script>
@@ -1360,9 +1363,9 @@ function bodyweightAt(week){
   if (!bw.length) return 0;
   return (bw.filter(e=>e.week<=week).pop() || bw[0]).kg;
 }
-function loadOf(e){ return e.k + (kindOf(e.ex)==='bw' ? bodyweightAt(e.w) : 0); }
+function loadOf(e){ return e.k + bodyOf(e.ex,e.w); }
 function num(v){ const s=String(v).trim().replace(',','.'); return /^-?(\d+\.?\d*|\.\d+)\s*[a-zæøå]*\.?$/i.test(s)&&!/^-?[\d.]+e/i.test(s)?parseFloat(s):NaN; }
-function kgText(name,k){ return kindOf(name)==='bw' ? (k ? `+${fmtLoad(k)} kg` : t('bwShort')) : `${fmtLoad(k)} kg`; }
+function kgText(name,k){ return helped(name) ? L('med hjælp','with help') : carried(name) ? (k?`${fmtLoad(k)} kg`:L('vælg vægt','choose weight')) : kindOf(name)==='bw' ? (k ? `+${fmtLoad(k)} kg` : t('bwShort')) : `${fmtLoad(k)} kg`; }
 function fmtLoad(k){ const s=String(Math.round(k*100)/100); return lang()==='en' ? s : s.replace('.', ','); }
 function setText(e){ if (e.u==='s') return `${fmtLoad(e.r)} ${SEK()}${e.k?` × ${kgText(e.ex,e.k)}`:''}`; return `${fmtLoad(e.r)} × ${kgText(e.ex,e.k)}`; }
 
@@ -1491,7 +1494,7 @@ const isDeload = () => STATE.settings.deloadWeek===STATE.currentWeek;
    Håndvægte: 1 kg op til 10 kg, derefter 2 kg. Stang: 2,5 kg. Kettlebell: 4 kg. Kabel og maskine er forskellige fra sted til sted:
    springet læres af de vægte, man har logget, eller vælges under Indstil øvelse (STATE.steps = {øvelse: kg}). */
 function gear(name){
-  const k=kindOf(name), x=findLib(name); if (k==='bw'||k==='bar') return k;
+  const k=kindOf(name), x=findLib(name); if (carried(name)) return 'db'; if (k==='bw'||k==='bar') return k;
   if (x) return x.eq==='cable'||x.eq==='bw'?'machine':x.eq;
   const n=String(name||'').toLowerCase();
   return /dumbb|håndvægt|\bdb\b|goblet|arnold/.test(n)?'db':/kettlebell|\bkb\b/.test(n)?'kb':/barbell|stang\b|\bez\b/.test(n)&&!/maskin|machine|kabel|cable/.test(n)?'bar':'machine';
@@ -1542,7 +1545,7 @@ function stepSetting(ex){
 }
 /* ---------- Øvelser på tid (version 19) ----------
    Planke og lignende logges i sekunder: samme felt r, men sættet har u:'s'. Gamle sæt uden u er reps og bliver stående som reps. */
-const isTimed = n => { n=String(n||'').toLowerCase(); return /plank|wall ?sit|dead ?hang|hollow hold|l-?sit\b/.test(n) && !/plank (row|jack|up|tap)/.test(n); };
+const isTimed = n => { n=String(n||'').toLowerCase(); return /farmer'?s? ?(walk|carry)|plank|wall ?sit|dead ?hang|hollow hold|l-?sit\b/.test(n) && !/plank (row|jack|up|tap)/.test(n); };
 const secTarget = v => v>=15 ? v : 30;                       // et gammelt mål på fx 12 reps bliver til 30 sekunder
 /* Det samme mål i alle sæt: lidt mere end det svageste sæt, og aldrig mindre i alt end sidst */
 const evenAim=(last,by)=>{ const r=last.map(e=>e.r); return Math.max(Math.min(...r)+by,Math.ceil(r.reduce((a,b)=>a+b,0)/r.length/by)*by); };
@@ -1554,7 +1557,7 @@ const goalLabel = ex => ex.st ? stGoal(isDeload()?Math.max(1,Math.round(stNow(ex
 const sameUnit = E => { const s=E.filter(e=>e.u==='s'); return s.length?s:E; };
 function timedSuggestion(name,target,day){
   const S=sessionsOf(name,day).filter(x=>x.sets.some(e=>e.u==='s')), x=S[S.length-1], aim=secTarget(target);
-  if (!x) return {weight:null,trend:'new',status:'new',detail:L('Hold, så længe du kan med god form.','Hold as long as you can with good form.'),last:[],goal:[]};
+  if (!x) return {weight:null,trend:'new',status:'new',detail:carried(name)?L('Vælg en vægt, du kan gå med i cirka 30 sekunder.','Pick a weight you can walk with for about 30 seconds.'):L('Hold, så længe du kan med god form.','Hold as long as you can with good form.'),last:[],goal:[]};
   const last=x.sets.filter(e=>e.u==='s'), min=Math.min(...last.map(e=>e.r)), planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
   const g=Array.from({length:Math.max(planned,last.length)},(_,i)=>(last[i]||last[last.length-1]).r), base={last,kg:x.kg,weight:x.kg,trend:'flat',next:x.kg};
   if (min>=Math.max(60,aim+15)) return {...base,status:'time',goal:g.map(()=>min),detail:L('Du holder længe nu. Læg lidt vægt på, eller vælg en sværere øvelse.','You hold it for long now. Add a little weight or choose a harder exercise.')};
@@ -1579,18 +1582,19 @@ function rawSuggestion(name, target, day){
   const S=sessionsOf(name,day), top=target+STATE.settings.rangeWidth, bw=kindOf(name)==='bw';
   if (!S.length) return {weight:null, trend:'new', status:'new', detail:bw?L('Ingen historik endnu. Stop hvert sæt, når du kunne tage 2 reps mere.','No history yet. End each set when you could do 2 more reps.'):L('Ingen historik endnu. Vælg en vægt, hvor du kunne tage 2 reps mere.','No history yet. Pick a weight where you could do 2 more reps.'), last:[], goal:[]};
   const x=S[S.length-1], kg=x.kg, last=x.sets, planned=((STATE.program.find(d=>d.day===day)||{exercises:[]}).exercises.find(e=>e.name===name)||{}).sets||3;
-  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, nx=loose?nextStep(name)||calNext(name):'', upText=nx?L(`Skift til ${nx}`,`Move on to ${nx}`):loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
+  const base={last, kg, goal:[]}, plus=nextLoad(name,kg,1), step=plus-kg, guess=gear(name)==='machine'&&stackStep(name).from==='guess', loose=bw&&!(kg>0)&&extraOf(name)===null, nx=loose?nextStep(name)||calNext(name):'', upText=helped(name)?L('Vælg mindre hjælp','Use less help'):nx?L(`Skift til ${nx}`,`Move on to ${nx}`):loose?L('Læg lidt ekstra vægt på','Add a little extra weight'):guess?L('Op til næste vægt på maskinen','Up to the next weight on the machine'):L(`Op til ${kgText(name,plus)}`,`Up to ${kgText(name,plus)}`), rir=(last[last.length-1]||{}).rir;
   const out=(weight,trend,status,detail,goal)=>({...base,weight,trend,status,detail,goal:goal||[],next:plus});
   const days=x.date?(Date.now()-new Date(x.date+'T12:00').getTime())/DAYMS:0;
   if (kg>0 && (STATE.currentWeek-x.w>=3 || days>=21)) return out(lower(name,kg,.9),'down','back',L('Du har haft en pause fra øvelsen. Start 10 % lettere, så er du hurtigt tilbage.','You have had a break from this. Start 10% lighter and you will be back soon.'));
   if (x.t && Math.abs(x.t-target)>=2 && kg>0){  // nyt rep-mål: regn vægten om
-    const best=Math.max(...last.map(e=>e1rm(e.r,loadOf(e)))), body=bw?bodyweightAt(STATE.currentWeek):0;
+    const best=Math.max(...last.map(e=>e1rm(e.r,loadOf(e)))), body=bodyOf(name,STATE.currentWeek);
     const w=Math.max(0,roundLoad(name,best/(1+(target+2)/30)-body)); return out(target>x.t?Math.min(w,kg):w,'flat','convert',L('Dit rep-mål er ændret, så vægten er regnet om.','Your rep goal changed, so the weight is recalculated.'));
   }
   const even=last.every(e=>e.k===kg), enough=last.length>=Math.min(2,planned);
   const big=!bw && kg>0 && step/kg>.1;   // et stort hop i procent kræver flere reps først
   const need=top+(big?2:0);
   const same=Math.min(need,Math.max(target,evenAim(last,1))), goalUp=()=>Array(20).fill(x.min<target?target:same);
+  if (enough && even && x.min>=need && helped(name)) return out(0,'up','step',L(`Du tog mindst ${need} reps i alle sæt. Vælg mindre hjælp på maskinen, eller prøv ${nx}.`,`You got at least ${need} reps on every set. Use less help on the machine, or try ${nx}.`),[]);
   if (enough && even && x.min>=need && nx) return out(kg,'flat','step',L(`Du tog mindst ${need} reps i alle sæt. Du er klar til ${nx}. Tryk på Tilpas og Byt øvelse.`,`You got at least ${need} reps on every set. You are ready for ${nx}. Tap Adjust, then Swap exercise.`),goalUp());
   if (enough && even && x.min>=need && loose) return {...out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt. Tag den mindste ekstra vægt, du har.`,`Go up! You got at least ${need} reps on every set. Use the smallest extra weight you have.`),[]),small:true};
   if (enough && even && x.min>=need) return out(plus,'up','up',L(`Op i vægt! Du tog mindst ${need} reps i alle sæt.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`,`Go up! You got at least ${need} reps on every set.${guess?L(' Tag den næste vægt på maskinen.',' Use the next weight on the machine.'):''}`),[]);
@@ -1767,7 +1771,7 @@ Back extension|hyperextensions|backext|bw|lb,gl|ha|1|hyperextension,rygstræk
 Superman|supermans|backext|bw|lb|gl|1|
 Squat|barbell-squat|squat|bar|qu,gl|ha,lb|1|back squat,squats,barbell squat
 Front squat|front-squat-with-barbell|squat|bar|qu|gl,ab|2|
-Dumbbell squat|squats-using-dumbbells|squat|db|qu,gl|ha|1|goblet squat
+Dumbbell squat|squats-using-dumbbells|squat|db|qu,gl|ha|1|
 Bodyweight squat|bodyweight-squat|squat|bw|qu,gl||1|air squat
 Smith machine squat|smith-machine-squats|squat|machine|qu,gl|ha|1|
 Hack squat|hack-squat-machine|squat|machine|qu|gl|1|
@@ -1850,6 +1854,40 @@ const NYE=[
 const daName = x => x&&x.da&&lang()==='da' ? `<small class="daname">${x.da}</small>` : '';
 const cueOf = x => L(...(x.cue||CUE[x.p]));
 const nextStep = name => (findLib(name)||{}).next||'';
+/* ---------- 26 øvelser med udstyr (version 36) ----------
+   Samme felter som NYE. help = maskinen hjælper: der logges kun reps, og vægten på maskinen er hjælp, ikke belastning.
+   Navnet er nøglen i loggen og må ikke ændres. Tegningerne ligger i web/billeder3.js. */
+const OEV36=[
+{"n": "Smith machine incline press", "img": "smith-machine-incline-press", "p": "ipress", "eq": "machine", "m1": ["ch", "sh"], "m2": ["tr"], "lv": 1, "al": ["skrå bænkpres i smith-maskine", "smith incline", "incline smith press", "smith machine incline bench press"], "da": "Skrå bænkpres i Smith-maskine", "cue": ["Sæt bænken skråt, så stangen rammer det øverste af brystet. Sænk roligt, og pres op.", "Set the bench at an incline so the bar meets your upper chest. Lower slowly and press up."]},
+{"n": "Cable lateral raise", "img": "cable-lateral-raise", "p": "lraise", "eq": "cable", "m1": ["sh"], "m2": [], "lv": 1, "al": ["sidehævning i kabel", "cable lateral raises", "cable side raise"], "da": "Sidehævning i kabel", "cue": ["Stå med siden til en lav trisse, og hold grebet i hånden længst væk. Løft armen ud til skulderhøjde, og sænk langsomt.", "Stand side-on to a low pulley and hold the handle in the far hand. Raise your arm out to shoulder height and lower slowly."]},
+{"n": "Machine lateral raise", "img": "machine-lateral-raise", "p": "lraise", "eq": "machine", "m1": ["sh"], "m2": [], "lv": 1, "al": ["sidehævning i maskine", "lateral raise machine", "machine lateral raises"], "da": "Sidehævning i maskine", "cue": ["Pres puderne ud og op med overarmene til skulderhøjde. Lad hænderne være afslappede.", "Push the pads out and up with your upper arms to shoulder height. Keep your hands relaxed."]},
+{"n": "Reverse pec deck", "img": "reverse-pec-deck", "p": "rear", "eq": "machine", "m1": ["rd"], "m2": ["bk"], "lv": 1, "al": ["baglæns brystmaskine, til bagskulder", "reverse pec deck fly", "reverse butterfly", "rear delt machine"], "da": "Baglæns brystmaskine, til bagskulder", "cue": ["Sid med brystet mod puden. Før armene ud til siden med næsten strakte arme, og stop på linje med skuldrene.", "Sit with your chest against the pad. Move your arms out to the sides, almost straight, and stop in line with your shoulders."]},
+{"n": "Chest supported row", "img": "chest-supported-row", "p": "row", "eq": "db", "m1": ["bk"], "m2": ["bi", "rd"], "lv": 1, "al": ["roning med brystet mod skrå bænk", "chest supported dumbbell row", "incline dumbbell row", "seal row"], "da": "Roning med brystet mod skrå bænk", "cue": ["Læg brystet mod en skrå bænk, og lad armene hænge. Træk albuerne op bag dig uden at løfte brystet.", "Lie with your chest on an incline bench and let your arms hang. Pull your elbows up behind you without lifting your chest."]},
+{"n": "Machine row", "img": "machine-row", "p": "row", "eq": "machine", "m1": ["bk"], "m2": ["bi", "rd"], "lv": 1, "al": ["siddende roning i maskine", "seated machine row", "row machine", "romaskine"], "da": "Siddende roning i maskine", "cue": ["Hold brystet mod puden. Træk albuerne tilbage, og klem skulderbladene sammen.", "Keep your chest on the pad. Pull your elbows back and squeeze your shoulder blades together."]},
+{"n": "Assisted pull ups", "img": "assisted-pull-ups", "p": "vpull", "eq": "machine", "m1": ["bk"], "m2": ["bi"], "lv": 1, "al": ["pull up med hjælp fra maskine", "assisted pull up", "assisted pullups"], "da": "Pull up med hjælp fra maskine", "cue": ["Stå eller sid på knæ på pladen, og træk dig op, til hagen er over stangen. Gør hjælpen mindre, når du bliver stærkere.", "Stand or kneel on the pad and pull until your chin is over the bar. Use less help as you get stronger."], "help": 1, "next": "Pull ups"},
+{"n": "Goblet squat", "img": "goblet-squat", "p": "squat", "eq": "db", "m1": ["qu", "gl"], "m2": ["ha"], "lv": 1, "al": ["squat med vægten foran brystet", "goblet squats"], "da": "Squat med vægten foran brystet", "cue": ["Hold håndvægten eller kettlebellen tæt ind til brystet. Gå ned mellem knæene med rank ryg.", "Hold the dumbbell or kettlebell close to your chest. Sit down between your knees with an upright back."]},
+{"n": "Sumo deadlift", "img": "sumo-deadlift", "p": "hinge", "eq": "bar", "m1": ["gl", "ha", "ad"], "m2": ["lb", "qu"], "lv": 2, "al": ["dødløft med bred benstilling", "sumo dødløft", "sumo dead lift", "sumo deadlifts"], "da": "Dødløft med bred benstilling", "cue": ["Stå bredt med tæerne udad og hænderne mellem benene. Pres knæene ud, og løft med rank ryg.", "Stand wide with your toes out and your hands between your legs. Push your knees out and lift with a straight back."]},
+{"n": "Trap bar deadlift", "img": "trap-bar-deadlift", "p": "hinge", "eq": "bar", "m1": ["qu", "gl", "ha"], "m2": ["lb", "tp"], "lv": 1, "al": ["dødløft med sekskantet stang", "hex bar deadlift", "trap bar dødløft"], "da": "Dødløft med sekskantet stang", "cue": ["Stå midt i stangen, og tag fat i håndtagene. Pres gulvet væk, og rejs dig med rank ryg.", "Stand in the middle of the bar and grab the handles. Push the floor away and stand up with a straight back."]},
+{"n": "Kettlebell swing", "img": "kettlebell-swing", "p": "hinge", "eq": "kb", "m1": ["gl", "ha"], "m2": ["lb"], "lv": 2, "al": ["sving med kettlebell", "kettlebell swings", "kb swing"], "da": "Sving med kettlebell", "cue": ["Skyd hoften tilbage, så kuglen svinger mellem benene. Stræk hoften hurtigt, og lad kuglen svinge op til brysthøjde.", "Push your hips back so the bell swings between your legs. Snap your hips straight and let the bell swing up to chest height."]},
+{"n": "Leg press calf raise", "img": "leg-press-calf-raise", "p": "calf", "eq": "machine", "m1": ["ca"], "m2": [], "lv": 1, "al": ["tåhævning i benpres", "calf press", "leg press calf raises", "calf raise in leg press"], "da": "Tåhævning i benpres", "cue": ["Sæt kun forfoden på pladen, og hold benene næsten strakte. Pres med tæerne, og sænk hælen helt.", "Place only the balls of your feet on the plate and keep your legs almost straight. Press with your toes and lower your heels fully."]},
+{"n": "Overhead cable triceps extension", "img": "overhead-cable-triceps-extension", "p": "tri", "eq": "cable", "m1": ["tr"], "m2": [], "lv": 1, "al": ["triceps over hovedet i kabel", "cable overhead extension", "overhead cable extension", "overhead rope extension"], "da": "Triceps over hovedet i kabel", "cue": ["Stå med ryggen til trissen og rebet bag hovedet. Hold overarmene stille, og stræk armene.", "Face away from the pulley with the rope behind your head. Keep your upper arms still and straighten your arms."]},
+{"n": "Rope hammer curl", "img": "rope-hammer-curl", "p": "curl", "eq": "cable", "m1": ["bi", "fa"], "m2": [], "lv": 1, "al": ["hammer curl med reb", "cable hammer curl", "rope hammer curls"], "da": "Hammer curl med reb", "cue": ["Hold rebet med tommelfingrene opad og albuerne ind til kroppen. Træk op, og sænk langsomt.", "Hold the rope with your thumbs up and your elbows at your sides. Curl up and lower slowly."]},
+{"n": "Barbell preacher curl", "img": "barbell-preacher-curl", "p": "curl", "eq": "bar", "m1": ["bi"], "m2": [], "lv": 1, "al": ["preacher curl med stang", "ez bar preacher curl", "preacher curl barbell"], "da": "Preacher curl med stang", "cue": ["Læg overarmene på puden. Sænk, til armene er næsten strakte, og træk op uden at løfte albuerne.", "Rest your upper arms on the pad. Lower until your arms are almost straight and curl up without lifting your elbows."]},
+{"n": "Ab crunch machine", "img": "ab-crunch-machine", "p": "abs", "eq": "machine", "m1": ["ab"], "m2": [], "lv": 1, "al": ["mavemaskine", "machine crunch", "crunch machine"], "da": "Mavemaskine", "cue": ["Bøj overkroppen ned mod hoften med maven, ikke med armene. Gå langsomt tilbage.", "Curl your upper body towards your hips with your abs, not your arms. Return slowly."]},
+{"n": "Sit ups", "img": "sit-ups", "p": "abs", "eq": "bw", "m1": ["ab"], "m2": [], "lv": 1, "al": ["mavebøjning helt op", "sit up", "situps", "sit-ups"], "da": "Mavebøjning helt op", "cue": ["Lig med bøjede knæ. Rul op, til du sidder, og sænk dig langsomt ned igen.", "Lie with your knees bent. Roll up until you sit and lower yourself slowly."]},
+{"n": "Russian twist", "img": "russian-twist", "p": "abs", "eq": "bw", "m1": ["ob"], "m2": ["ab"], "lv": 1, "al": ["siddende drej fra side til side", "russian twists"], "da": "Siddende drej fra side til side", "cue": ["Sid lidt tilbagelænet med rank ryg. Drej overkroppen fra side til side, gerne med en vægt i hænderne.", "Sit leaning back a little with a straight back. Turn your upper body from side to side, with a weight in your hands if you like."]},
+{"n": "Low cable fly", "img": "low-cable-fly", "p": "fly", "eq": "cable", "m1": ["ch"], "m2": ["sh"], "lv": 1, "al": ["flyes nedefra og op i kabel", "low to high cable fly", "low cable crossover"], "da": "Flyes nedefra og op i kabel", "cue": ["Stil trisserne lavt. Før armene op og sammen foran brystet med let bøjede albuer.", "Set the pulleys low. Bring your arms up and together in front of your chest with slightly bent elbows."]},
+{"n": "Assisted dips", "img": "assisted-dips", "p": "hpress", "eq": "machine", "m1": ["ch", "tr"], "m2": ["sh"], "lv": 1, "al": ["dips med hjælp fra maskine", "assisted dip"], "da": "Dips med hjælp fra maskine", "cue": ["Stå eller sid på knæ på pladen. Sænk dig, til albuerne er bøjet 90 grader, og pres op. Gør hjælpen mindre, når du bliver stærkere.", "Stand or kneel on the pad. Lower until your elbows are bent 90 degrees and press up. Use less help as you get stronger."], "help": 1, "next": "Dips"},
+{"n": "Neutral grip pull ups", "img": "neutral-grip-pull-ups", "p": "vpull", "eq": "bw", "m1": ["bk"], "m2": ["bi"], "lv": 2, "al": ["pull up med håndflader mod hinanden", "neutral grip pull up", "parallel grip pull ups"], "da": "Pull up med håndflader mod hinanden", "cue": ["Hold håndfladerne mod hinanden, og træk brystet op mod hænderne. Sænk dig helt ned.", "Keep your palms facing each other and pull your chest towards your hands. Lower yourself all the way down."], "bar": 1},
+{"n": "Rack pull", "img": "rack-pull", "p": "hinge", "eq": "bar", "m1": ["lb", "bk", "gl"], "m2": ["ha", "tp"], "lv": 2, "al": ["dødløft fra knæhøjde", "rack pulls"], "da": "Dødløft fra knæhøjde", "cue": ["Lad stangen hvile i stativet ved knæene. Rejs dig med rank ryg, og sæt stangen roligt ned igen.", "Rest the bar in the rack at knee height. Stand up with a straight back and set the bar down gently."]},
+{"n": "Reverse curl", "img": "reverse-curl", "p": "curl", "eq": "db", "m1": ["fa", "bi"], "m2": [], "lv": 1, "al": ["curl med håndryggen opad", "reverse curls", "reverse grip curl"], "da": "Curl med håndryggen opad", "cue": ["Hold håndryggen opad hele vejen. Løft uden at svinge, og sænk langsomt.", "Keep the backs of your hands facing up throughout. Lift without swinging and lower slowly."]},
+{"n": "Wrist curl", "img": "wrist-curl", "p": "curl", "eq": "db", "m1": ["fa"], "m2": [], "lv": 1, "al": ["håndledscurl", "wrist curls"], "da": "Håndledscurl", "cue": ["Læg underarmene på lårene med håndfladerne opad. Bøj kun håndleddet op, og sænk langsomt.", "Rest your forearms on your thighs with your palms up. Bend only your wrists up and lower slowly."]},
+{"n": "Farmer's walk", "img": "farmers-walk", "p": "shrug", "eq": "db", "m1": ["fa", "tp"], "m2": ["ab"], "lv": 1, "al": ["gå med tunge vægte", "farmers walk", "farmer walk", "farmers carry", "farmer's carry"], "da": "Gå med tunge vægte", "cue": ["Gå med rank ryg og korte skridt. Skriv vægten i den ene hånd og tiden i sekunder.", "Walk tall with short steps. Enter the weight in one hand and the time in seconds."]},
+{"n": "Cable woodchop", "img": "cable-woodchop", "p": "abs", "eq": "cable", "m1": ["ob"], "m2": ["ab"], "lv": 1, "al": ["skråt træk på tværs i kabel", "woodchop", "wood chop", "woodchopper", "cable wood chop"], "da": "Skråt træk på tværs i kabel", "cue": ["Stå med siden til en høj trisse. Træk grebet skråt ned over kroppen, og drej i overkroppen med næsten strakte arme.", "Stand side-on to a high pulley. Pull the handle diagonally down across your body and turn your torso with almost straight arms."]}
+]; LIB.push(...OEV36);
+const helped = n => !!(findLib(n)||{}).help;                       // Assisted pull ups og Assisted dips
+const carried = n => /farmer'?s? ?(walk|carry)/i.test(n||'');      // vægt og sekunder, ikke ekstra vægt på kroppen
+const bodyOf = (n,w) => kindOf(n)==='bw'&&!helped(n)&&!carried(n)?bodyweightAt(w):0;
 const libIndex = new Map(); LIB.forEach(x=>[x.n,...x.al].forEach(k=>libIndex.set(k.toLowerCase(),x)));
 function findLib(name){ return libIndex.get(String(name||'').trim().toLowerCase()) || null; }
 const EQ = { bar:['Stang','Barbell'], db:['Håndvægte','Dumbbells'], cable:['Kabel','Cable'], machine:['Maskine','Machine'], bw:['Kropsvægt','Bodyweight'], kb:['Kettlebell','Kettlebell'] };
@@ -1893,7 +1931,7 @@ function picHtml(x, cls=''){
   return `<span class="pic ${cls}">${x.img ? `<img loading="lazy" src="${pic(x)}" alt="" width="640" height="320">` : bodySvg(x,2)}</span>`;
 }
 function pic(x){ return (window.IMG||{})[x.img] || ""; }
-function libKind(x){ return x.eq==='bw' ? 'bw' : (x.eq==='bar' && ['hpress','ipress','vpress','squat','lunge','hinge','row','thrust','shrug'].includes(x.p)) ? 'bar' : 'load'; }
+function libKind(x){ return x.eq==='bw'||x.help ? 'bw' : (x.eq==='bar' && ['hpress','ipress','vpress','squat','lunge','hinge','row','thrust','shrug'].includes(x.p)) ? 'bar' : 'load'; }
 /* Samme øvelse beholder det navn, du allerede har logget den under */
 function ownName(x){
   const names=[...STATE.program.flatMap(d=>d.exercises.map(e=>e.name)), ...STATE.log.map(e=>e.ex).reverse()];
@@ -1976,7 +2014,7 @@ function swapScore(x,y){
   let s=both.length*3+(y.p===x.p?4:0)+(y.m1[0]===x.m1[0]?2:0)+y.m2.filter(m=>x.m2.includes(m)).length*.5;
   y.m1.forEach(m=>{ if (!x.m1.includes(m)) s-=x.m2.includes(m)?.5:1.5; });
   if (!both.length) s=helps.length*.5-(y.m1.length-helps.length)*.2;   // kun som nødløsning, når næsten intet andet træner musklen
-  return Math.max(.1, s-(y.lv>1?.4:0)-(y.da&&x.eq!=='bw'?1.5:0)+(y.next===x.n||x.next===y.n||isTimed(x.n)&&isTimed(y.n)&&x.p===y.p?3:0));
+  return Math.max(.1, s-(y.lv>1?.4:0)-(y.da&&y.eq==='bw'&&x.eq!=='bw'?1.5:0)+(y.next===x.n||x.next===y.n||isTimed(x.n)&&isTimed(y.n)&&x.p===y.p?3:0));
 }
 /* Højst seks. Dem, man ikke har udstyr til eller vil undgå, er kun i den fulde liste. Blander udstyr, så der er noget, når maskinen er optaget */
 function swapSimilar(x){
@@ -2083,7 +2121,7 @@ function pickDays(have,k){
   return best;
 }
 const FALL={ squat:['lunge','thrust'], lunge:['squat','thrust'], hinge:['backext','thrust','kneeflex'], kneeflex:['thrust','hinge'], kneeext:['lunge','squat','thrust'], thrust:['hinge'], vpull:['row','pullover'], row:['vpull','rear','pullover'], ipress:['hpress','fly'], hpress:['ipress','fly'], fly:['hpress','ipress'], vpress:['lraise','ipress'], lraise:['rear','vpress'], rear:['row'], pullover:['row'], shrug:[], fraise:['lraise'], curl:[], tri:[], calf:[], abs:[] };
-const NEEDS_BAR=['Pull ups','Chin ups','Inverted row','Dips',...NYE.filter(x=>x.bar).map(x=>x.n)];
+const NEEDS_BAR=['Pull ups','Chin ups','Inverted row','Dips',...[...NYE,...OEV36].filter(x=>x.bar).map(x=>x.n)];
 function allowed(x,f){
   if (f.eq==='home' && !['db','bw'].includes(x.eq)) return false;
   if (f.eq==='bw' && x.eq!=='bw') return false;
@@ -2604,7 +2642,7 @@ const restOff=()=>STATE.settings.restMode==='off';
 function weekGoal(d,ex,sug){
   const n=setTotal(d.day,ex), sec=isTimed(ex.name), u=sec?SEK():'reps', aim=goalOf(ex), G=Array.from({length:n},(_,i)=>sug.goal[i]), all=n>0&&G.every(r=>r>0);
   const reps=ex.st?`${n} × ${aim}`:!all?`${n} × ${aim}`:G.every(r=>r===G[0])?`${n} × ${fmtLoad(G[0])}`:G.map(fmtLoad).join(', ');
-  const kg=sug.weight==null?(kindOf(ex.name)==='bw'?t('bwShort'):L('Vælg vægt','Choose weight')):sug.small?L('Lidt ekstra vægt','A little extra weight'):kgText(ex.name,sug.weight);
+  const kg=sug.weight==null?(kindOf(ex.name)==='bw'?kgText(ex.name,0):L('Vælg vægt','Choose weight')):sug.small?L('Lidt ekstra vægt','A little extra weight'):kgText(ex.name,sug.weight);
   return {kg:upFirst(kg),reps:`${reps} ${u}`};
 }
 
@@ -2798,7 +2836,7 @@ function fitText(sug,name,target){
 
 /* Det stærkeste, man har vist for nylig: det estimerede maks eller en rigtig 1-rep PR fra det seneste halve år */
 function bestNow(name){
-  const P=weeklyE1(name).slice(-3), from=plusDays(todayISO(),-182), body=kindOf(name)==='bw'?bodyweightAt(STATE.currentWeek):0;
+  const P=weeklyE1(name).slice(-3), from=plusDays(todayISO(),-182), body=bodyOf(name,STATE.currentWeek);
   return Math.max(0,...P.map(p=>p.v),...maxesOf(name).filter(m=>m.date>=from).map(m=>m.kg+body));
 }
 
@@ -2934,7 +2972,7 @@ function entryHtml(d){
   const chips=Array.from({length:total},(_,i)=>i+1).map(n=>{ const l=loggedSet(d.day,ex.name,n); return `<button type="button" class="${l?'logged':''} ${n===s?'now':''} ${l&&l===lastSet&&popSet===l?'pop':''}" data-action="focus-set" data-set="${n}">${l?setText(l):n}</button>`; }).join('')+(open?'':`<button type="button" class="add" data-action="extra-set">${t('extraSet')}</button>`);
   const tools=`${cur?`<button type="button" data-action="delete-set" data-set="${s}">${t('deleteSet')}</button>`:''}${!cur&&((ex.more&&ex.more.w===STATE.currentWeek&&ex.more.n>0&&total>Math.max(0,...daySets(d.day,ex.name).map(e=>e.s)))||ex.undone===STATE.currentWeek)?`<button type="button" data-action="drop-set">${L('Fjern ekstra sæt','Remove extra set')}</button>`:''}${undo}${warm.length?`<button type="button" data-action="warmup" aria-expanded="${focus.warm}">${t('warmupBtn')}</button>`:''}`;
   return `<div class="steps">
-      <div class="step"><label for="f-kg">${t(bw?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
+      <div class="step" ${helped(ex.name)?'hidden':''}><label for="f-kg">${t(bw&&!carried(ex.name)?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
       <div class="step"><label for="f-reps">${sec?L('Sekunder','Seconds'):t('repsLabel')}</label><input id="f-reps" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${fmtLoad(reps)}"><div><button type="button" data-step="reps" data-by="${sec?-5:-1}" aria-label="${sec?L('−5 sekunder','−5 seconds'):'−1 rep'}">${sec?'−5':'−1'}</button><button type="button" data-step="reps" data-by="${sec?5:1}" aria-label="${sec?L('+5 sekunder','+5 seconds'):'+1 rep'}">${sec?'+5':'+1'}</button></div></div>
     </div>
     <div class="chips">${chips}</div>${ex.kind==='bar'?`<div class="bar-pic" id="bar-pic">${barbell(num(kg),ex.name)}</div>`:''}${tools?`<div class="tools">${tools}</div>`:''}
@@ -3070,7 +3108,7 @@ function renderWeekTab(){
 /* ---------- Program: dagene som brede farvede bånd med vægtene til næste gang ---------- */
 function dayExercise(e,day,own){
   const x=findLib(e.name), n=e.target||1, sub=e.tmp?L('Kun i dag','Today only'):e.ss?`${L('Supersæt med','Superset with')} ${escHtml(e.ss)}`:'', reps=e.st?`${stNow(e).sets} × ${stNow(e).reps}`:`${e.sets||3} × ${isTimed(e.name)?`${goalOf(e)} ${SEK()}`:`${n} reps`}`;
-  const s=own&&!e.tmp?suggestion(e.name,e.target,day):null, goal=s&&!e.st?weekGoal({day},e,s).reps:reps, kg=s&&s.weight!=null?kgText(e.name,s.weight):s&&kindOf(e.name)==='bw'?t('bwShort'):'';
+  const s=own&&!e.tmp?suggestion(e.name,e.target,day):null, goal=s&&!e.st?weekGoal({day},e,s).reps:reps, kg=s&&s.weight!=null?kgText(e.name,s.weight):s&&kindOf(e.name)==='bw'?kgText(e.name,0):'';
   const inner=`<span>${escHtml(e.name)}<small>${goal}${sub?', '+sub:''}</small>${s&&['miss','stall','back','convert','step','restart'].includes(s.status)&&s.detail?`<small>${s.detail}</small>`:''}</span><span class="k">${kg?upFirst(kg):''}${s&&s.status!=='new'?`<small class="b-${s.trend}">${s.trend==='up'?'↑ ':s.trend==='down'?'↓ ':''}${L(...STATUS[s.status])}</small>`:''}</span>`;
   return x?`<button type="button" data-action="show-ex" data-name="${escAttr(x.n)}">${inner}</button>`:`<div>${inner}</div>`;
 }
@@ -3577,7 +3615,7 @@ function weeklyE1(name){
   exerciseLog(name).filter(e=>!e.dl).forEach(e=>{ const v=e1of(e.r,loadOf(e)), p=m.get(e.w)||{v:0,x:0}; m.set(e.w,{v:Math.max(p.v,v),x:Math.max(p.x,e.date?dateOf(e.date).getTime()/DAYMS:0)}); });
   return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([w,p])=>({w,...p}));
 }
-function goalNeed(g){ return e1of(g.reps, g.kg+(kindOf(g.ex)==='bw'?bodyweightAt(STATE.currentWeek):0)); }
+function goalNeed(g){ return e1of(g.reps, g.kg+bodyOf(g.ex,STATE.currentWeek)); }
 function goalHit(g){ return STATE.log.find(e=>e.ex===g.ex && e.k>=g.kg && e.r>=g.reps && (!isTimed(g.ex)||e.u==='s')) || (g.reps<=1 && (STATE.maxes||[]).find(m=>m.ex===g.ex && m.kg>=g.kg)); }
 function goalInfo(g){
   if (repGoal(g)){ const hit=goalHit(g), cur=Math.max(0,...STATE.log.filter(e=>e.ex===g.ex&&e.u!=='s').map(e=>e.r)), left=g.reps-cur; return {need:g.reps,cur:0,hit,pct:hit?100:Math.min(99,cur/g.reps*100),text:hit?L('Nået! Flot klaret.','Reached! Well done.'):L(`${fmtLoad(left)} ${left===1?'rep':'reps'} endnu.`,`${fmtLoad(left)} ${left===1?'rep':'reps'} to go.`)}; }
@@ -3715,10 +3753,10 @@ function strengthSheet(){
 }
 function strengthHero(names){
   if (!names.includes(strEx)) strEx=names[0];
-  const n=strEx, g=growth(n), r=g.rec, nx=nextTarget(n,g), bw=bodyweightAt(STATE.currentWeek), est=estMax(n), body=kindOf(n)==='bw', reps=body&&!r.k, bar=kindOf(n)==='bar', last=g.P.length?g.P[g.P.length-1].w:null;
+  const n=strEx, g=growth(n), r=g.rec, nx=nextTarget(n,g), bw=bodyOf(n,STATE.currentWeek), est=estMax(n), body=kindOf(n)==='bw', reps=body&&!r.k, bar=kindOf(n)==='bar', last=g.P.length?g.P[g.P.length-1].w:null;
   return `<div class="shero ${exCol(n)}"><button type="button" class="sname" data-action="str-pick" aria-haspopup="dialog"><b>${escHtml(n)}</b><span>${L('Skift øvelse','Change')}</span></button>
     <div class="snum"><div><strong>${reps?fmtLoad(r.r):(body?'+':'')+fmtLoad(r.k)}</strong><em>${reps?(r.u==='s'?SEK():'reps'):'kg'}</em></div></div>
-    <div class="sset"><p>${reps?t('bwShort'):`<b>${fmtLoad(r.r)} ${r.u==='s'?SEK():'reps'}</b>`}, ${L('uge','week')} ${r.w}</p></div>${bar?`<div class="bar-pic">${barbell(r.k,n)}</div>`:''}
+    <div class="sset"><p>${reps?kgText(n,0):`<b>${fmtLoad(r.r)} ${r.u==='s'?SEK():'reps'}</b>`}, ${L('uge','week')} ${r.w}</p></div>${bar?`<div class="bar-pic">${barbell(r.k,n)}</div>`:''}
     ${g.gain!=null?`<p class="sgrow">${g.gain>0?`<b>+${fmtLoad(g.gain)} ${g.gu}</b> ${g.gu!=='kg'&&!reps?L('på samme vægt siden uge','at the same weight since week'):L('siden uge','since week')} ${g.P[0].w}`:g.gain<0?`<b>−${fmtLoad(-g.gain)} ${g.gu}</b> ${L('siden uge','since week')} ${g.P[0].w}`:L(`Det samme som i uge ${g.P[0].w}`,`The same as in week ${g.P[0].w}`)}</p>`:''}
     ${g.gain!=null?`${strengthChart(g,nx&&nx.own?nx.g:null)}<p class="sinfo" id="str-info" aria-live="polite">${strInfo(n,last)}</p>`:`<p class="sgrow">${L('Log øvelsen i en uge mere, så tegnes din kurve her.','Log this for one more week and your curve appears here.')}</p>`}
     ${isCompound(n)?(mx=>`<div class="smax"><div><span>${L('1-rep PR','1-rep PR')}</span>${mx?`<b>${fmtLoad(mx.kg)} kg</b><small>${mx.r>1?`${fmtLoad(mx.r)} reps, `:''}${shortDate(mx.date)}</small>`:`<b class="none">–</b>`}<button type="button" data-action="max-open" data-ex="${escAttr(n)}">${mx?L('Ny PR','New PR'):L('Skriv din PR','Add your PR')}</button></div><div><span>${L('Estimeret maks','Estimated max')}</span><b>${est?half(est)+' kg':'–'}</b>${est&&bw?`<small>${fmtLoad(Math.round(est/bw*10)/10)} × ${L('din kropsvægt','your bodyweight')}</small>`:''}</div></div>`)(realMax(n)):''}
@@ -3804,7 +3842,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='35';
+const APPV='36';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4039,7 +4077,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 35</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 36</p>
     ${Profiles.update()}
   </section>`;
 }
