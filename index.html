@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-4/MGSFQKn/STpHd/x5ldF3bfGXGdSRM4GQ3mqtGpukE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-bq9vvJro1VgjIYw1y7iZo889xg5vpNRi2+tYiod9K5I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1147,6 +1147,10 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 /* Version 49: hent fra den gamle app */
 .settings-panel .olds-m{width:100%;margin:0 0 8px}.olds-how{margin:0 0 18px;padding-left:1.4em}.olds-how li{padding:4px 0}
 .olds-l{display:block;margin:0 0 6px;font-weight:650}#old-t{width:100%;resize:none}.olds-b{width:100%;margin-top:8px}.olds-n{margin:14px 0 0}
+/* Version 51: del et split */
+.sh-o{width:100%;resize:none;font-size:1rem;line-height:1.45}.sh-ok{margin:10px 0 0;font-weight:650;color:var(--good)}.sh-ok:empty{display:none}
+.sheet .sh-n{margin:0;font-size:1.375rem;font-weight:750;overflow-wrap:anywhere}.sh-n+p{margin:2px 0 0}.sh-d{margin-top:22px}.sh-d li span:first-child{min-width:0;overflow-wrap:anywhere}.sh-d small{display:block;font-size:.875rem;color:var(--ink-soft)}
+.sheet .in>p:has(+.sh-o){margin-top:0}#sh-o{margin-top:12px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -3394,7 +3398,7 @@ function renderProgram(){
   const n=STATE.program.length;
   return `<section class="page"><h1 class="ptitle">${L('Dit program','Your program')}</h1>${mkMore()}
     ${n?`<p class="muted">${L('Tryk på en dag for at se vægtene til næste gang.','Tap a day to see the weights for next time.')}</p>${dayRows(STATE.program,true)}${fxCard()}`:`<p class="muted">${L('Du har ikke noget program endnu. Få et forslag, eller lav dine egne dage.','You have no program yet. Get a suggestion or create your own days.')}</p>`}
-    <div class="pacts four">${n?fxBtn():''}${n?`<button type="button" class="btn-secondary cdadd" data-action="cd-plan">${L('Tilføj cardio','Add cardio')}</button>`:''}${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button>${n?saveBtn():''}${n&&STATE.log.length&&!isDeload()?`<button type="button" class="btn-secondary" data-action="deload-on">${L('Gør denne uge til en let uge','Make this a light week')}</button>`:''}</div>${savedList()}${oldPrograms()}</section>`;
+    <div class="pacts four">${n?fxBtn():''}${n?`<button type="button" class="btn-secondary cdadd" data-action="cd-plan">${L('Tilføj cardio','Add cardio')}</button>`:''}${n<ALL_WEEKDAYS.length?`<button type="button" class="btn-secondary" data-action="add-day">${L('Tilføj en dag','Add a day')}</button>`:''}<button type="button" class="btn-secondary" data-action="prog-go" data-v="new">${n?L('Skift program','Change program'):L('Find et program','Find a program')}</button>${n?saveBtn():''}${shBtn()}${n&&STATE.log.length&&!isDeload()?`<button type="button" class="btn-secondary" data-action="deload-on">${L('Gør denne uge til en let uge','Make this a light week')}</button>`:''}</div>${savedList()}${oldPrograms()}</section>`;
 }
 
 /* ---------- Øvelser og Krop ---------- */
@@ -3514,7 +3518,7 @@ function logXlsx(){
 let savingSheet=false;
 function exportLog(){
   if (!Native.saveFile){ copyLog(); return; }
-  savingSheet=true; Native.saveFile(`workoutmaxing-log-${todayISO()}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',logXlsx());
+  savingSheet=true; shSaving=false; Native.saveFile(`workoutmaxing-log-${todayISO()}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',logXlsx());
 }
 /* Et langt tal eller stor skrift på telefonen: tallet i kg og reps gøres så lille, at det hele kan ses */
 function fitNums(){
@@ -3796,7 +3800,8 @@ function renderSetup(){
   if (!suPath) return `<main class="su su-ask"><h2>${L('Hvilket program vil du have?','Which program do you want?')}</h2><p>${L('Du kan altid skifte det senere under Program.','You can always change it later under Program.')}</p>
     ${suList([suBtn('su-path',L('Find et til mig','Find one for me'),null,'data-v="guide"',L('Svar på syv korte spørgsmål, og se de splits, der passer','Answer seven short questions and see the splits that fit')),
       suBtn('su-path',L('Vælg et kendt split','Pick a known split'),null,'data-v="known"',L('Fx Full body, Upper / Lower eller Push / Pull / Legs','Such as Full body, Upper / Lower or Push / Pull / Legs')),
-      suBtn('mk-blank',L('Lav mit eget','Make my own'),null,'',L('Vælg selv dage og øvelser','Choose the days and exercises yourself'))])}
+      suBtn('mk-blank',L('Lav mit eget','Make my own'),null,'',L('Vælg selv dage og øvelser','Choose the days and exercises yourself')),
+      suBtn('sh-get',L('Hent et split fra en ven','Get a split from a friend'),null,'',L('Åbn den fil, du har fået','Open the file you received'))])}
     ${savedList()}${mkMore()}<button type="button" class="link-btn" data-app="logout">${L('Skift profil','Switch profile')}</button></main>`;
   const steps=SU_STEPS[suPath], k=steps[suStep], asks=steps.filter(x=>O[x]||x==='days'||x==='focus'), at=asks.indexOf(k)+1;
   const top=`<div class="sutop"><button type="button" class="pback" data-action="su-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${L('Tilbage','Back')}</button>${qOn&&suStep?`<button type="button" class="pback out" data-action="su-close">${L('Luk','Close')}</button>`:''}</div>`;
@@ -3851,15 +3856,17 @@ function savedPage(){
   const p=svView;
   return `${mkTop('mk-back')}<h2>${escHtml(p.name)}</h2><p class="muted">${L('Gemt','Saved')} ${shortDate(p.date).replace(/\.$/,'')}. ${L('Tryk på en dag for at se øvelserne.','Tap a day to see the exercises.')}</p>${dayRows(p.program,false)}
     <div class="answer mkuse"><button type="button" class="go" data-action="mk-saved-use">${L('Brug dette split','Use this split')}</button><p>${L('Det bliver også liggende her til en anden gang.','It also stays here for another time.')}</p></div>
+    ${Profiles.demo()?'':`<button type="button" class="link-btn sh-s" data-action="sh-saved">${L('Del med en ven','Share with a friend')}</button>`}
     <button type="button" class="link-btn" data-action="prog-del" data-idx="${STATE.savedPrograms.indexOf(p)}">${L('Slet det gemte split','Delete the saved split')}</button>`;
 }
 function saveSheet(from){
   svFrom=from; const name=from==='now'?weekSorted(STATE.program).map(d=>d.title).filter(Boolean).join(', '):mk.blank?L('Mit split','My split'):L(...PRESETS.find(p=>p.id===mk.id).n);
   sheetMode='save'; openSheet(L('Gem til en anden gang','Save for another time'),`<label for="sv-name">${L('Hvad skal det hedde?','What should it be called?')}</label><input class="field" id="sv-name" type="text" autocomplete="off" maxlength="60" value="${escAttr(name.slice(0,60))}"><button type="button" class="go svgo" data-action="mk-save-ok">${L('Gem','Save')}</button>`);
 }
+const freeName = want => { const used=new Set(keptOf().map(p=>p.name.toLowerCase())); let name=want; for (let i=2;used.has(name.toLowerCase());i++) name=`${want} ${i}`; return name; };
 function saveSplit(){
   const el=document.getElementById('sv-name'), want=el.value.trim(); if (!want){ toast(L('Skriv et navn.','Enter a name.')); el.focus(); return; }
-  const used=new Set(keptOf().map(p=>p.name.toLowerCase())); let name=want; for (let i=2;used.has(name.toLowerCase());i++) name=`${want} ${i}`;
+  const name=freeName(want);
   const now=svFrom==='now', P=now?restoreSwaps({program:JSON.parse(JSON.stringify(STATE.program))},true).program:mkProgram().filter(d=>d.exercises.length);
   P.forEach(d=>d.exercises.forEach(e=>{ delete e.more; }));
   STATE.savedPrograms=[...(STATE.savedPrograms||[]),{name,date:todayISO(),keep:true,program:P}]; touch(); sheet.close();
@@ -4421,6 +4428,143 @@ sheet.addEventListener('paste',e=>{
   e.preventDefault(); f.value=f.value.slice(0,f.selectionStart)+x+f.value.slice(f.selectionEnd); f.blur(); oldCheck();
 });
 sheet.addEventListener('input',e=>{ if (e.target.id==='old-t'){ oldText=e.target.value; $o('old-e').textContent=''; e.target.removeAttribute('aria-invalid'); } });
+/* ---------- Version 51: del et split med en ven ----------
+   Splittet sendes som en lille fil (shFile). Inde i den ligger en tekst, som kan læses af mennesker og af appen (shText og shRead). Teksten kan også kopieres, hvis en besked-app ikke tager filer.
+   App 1.7 har Androids delemenu (Native.share) og åbner filen, når man trykker på den (Native.openedFile). I ældre apps gemmes filen og vælges igen (saveFile, openBackup). Der er ingen server og ingen konto med i det.
+   Med: dage, navne, øvelser, sæt, reps, pauser, supersæt og styrkeprogram. Ikke med: log, vægte, mål, noter, og hvad der er lagt ekstra ind til en muskel (sættene er med, mærket er ikke).
+   Teksten kommer udefra: shRead bygger alt op på ny ud fra det, den kender, og tager intet andet med. */
+const SH_DAY={mandag:0,tirsdag:1,onsdag:2,torsdag:3,fredag:4,'lørdag':5,'søndag':6,monday:0,tuesday:1,wednesday:2,thursday:3,friday:4,saturday:5,sunday:6};
+const shClean=(s,n)=>String(s||'').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g,' ').replace(/</g,'‹').replace(/>/g,'›').replace(/\s+/g,' ').trim().slice(0,n).trim();
+const shKey=n=>{ const x=findLib(n); return x?x.n:n.toLowerCase(); };
+const shCount=(d,n)=>L(`${d} ${d===1?'dag':'dage'}, ${n} ${n===1?'øvelse':'øvelser'}`,`${d} ${d===1?'day':'days'}, ${n} ${n===1?'exercise':'exercises'}`);
+/* Dagene, som de er uden bytte kun for i dag, uden tomme dage og uden den samme øvelse to gange */
+function shDays(P){
+  return weekSorted(restoreSwaps({program:copyOf(P)},true).program).map(d=>{ const seen=new Set(); return {...d,exercises:d.exercises.filter(e=>{ const n=shClean(e.name,60), k=shKey(n); if (!n||seen.has(k)) return false; seen.add(k); return true; })}; }).filter(d=>d.exercises.length);
+}
+function shLine(e){
+  const x=findLib(e.name), nm=n=>{ const y=findLib(n); return y?y.n:shClean(n,60); }, st=e.st&&ST[e.st]?ST[e.st][0]:null, v=st?st[1]:Math.round(goalOf(e)), T=[];
+  const amount=!isTimed(e.name)?`${v} reps`:x&&x.cardio&&v%60===0?`${v/60} min`:`${v} ${SEK()}`;
+  if (st) T.push(`${L('styrkeprogram','strength plan')} ${e.st}`);
+  if (!x&&!isTimed(e.name)&&e.kind==='bw') T.push(L('kropsvægt','bodyweight')); if (!x&&e.kind==='bar') T.push(L('stang','barbell'));
+  if (e.rest) T.push(`${L('pause','rest')} ${e.rest} ${SEK()}`); if (e.ss) T.push(`${L('supersæt med','superset with')} ${nm(e.ss)}`);
+  return `- ${nm(e.name)}, ${st?st[0]:e.sets||3} x ${amount}${T.map(t=>', '+t).join('')}`;
+}
+function shText(P,name){
+  const D=shDays(P), n=D.reduce((s,d)=>s+d.exercises.length,0);
+  return `Workoutmaxing split: ${shClean(name,60)}\n${shCount(D.length,n)}\n\n${D.map(d=>`${dayLabel(d.day).toUpperCase()}${shClean(d.title,40)?': '+shClean(d.title,40):''}\n${d.exercises.map(shLine).join('\n')}`).join('\n\n')}\n\n${L('Sådan får du det: Kopiér hele beskeden. Åbn Workoutmaxing, tryk på Program, Del eller hent split, Hent et split fra en ven og Indsæt tekst.','How to get it: Copy the whole message. Open Workoutmaxing, tap Program, Share or get a split, Get a split from a friend and Paste text.')}`;
+}
+/* Teksten -> {name, program, own} eller {err}. own = øvelser, appen ikke kender */
+function shRead(raw,inner){
+  const s=String(raw||'').slice(0,60000).normalize('NFC').replace(/[\u200b-\u200f\u2060-\u2069\ufeff]/g,'').replace(/\u00a0/g,' ');
+  const cut=L('Splittet er ikke helt. Bed om at få det sendt igen.','The split is not complete. Ask for it again.');
+  if (!s.trim()) return {err:L('Sæt teksten ind i feltet først.','Paste the text into the field first.')};
+  if (/^\s*\{/.test(s)&&!inner){ let p=null; try { p=JSON.parse(s); } catch(e){} if (p&&typeof p.workoutmaxingSplit==='string') return shRead(p.workoutmaxingSplit,true); if (/workoutmaxingSplit/.test(s)) return {err:cut}; }
+  if (/^\s*(\{|\[\s*\{)/.test(s)) return {err:L('Det er en kopi af en log og ikke et delt split. Den hentes under Mere.','That is a copy of a log, not a shared split. Bring it in under More.')};
+  const A=s.split(/\r\n|\r|\n|\u2028/).map(l=>l.trim()), at=A.reduce((m,l,i)=>/workoutmaxing[ -]split:/i.test(l)?i:m,-1);
+  if (at<0) return {err:L('Det ligner ikke et split fra Workoutmaxing.','That does not look like a split from Workoutmaxing.')};
+  const name=shClean(A[at].replace(/^.*?workoutmaxing[ -]split:/i,''),60), D=new Map(); let d=null, want=null, got=0;
+  for (const l of A.slice(at+1)){
+    let m=/^(\d{1,2}) (?:dage?|days?), (\d{1,3}) (?:øvelser?|exercises?)\b/i.exec(l); if (m&&!want){ want=[Number(m[1]),Number(m[2])]; continue; }
+    m=/^\W*([a-zæøå]+)\W*?(?::\s*(.*))?$/i.exec(l); const i=m?SH_DAY[m[1].toLowerCase()]:undefined;
+    if (i!==undefined){ const day=ALL_WEEKDAYS[i]; if (D.has(day)) return {err:cut}; d={day,title:shClean(m[2],40),subtitle:'',label:'',notes:[],exercises:[]}; D.set(day,d); continue; }
+    m=/^[-–—•*·\s]*(.+?), (\d{1,2}) ?[x×*] ?(\d{1,5}) ?(reps?|sek|sec|min)\b\.?(.*)$/i.exec(l); if (!m||!d) continue;
+    got++; const e=shEntry(m); if (e&&d.exercises.length<40&&!d.exercises.some(y=>shKey(y.name)===shKey(e.name))) d.exercises.push(e);
+  }
+  const P=weekSorted([...D.values()].filter(d=>d.exercises.length)); if (!want||!P.length||want[0]!==P.length||want[1]!==got||got!==P.reduce((s,d)=>s+d.exercises.length,0)) return {err:cut};
+  P.forEach(d=>{
+    // supersæt gælder kun to øvelser, der peger på hinanden
+    const by=n=>d.exercises.find(y=>shKey(y.name)===shKey(n)); d.exercises.forEach(e=>{ const o=e.ss&&by(e.ss); if (o&&o!==e&&o.ss&&by(o.ss)===e) e.ss=o.name; else if (e.ss) e.no=1; }); d.exercises.forEach(e=>{ if (e.no){ delete e.no; delete e.ss; } });
+    d.subtitle=[...new Set(noCardio(d.exercises).flatMap(e=>(findLib(e.name)||{m1:[]}).m1))].slice(0,4).map(m=>L(...MUS[m])).join(', ');
+  });
+  return {name:name||L('Split fra en ven','Split from a friend'),program:P,own:P.flatMap(d=>d.exercises).filter(e=>!findLib(e.name)).map(e=>e.name)};
+}
+function shEntry(m){
+  const n=shClean(m[1],60), u=m[4].toLowerCase(), v=Number(m[3])*(u==='min'?60:1), tail=m[5]||'', x=findLib(n); if (!n||n in {}||n.toLowerCase() in {}) return null;   // navne som __proto__ og constructor får resten af appen til at gå ned
+  const e=x?newEntry(x):{name:n,target:isTimed(n)?30:8,sets:3,core:false,kind:/, (kropsvægt|bodyweight)\b/i.test(tail)?'bw':/, (stang|barbell)\b/i.test(tail)?'bar':guessKind(n)};
+  e.sets=Math.min(10,Math.max(1,Number(m[2]))); if (/^rep/.test(u)===!isTimed(e.name)&&v>0) e.target=Math.min(v,isTimed(e.name)?36000:100);
+  const st=/, (?:styrkeprogram|strength plan) (lin|t1|t2)\b/i.exec(tail), r=/, (?:pause|rest) (\d{1,3}) (?:sek|sec)/i.exec(tail), ss=/, (?:supersæt med|superset with) (.+?)\.?$/i.exec(tail);
+  if (st&&x&&!isTimed(e.name)&&libKind(x)!=='bw'){ e.st=st[1].toLowerCase(); [e.sets,e.target]=ST[e.st][0]; }
+  if (r&&Number(r[1])>=10) e.rest=Math.min(600,Number(r[1])); if (ss) e.ss=shClean(ss[1],60);
+  return e;
+}
+let shIn='', shGot=null, shOut='', shOutFile=null, shSaving=false, shPick=false;
+const shName=()=>shClean(weekSorted(STATE.program).map(d=>d.title).filter(Boolean).join(', '),60);
+function shMenu(){
+  if (!shDays(STATE.program).length) return shGet(); sheetMode='share'; const row=(a,b,s)=>`<button type="button" data-action="${a}"><b>${b}</b><small>${s}</small></button>`;
+  openSheet(L('Del eller hent split','Share or get a split'),`<div class="optlist">${row('sh-send',L('Del dit split','Share your split'),L('Send det til en ven som en fil','Send it to a friend as a file'))}${row('sh-get',L('Hent et split fra en ven','Get a split from a friend'),L('Åbn den fil, du har fået','Open the file you received'))}</div>`);
+}
+const shFile=(P,name)=>JSON.stringify({workoutmaxingSplit:shText(P,name)});
+const shFileName=n=>`Split ${n.replace(/[^\p{L}\p{N}]+/gu,' ').trim().slice(0,40).trim()||'Workoutmaxing'}.json`;
+function shSend(P,name){
+  sheetMode='share'; shOut=shText(P,name); shOutFile=[shFileName(shClean(name,60)),shFile(P,name)]; const D=shDays(P), direct=!!Native.share;
+  openSheet(L('Del dit split','Share your split'),`<h3 class="sh-n">${escHtml(shClean(name,60))}</h3><p class="muted">${shCount(D.length,D.reduce((s,d)=>s+d.exercises.length,0))}</p>
+    <p>${direct?L('Du sender en lille fil. Din ven trykker på den og får samme program.','You send a small file. Your friend taps it and gets the same program.'):L('Gem filen, og send den til din ven fra din besked-app.','Save the file and send it to your friend from your messaging app.')} ${L('Din log, dine vægte og dine noter er ikke med.','Your log, weights and notes are not included.')}</p>
+    <button type="button" class="btn-primary" data-action="sh-file">${direct?L('Send til en ven','Send to a friend'):L('Gem filen','Save the file')}</button><button type="button" class="btn-secondary olds-b" data-action="sh-copy">${L('Kopiér som tekst i stedet','Copy as text instead')}</button><p class="sh-ok" id="sh-ok" role="status"></p>`);
+}
+const shSay=m=>{ const e=$o('sh-ok'); if (e){ e.textContent=m; e.scrollIntoView({block:'nearest'}); } else toast(m); };
+/* Kaldes, når en fil er gemt med saveFile. true = det var et split */
+function shSaved(ok){ if (!shSaving) return false; shSaving=false; shSay(ok?L('Filen er gemt. Send den nu til din ven.','The file is saved. Now send it to your friend.'):L('Filen kunne ikke gemmes.','Could not save the file.')); return true; }
+function shGet(err){
+  sheetMode='share'; openSheet(L('Hent et split fra en ven','Get a split from a friend'),`<p>${Native.openedFile?L('Tryk på filen dér, hvor du fik den, og vælg Workoutmaxing. Eller gem den, og vælg den her.','Tap the file where you received it and choose Workoutmaxing. Or save it and choose it here.'):L('Gem filen fra din ven på telefonen, og vælg den her.','Save the file from your friend on your phone and choose it here.')}</p>
+    <p class="err" id="sh-e" role="alert">${err||''}</p><button type="button" class="btn-primary" data-action="sh-pick">${L('Vælg filen','Choose the file')}</button><button type="button" class="btn-secondary olds-b" data-action="sh-text">${L('Indsæt tekst i stedet','Paste text instead')}</button>`);
+}
+function shPaste(){
+  sheetMode='share'; openSheet(L('Indsæt split som tekst','Paste a split as text'),`<label class="olds-l" for="sh-t">${L('Hold fingeren på feltet, og vælg Sæt ind','Hold your finger on the field and choose Paste')}</label><textarea class="field sh-o" id="sh-t" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="sh-e"></textarea><p class="err" id="sh-e" role="alert"></p>
+    <button type="button" class="btn-primary" data-action="sh-check">${L('Videre','Continue')}</button>`);
+  $o('sh-t').value=shIn;
+}
+/* En fil valgt med openBackup. true = den er taget hånd om her. Et split genkendes også, når det vælges under Upload data */
+function shPicked(raw){
+  const mine=shPick||/workoutmaxingSplit"|^\s*workoutmaxing[ -]split:/i.test(String(raw).slice(0,400)); shPick=false; if (!mine) return false;
+  const r=raw?shRead(raw):{err:L('Filen kunne ikke læses. Prøv at gemme den på telefonen først.','Could not read the file. Try saving it on your phone first.')}; if (r.err) shGet(r.err); else shShow(r); return true;
+}
+/* En fil, der er trykket på i en anden app. Den venter, til man er logget ind og kontoens log er hentet */
+let shWait=null;
+window.appFile=()=>{
+  if (!Native.openedFile||!STATE||!Profiles.inside()) return; const s=Native.openedFile(); if (s!=null) shWait=s; if (shWait==null||setupMode()==='wait') return;
+  const x=shWait; if (Profiles.demo()){ shWait=null; toast(L('Afslut testdata, og åbn filen igen.','Exit the test data and open the file again.')); return; }
+  if (editingDay){ shWait=null; toast(L('Gem eller annuller dagen først, og åbn så filen igen.','Save or cancel the day first, then open the file again.')); return; }
+  shWait=null; shPick=true; shPicked(x);
+};
+function shCheck(){
+  shIn=$o('sh-t').value; const r=shRead(shIn); if (r.err){ $o('sh-e').textContent=r.err; $o('sh-t').setAttribute('aria-invalid','true'); $o('sh-e').scrollIntoView({block:'nearest'}); return; }
+  shShow(r);
+}
+function shShow(r){
+  sheetMode='share'; shGot=r; const has=STATE.program.length>0, n=r.program.reduce((s,d)=>s+d.exercises.length,0), txt=e=>e.st?`${e.sets} × ${e.target} reps`:planTxt(e);
+  openSheet(L('Split fra en ven','Split from a friend'),`<h3 class="sh-n">${escHtml(r.name)}</h3><p class="muted">${shCount(r.program.length,n)}</p>
+    ${r.program.map(d=>`<section class="fxd sh-d"><h4><i class="${colOf(d.day)}">${dayLabel(d.day)}</i>${escHtml(d.title)}</h4><ul>${d.exercises.map(e=>`<li><span>${escHtml(e.name)}${e.ss?`<small>${L('Supersæt med','Superset with')} ${escHtml(e.ss)}</small>`:''}</span><span>${txt(e)}</span></li>`).join('')}</ul></section>`).join('')}
+    ${r.own.length?`<p class="muted">${L(`Appen har ikke billede af ${r.own.map(escHtml).join(', ')}, men du kan logge ${r.own.length===1?'den':'dem'} som alle andre.`,`The app has no picture of ${r.own.map(escHtml).join(', ')}, but you can log ${r.own.length===1?'it':'them'} like any other.`)}</p>`:''}
+    <p class="muted">${has?L('Din log bliver. Dit nuværende program gemmes, så du kan skifte tilbage. ','Your log stays. Your current program is saved so you can switch back. '):''}${L('Passer dagene ikke, kan du flytte dem bagefter under Program.','If the days do not suit you, you can move them later under Program.')}</p>
+    <div class="fxgo"><button type="button" class="go" data-action="sh-use">${L('Brug dette split','Use this split')}</button>${has?`<button type="button" class="btn-secondary olds-b" data-action="sh-keep">${L('Gem til en anden gang','Save for another time')}</button>`:''}</div>`);
+}
+function handleShare(e){
+  const b=e.target.closest('[data-action^="sh-"]'); if (!b) return false; const a=b.dataset.action;
+  if (a==='sh-open') shMenu();
+  else if (a==='sh-send') shSend(STATE.program,shName());
+  else if (a==='sh-saved'){ if (svOk()) shSend(svView.program,svView.name); }
+  else if (a==='sh-copy'){ Native.copy(shOut); shSay(L('Teksten er kopieret. Sæt den ind i en besked til din ven.','The text is copied. Paste it into a message to your friend.')); }
+  else if (a==='sh-file'){ const [n,v]=shOutFile;
+    if (Native.share){ if (!Native.share(n,v)) shSay(L('Filen kunne ikke laves. Prøv at kopiere teksten i stedet.','Could not make the file. Try copying the text instead.')); }
+    else if (Native.saveFile){ shSaving=true; Native.saveFile(n,'application/json',btoa(String.fromCharCode(...new TextEncoder().encode(v)))); }
+    else shSay(L('Din app er for gammel til filer. Kopiér teksten i stedet.','Your app is too old for files. Copy the text instead.')); }
+  else if (a==='sh-pick'){ shPick=true; Native.openBackup(); }
+  else if (a==='sh-text') shPaste();
+  else if (a==='sh-get') shGet();
+  else if (a==='sh-check') shCheck();
+  else if (a==='sh-use'&&shGot){
+    const P=shGot.program; shGot=null; shIn=''; sheet.close(); archiveProgram(); STATE.program=P; if (!restOff()) STATE.settings.restMode='auto';
+    P.forEach(d=>d.exercises.forEach(en=>{ const x=findLib(en.name); if (x) noteBig(x,en.name); })); afterSwitch(L('Dit nye split er klar.','Your new split is ready.'));
+  }
+  else if (a==='sh-keep'&&shGot){
+    const name=freeName(shGot.name); STATE.savedPrograms=[...(STATE.savedPrograms||[]),{name,date:todayISO(),keep:true,program:shGot.program}]; shGot=null; shIn=''; touch(); sheet.close(); render(); toast(L(`${name} er gemt. Du finder det under Program.`,`${name} is saved. Find it under Program.`));
+  }
+  return true;
+}
+const shBtn=()=>Profiles.demo()?'':`<button type="button" class="btn-secondary" data-action="sh-open">${shDays(STATE.program).length?L('Del eller hent split','Share or get a split'):L('Hent et split fra en ven','Get a split from a friend')}</button>`;
+/* Sættes beskeden ind, går den selv videre */
+sheet.addEventListener('paste',e=>{ if (e.target.id!=='sh-t') return; const x=e.clipboardData&&e.clipboardData.getData('text'), f=e.target; if (!x) return; e.preventDefault(); f.value=f.value.slice(0,f.selectionStart)+x+f.value.slice(f.selectionEnd); f.blur(); shCheck(); });
+sheet.addEventListener('input',e=>{ if (e.target.id==='sh-t'){ shIn=e.target.value; $o('sh-e').textContent=''; e.target.removeAttribute('aria-invalid'); } });
 function weakPoints(){
   const wks=[...new Set(STATE.log.filter(e=>!e.dl && e.w<STATE.currentWeek && e.w>=STATE.currentWeek-4).map(e=>e.w))], real=wks.length>=2;
   const list=real?STATE.log.filter(e=>wks.includes(e.w)).map(e=>({name:e.ex,sets:1/wks.length,day:e.day})):STATE.program.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:e.sets,day:d.day})));
@@ -4453,7 +4597,7 @@ function handleHistClick(e){
   return false;
 }
 
-sheet.addEventListener('click',e=>handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
+sheet.addEventListener('click',e=>handleShare(e)||handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
 /* ---------- Datoer og missede dage ---------- */
 const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateOf = s => new Date(s+'T12:00');
@@ -4770,7 +4914,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='50';
+const APPV='51';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5004,7 +5148,7 @@ function renderSettingsPanel(){
     <p class="lede-small">${t('restLede')}</p>${alarmNote()}
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
-    <p class="credit">${L('Indhold: version','Content: version')} 50</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 51</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -5227,7 +5371,7 @@ function syncNoteDraftFromDOM(){
 function handleInput(e){ if (KEEP.test(e.target.id)) kept[keepKey(e.target.id)]=e.target.value; if (editDraft&&e.target.closest('.day-panel')){ syncDraftFromDOM(); syncNoteDraftFromDOM(); } if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); if (e.target.id==='f-kg'||e.target.id==='f-reps') rememberTyped(); }
 
 function handleClick(e){
-  if (handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleShare(e) || handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
   if (tabBtn){ mkView=null; svView=null; progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }

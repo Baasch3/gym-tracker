@@ -83,7 +83,7 @@
   function add(p){ if (!writeP([...readP(),p])) throw new Error('save'); sel=p; enter(); }
   /* Skyen: hvad den må se, og hvad der sker, når der kommer noget nyt fra en anden telefon. */
   const typing=()=>{ const a=document.activeElement; return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#app')&&!/^f-(kg|reps)$/.test(a.id)&&a.type!=='checkbox'); };
-  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||sheetMode==='fix'||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); else autoWeek(); },
+  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||sheetMode==='fix'||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); else autoWeek(); if (window.appFile) appFile(); },
     applied(){
       ensureDefaults(STATE); const top=STATE.log.reduce((m,e)=>Math.max(m,e.w),0); if (top>STATE.currentWeek) STATE.currentWeek=top; const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
       persistAsync(); if (hooks.busy()) return; if (setupShown&&!setupMode()) currentTab=defaultTabForToday();   // programmet kom fra kontoen
@@ -106,8 +106,12 @@
   let begin=null, upNext=false;   // upNext: der blev trykket Upload under testdata
   /* Koden gemmes kun som aftryk. Lukkes appen, før man har skrevet den ned, laves der derfor en ny næste gang */
   const freshRec=p=>{ pendingRec=newRec(); p.rec=mk(normRec(pendingRec)); return upd(p); };
-  function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
+  /* Helt ny i appen: er der hentet en nyere version, skiftes der med det samme, så ingen skal lukke og åbne appen. Kun når der ikke er noget at miste */
+  function newest(){ if (!N.updateReady||!N.updateReady()||N.load(me.id+'-data')) return false; N.applyUpdate(); return true; }
+  const untouched=()=>box?!$('.rec',box)&&![...box.querySelectorAll('input')].some(i=>i.value):!!me&&setupMode()==='ask'&&!suPath&&!mkView&&!sheet.open&&!mkAny();
+  function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (newest()) return; if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (window.appFile) appFile(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
   window.Profiles={
+    inside:()=>!!me&&!box,
     start(cb){
       begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); upNext=N.load('aabn-upload')==='1'; if (upNext) N.remove('aabn-upload'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
       if (sel && (!sel.lock || N.session()===sel.id)) return enter();
@@ -157,8 +161,8 @@
     if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
     if (a==='lock'){ me.lock=!me.lock; upd(me); if (me.lock) N.remove('last'); else N.save('last',me.id); render(); }
-    if (a==='save'){ savingSheet=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
-    if (a==='open'){ if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
+    if (a==='save'){ savingSheet=false; shSaving=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
+    if (a==='open'){ shPick=false; if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
     if (a==='sync') C.now();
     if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; b.textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
@@ -208,17 +212,18 @@
     });
   });
   window.onBackupFile=raw=>{
-    if (!me||demo) return;
+    if (!me||demo) return; if (shPicked(raw)) return;
     try { const c0=cleanBackup(JSON.parse(raw.replace(/</g,'‹'))); if (!c0) throw 0; importPending={parsed:c0.p,lost:c0.lost}; currentTab='Indstillinger'; render(); const c=$('.import-confirm'); if (c) c.scrollIntoView({block:'center'}); }
     catch(e){ toast(t('invalidBackupFile')); }
   };
   let asked=false;
   window.updateState=s=>{
     const b=$('[data-app="update"]'), mine=asked; asked=false; if (b) b.textContent=s==='ready'?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates');
+    if (s==='ready'&&!working&&untouched()){ N.applyUpdate(); return; }
     if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere.','New version ready. Switch to it under More.'));
     else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));
   };
-  window.appSaved=ok=>{ const ark=savingSheet; savingSheet=false; if (me) toast(ok?ark?T('Regnearket er gemt.','The spreadsheet is saved.'):T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
+  window.appSaved=ok=>{ if (me&&shSaved(ok)) return; const ark=savingSheet; savingSheet=false; if (me) toast(ok?ark?T('Regnearket er gemt.','The spreadsheet is saved.'):T('Dine data er downloadet.','Your data is downloaded.'):T('Filen kunne ikke gemmes.','Could not save the file.')); };
   window.appBack=()=>{
     if (box){ const b=$('[data-go="list"],[data-go="login"]:not(.who button),form[data-do="mail"]~[data-go="acc"]',box); if (b&&!$('.rec',box)){ b.click(); return true; } return false; }
     if (swapBack()) return true;
