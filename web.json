@@ -1,13 +1,13 @@
 {
- "version": 48,
+ "version": 49,
  "minApp": 2,
  "files": {
   "cloud.js": "0a09d7d643c483fb28797533045b833b848b31af47c5d9f01310657b65b5966e",
   "firebase-config.js": "b075d48b296b35158fc25bce2753f893b9f7feaf3936f7c8458ee1f69d1f681a",
   "fonts/archivo.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82",
   "img.js": "1d726f85fa956f4ec4100746de3964d3489162623d978be39bed5f46a96b243c",
-  "index.html": "15cd20b62b396600f4351fddc9332d4318dd009bb77d3967c1f133ed747a4f42",
+  "index.html": "1a60b65ff1bd46f03256f35b1901559ca927c988bc38d07a03493b14d4860083",
   "profiles.js": "70f4df19397601dc6c017acad2fdc7041d4f085f6fe72898ee930a057293707c",
-  "version.txt": "654ee9da442fa353f59f11beb688fc7f76c8de62a6c18b2a181fdde2a27cc3ef"
+  "version.txt": "6169555d9248be7e184f52250129b0d66c9932af74f4ac7bc716c20013fca362"
  }
 }

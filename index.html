@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-jAEhLlh8oJufIAgzsWLvYhTy4k0EO45CR90qQvnwkT0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-DeNPSicWgUYWC73RCU9f7UsfPZ6lQkzTfOhpY/jYIXg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1144,6 +1144,9 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .fxgo{position:sticky;bottom:0;margin:16px -16px 0;padding:12px 16px 16px;background:var(--bg)}.fxgo .go{width:100%;margin:0}
 .fxbox{margin:18px 0;padding:16px;border-radius:16px;background:var(--fill)}.page .fxbox h3,.fxbox h3{margin:0}.fxbox .fxg{margin-top:8px}.fxbox p{margin:6px 0 0;color:var(--ink-soft)}
 .fxb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.fxbox .btn-secondary{margin:0;background:var(--bg)}
+/* Version 49: hent fra den gamle app */
+.settings-panel .olds-m{width:100%;margin:0 0 8px}.olds-how{margin:0 0 18px;padding-left:1.4em}.olds-how li{padding:4px 0}
+.olds-l{display:block;margin:0 0 6px;font-weight:650}#old-t{width:100%;resize:none}.olds-b{width:100%;margin-top:8px}.olds-n{margin:14px 0 0}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -4295,6 +4298,129 @@ function handleFx(e){
   else return false;
   return true;
 }
+/* ---------- Version 49: hent loggen fra den gamle Workoutmaxing på nettet ----------
+   Den gamle app gemmer kun i brugerens egen browser og kan kun give en tekst (Download fuld backup). Den sættes ind her.
+   Intet i appen bliver slettet: den gamle log lægges ind efter dato, og ugerne får numre i rækkefølge. */
+let oldText='', oldFound=null, oldUndo=null;
+
+/* Teksten -> {state} eller {err}. Tåler tekst før og efter, og anførselstegn, som en besked-app har lavet om */
+function oldRead(raw){
+  const s=String(raw||'').replace(/[\u200b\ufeff]/g,'').replace(/\u00a0/g,' ').trim();
+  if (!s) return {err:L('Sæt teksten ind i feltet først.','Paste the text into the field first.')};
+  if (/^"?(Dato|Date);/.test(s)) return {err:L('Det er loggen til et regneark. Brug knappen Download fuld backup (JSON) i den gamle app.','That is the spreadsheet log. Use the button Download full backup (JSON) in the old app.')};
+  const i=s.indexOf('{'), j=s.lastIndexOf('}'), cut=L('Teksten er ikke hel. Kopiér den igen med knappen Kopiér i den gamle app, så det hele kommer med.','The text is not complete. Copy it again with the Copy button in the old app, so everything is included.');
+  if (i<0) return {err:L('Det ligner ikke teksten fra den gamle app. Den begynder med tegnet {.','That does not look like the text from the old app. It starts with the character {.')};
+  let p=null; for (const x of [s.slice(i,j+1),s.slice(i,j+1).replace(/[“”„]/g,'"')]) if (!p) try { p=JSON.parse(x.replace(/</g,'‹')); } catch(e){}
+  if (!p) return {err:cut};
+  if (['goals','maxes','measures','savedPrograms','week','plans'].some(k=>p[k]!==undefined)) return {err:L('Det er en kopi fra den nye app. Hent den med Upload data under Mere.','That is a copy from the new app. Bring it in with Upload data under More.')};
+  const c=cleanBackup(p); if (!c) return {err:L('Det ligner ikke teksten fra den gamle app.','That does not look like the text from the old app.')};
+  return {state:ensureDefaults(c.p),lost:c.lost};
+}
+
+/* Den gamle log delt i uger: [{w, mon, log, bw}]. Trykkede man aldrig Ny uge, deles ugen efter kalenderen */
+function oldWeeks(st){
+  const by=new Map(), at=(w,m)=>{ const k=w+'|'+m; if (!by.has(k)) by.set(k,{w,m,log:[],bw:null}); return by.get(k); };
+  const W=[...new Set([...st.log.map(e=>e.w),...st.bodyweight.map(b=>b.week)])].sort((a,b)=>a-b);
+  W.forEach(w=>{
+    const E=st.log.filter(e=>e.w===w), seen=new Map(); let split=false;
+    E.forEach(e=>{ const k=[e.day,e.ex,e.s].join('|'), m=e.date?mondayOf(e.date):''; if (seen.has(k)&&seen.get(k)!==m) split=true; seen.set(k,m); });
+    E.forEach(e=>at(w,split&&e.date?mondayOf(e.date):'').log.push(e));
+    const b=st.bodyweight.find(b=>b.week===w); if (b){ const G=[...by.values()].filter(g=>g.w===w), g=G.find(g=>b.date&&g.m===mondayOf(b.date))||G.pop()||at(w,''); g.bw=b; }
+  });
+  return weekDates([...by.values()].sort((a,b)=>a.w-b.w||a.m.localeCompare(b.m)));
+}
+/* Ugens mandag er den tidligste dato i ugen. En uge kan ikke ligge efter den næste: blev den rettet senere, har de rettede sæt rettelsens dato */
+function weekDates(G){
+  let next=''; for (let i=G.length-1;i>=0;i--){ const g=G[i], L0=g.log.map(e=>e.date).filter(Boolean).sort(), D=L0.length?L0:[g.start||(g.bw&&g.bw.date)].filter(Boolean);   // en vejning kan være skrevet på en anden dag, så den bruges kun, når der ikke er andet
+    g.mon=D.length?mondayOf(D[0]):next; if (next&&g.mon>next) g.mon=next; next=g.mon; }
+  return G;
+}
+
+/* Regner ud, hvad der sker, uden at ændre noget. A = appen nu, old = den gamle */
+function oldPlan(A,old){
+  const O=oldWeeks(copyOf(old)), key=e=>e.date?e.ex+'|'+e.date:[e.ex,e.s,e.r,e.k].join('|'), has=new Set(A.log.map(key)); let dup=0;
+  // Rettet senere: brug ugens egen dato i stedet for rettelsens
+  O.forEach((g,i)=>{ const nx=O.slice(i+1).find(x=>x.mon); if (g.mon&&nx&&nx.mon>g.mon) g.log.forEach(e=>{ if (e.date>=nx.mon) e.date=plusDays(g.mon,Math.max(0,ALL_WEEKDAYS.indexOf(e.day))); }); });
+  O.forEach(g=>{ g.log=g.log.filter(e=>{ const d=has.has(key(e)); if (d) dup++; return !d; }); });
+  // Appens egne uger, også den aktuelle, selv om den er tom
+  const cur=A.currentWeek, N=[...new Set([...A.log.map(e=>e.w),...A.bodyweight.map(b=>b.week),cur])].sort((a,b)=>a-b).map(w=>({w,log:A.log.filter(e=>e.w===w),bw:A.bodyweight.find(b=>b.week===w)||null,start:w===cur?(A.week&&A.week.n===w?A.week.start:todayISO()):undefined}));
+  weekDates(N);
+  // De to rækker flettes. Samme kalenderuge bliver til samme uge
+  const map={}, log=[], bw=[]; let i=0, j=0, n=0, last=null, sets=0, kgs=0, both=0, D=[]; const used=new Set();
+  while (i<O.length||j<N.length){
+    const o=O[i], a=N[j], same=o&&a&&o.mon&&o.mon===a.mon, takeO=o&&(same||!a||o.mon<=a.mon), takeA=a&&(same||!takeO);
+    const src=same?'x':takeO?'o':'a', w=takeO&&!same?o.w:a.w; n+=last&&last[0]===src&&src!=='x'?Math.max(1,w-last[1]):n?1:src==='o'?o.w:1; last=[src,w];
+    if (takeO&&takeA&&o.log.length&&a.log.length) both++;
+    const free=new Map(); if (takeA) a.log.forEach(e=>{ const k=e.day+'|'+e.ex; free.set(k,Math.max(free.get(k)||0,e.s)); log.push([{...e,w:n},1]); });
+    if (takeO){ const seen=new Set();
+      o.log.forEach(e=>{ const k=e.day+'|'+e.ex, top=free.get(k)||0; let s=e.s; if (seen.has(k+'|'+s)||(takeA&&a.log.some(x=>x.day===e.day&&x.ex===e.ex&&x.s===s))) s=Math.max(top,...o.log.filter(x=>x.day===e.day&&x.ex===e.ex).map(x=>x.s))+1; seen.add(k+'|'+s); free.set(k,Math.max(top,s)); log.push([{...e,s,w:n},0]); sets++; used.add(n); if (e.date) D.push(e.date); });
+      if (o.bw&&!(takeA&&a.bw)){ bw.push({...o.bw,week:n}); if (!A.bodyweight.some(b=>b.date===o.bw.date&&b.kg===o.bw.kg)) kgs++; else bw.pop(); }
+      i++; }
+    if (takeA){ map[a.w]=n; if (a.bw) bw.push({...a.bw,week:n}); j++; }
+  }
+  const L0=log.map((x,i)=>[...x,i]).sort((a,b)=>a[0].w-b[0].w||(a[0].date&&b[0].date?a[0].date.localeCompare(b[0].date):0)||a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+  // Programmet: appens eget bliver, og det gamle lægges ved siden af. Har appen intet, bruges det gamle
+  const P=old.program.filter(d=>d.exercises.length), sig=Q=>JSON.stringify(weekSorted(Q).map(d=>[d.day,d.exercises.map(e=>[e.name,e.target,e.sets])])), prog=!P.length?'':!A.program.length?'use':[A.program,...(A.savedPrograms||[]).map(p=>p.program)].some(Q=>sig(Q)===sig(P))?'':'save';
+  D.sort(); return {log:L0,bw,map,cur:map[cur],sets,kgs,dup,both,weeks:used.size,from:D[0],to:D[D.length-1],prog,P,moved:A.log.length>0&&map[cur]!==cur};
+}
+/* Alt i appen, der peger på et ugenummer, følger med */
+function oldApply(A,old,R){
+  const K=Object.keys(R.map).map(Number).sort((a,b)=>a-b), to=w=>{ if (R.map[w]) return R.map[w]; const k=K.filter(x=>x<w).pop(); return k===undefined?w+R.map[K[0]]-K[0]:R.map[k]+w-k; };
+  const ex=e=>{ ['doneW','skipW','undone'].forEach(k=>{ if (e[k]) e[k]=to(e[k]); }); ['tmp','more','fx'].forEach(k=>{ if (e[k]&&e[k].w) e[k].w=to(e[k].w); }); if (e.tmp&&e.tmp.ex) ex(e.tmp.ex); };
+  A.program.forEach(d=>d.exercises.forEach(ex)); (A.savedPrograms||[]).forEach(p=>{ p.program.forEach(d=>d.exercises.forEach(ex)); if (p.wk){ p.wk.n=to(p.wk.n); if (p.wk.week) p.wk.week.n=p.wk.n; } });
+  if (A.plans) A.plans=Object.fromEntries(Object.entries(A.plans).map(([w,p])=>[to(Number(w)),p]));
+  ['deloadWeek','deloadSkip','bwSkip'].forEach(k=>{ if (A.settings[k]) A.settings[k]=to(A.settings[k]); });
+  const was=A.currentWeek, first=R.log.filter(e=>e.w===R.cur&&e.date).map(e=>e.date).sort()[0];
+  if (A.week&&A.week.n===was&&A.program.length){ A.week.n=R.cur; if (first&&first<A.week.start) A.week.start=first; if (A.week.auto) A.week.auto=to(A.week.auto); } else delete A.week;
+  A.log=R.log; A.bodyweight=R.bw.sort((a,b)=>a.week-b.week); A.currentWeek=R.cur;
+  if (R.prog==='use'){ A.program=copyOf(R.P); if (old.settings.rangeWidth>0) A.settings.rangeWidth=old.settings.rangeWidth; }
+  if (R.prog==='save') A.savedPrograms=[...(A.savedPrograms||[]),{name:L('Fra den gamle app','From the old app'),date:todayISO(),program:copyOf(R.P)}];
+  A.settings.compoundExercises=[...new Set([...(A.settings.compoundExercises||[]),...(old.settings.compoundExercises||[])])];
+  return to;
+}
+/* Gemmer nyt indhold og stiller skærmen om. to = nye ugenumre til tal, der er skrevet, men ikke gemt */
+function oldShow(to){
+  if (to){ const f=(o,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>{ const a=k.split('|'); if (/^\d+$/.test(a[i])) a[i]=to(Number(a[i])); return [a.join('|'),v]; })); typed=f(typed,0); kept=f(kept,1); }
+  lastSet=null; rirAsk=null; sumWeek=null; focus.day=null; progDay=null; lastDay=null; suPath=null; qOn=false; currentTab=defaultTabForToday(); touch(); saveTyped(); render(); scrollTo(0,0);
+}
+const oldDay=d=>dateOf(d).toLocaleDateString(lang()==='en'?'en-GB':'da-DK',{day:'numeric',month:'short',year:'numeric'}), oldN=(n,a,b,c,d)=>`${n} ${n===1?L(a,c):L(b,d)}`;
+
+function oldSheet(err){
+  sheetMode='old'; openSheet(L('Hent fra den gamle app','Get from the old app'),`<ol class="olds-how"><li>${L('I den gamle app: gå til <b>Indstillinger</b>, tryk <b>Download fuld backup (JSON)</b> og så <b>Kopiér</b>.','In the old app: go to <b>Settings</b>, tap <b>Download full backup (JSON)</b> and then <b>Copy</b>.')}</li><li>${L('Her: hold fingeren på feltet, og vælg <b>Sæt ind</b>.','Here: hold your finger on the field and choose <b>Paste</b>.')}</li></ol>
+    <label class="olds-l" for="old-t">${L('Teksten fra den gamle app','The text from the old app')}</label><textarea class="field" id="old-t" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" ${err?'aria-invalid="true" aria-describedby="old-e"':''}></textarea><p class="err" id="old-e" role="alert">${err||''}</p>
+    <button type="button" class="btn-primary" data-action="old-check">${L('Videre','Continue')}</button>
+    <p class="muted olds-n">${L('Åbn den gamle app dér, hvor du plejer at logge. Er det på en computer, så send teksten til dig selv.','Open the old app where you usually log. If that is on a computer, send the text to yourself.')}</p>`);
+  $o('old-t').value=oldText;
+}
+const $o=id=>document.getElementById(id);
+function oldCheck(){
+  oldText=$o('old-t').value; const r=oldRead(oldText); if (r.err){ $o('old-e').textContent=r.err; $o('old-t').setAttribute('aria-invalid','true'); $o('old-e').scrollIntoView({block:'nearest'}); return; }
+  const R=oldPlan(STATE,r.state), here=STATE.log.length; oldFound=r;
+  if (!R.sets&&!R.kgs&&!R.prog){ $o('old-e').textContent=R.dup?L('Den log er allerede i appen.','That log is already in the app.'):L('Der er ingen log i teksten. Åbn den gamle app dér, hvor du plejer at logge.','There is no log in the text. Open the old app where you usually log.'); return; }
+  const row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`, P=weekSorted(R.P);
+  openSheet(L('Er det din log?','Is this your log?'),`<dl class="cmp olds-c">${R.sets?row(L('Træning','Training'),`${oldN(R.sets,'sæt','sæt','set','sets')} ${L('i','in')} ${oldN(R.weeks,'uge','uger','week','weeks')}`)+(R.from?row(L('Periode','Period'),R.from===R.to?oldDay(R.from):`${oldDay(R.from)} ${L('til','to')} ${oldDay(R.to)}`):''):row(L('Træning','Training'),L('Ingen nye sæt','No new sets'))}${R.kgs?row(L('Kropsvægt','Bodyweight'),oldN(R.kgs,'vejning','vejninger','entry','entries')):''}${R.prog?row(L('Program','Program'),P.map(d=>escHtml(d.title||dayLabel(d.day))).join(', ')):''}</dl>
+    ${here?`<p>${L('Det, du har logget i den nye app, bliver.','What you logged in the new app stays.')} ${R.moved?L(`Ugerne får numre i rækkefølge, så du er nu i uge ${R.cur}.`,`Weeks are numbered in order, so you are now in week ${R.cur}.`):''}${R.dup?` ${L(`${R.dup} sæt er her allerede og bliver sprunget over.`,`${R.dup} ${R.dup===1?'set is':'sets are'} already here and will be skipped.`)}`:''}</p>`:''}
+    ${R.prog==='save'?`<p>${L('Dit nuværende program fortsætter. Det gamle ligger under Program, Skift program.','Your current program continues. The old one is under Program, Switch program.')}</p>`:''}
+    ${r.lost?`<p>${L(`${oldN(r.lost,'linje','linjer')} i teksten kan ikke læses og kommer ikke med.`,`${oldN(r.lost,'','','line','lines')} in the text cannot be read and will be left out.`)}</p>`:''}
+    <button type="button" class="btn-primary" data-action="old-use">${L('Hent min log','Get my log')}</button><button type="button" class="btn-secondary olds-b" data-action="old-back">${L('Tilbage','Back')}</button>`);
+}
+function oldUse(){
+  const before=JSON.stringify(STATE), R=oldPlan(STATE,oldFound.state), to=oldApply(STATE,oldFound.state,R); oldUndo=before; oldText=''; oldFound=null; ensureDefaults(STATE); applyTheme(); oldShow(to);
+  sheetMode='old'; openSheet(L('Din log er hentet','Your log is here'),`<p>${R.sets?L(`${oldN(R.sets,'sæt','sæt')} er lagt ind, og dine vægtforslag bygger videre på dem.`,`${oldN(R.sets,'','','set','sets')} added, and your weight suggestions build on ${R.sets===1?'it':'them'}.`):L('Det er lagt ind.','It has been added.')} ${L('Log fra nu af kun i denne app.','From now on, log only in this app.')}</p><button type="button" class="btn-primary" data-action="old-done">${L('Færdig','Done')}</button><button type="button" class="btn-secondary olds-b" data-action="old-undo">${L('Fortryd','Undo')}</button>`);
+}
+const oldBtn=()=>Profiles.demo()?'':`<button type="button" class="btn-secondary olds-m" data-action="old-open">${L('Hent fra den gamle app','Get from the old app')}</button>`;
+function handleOld(e){
+  const b=e.target.closest('[data-action^="old-"]'); if (!b) return false; const a=b.dataset.action;
+  if (a==='old-open') oldSheet(); else if (a==='old-check') oldCheck(); else if (a==='old-back') oldSheet(); else if (a==='old-use') oldUse(); else if (a==='old-done') sheet.close();
+  else if (a==='old-undo'&&oldUndo){ STATE=ensureDefaults(JSON.parse(oldUndo)); oldUndo=null; typed={}; kept={}; sheet.close(); oldShow(); toast(L('Fortrudt. Alt er, som det var før.','Undone. Everything is as it was.')); }
+  return true;
+}
+/* Sættes teksten ind, går den selv videre. Teksten tages direkte fra udklipsholderen: et felt er mange sekunder om at tage imod tusindvis af linjer */
+sheet.addEventListener('paste',e=>{
+  if (e.target.id!=='old-t') return; const x=e.clipboardData&&e.clipboardData.getData('text'), f=e.target; if (!x) return;
+  e.preventDefault(); f.value=f.value.slice(0,f.selectionStart)+x+f.value.slice(f.selectionEnd); f.blur(); oldCheck();
+});
+sheet.addEventListener('input',e=>{ if (e.target.id==='old-t'){ oldText=e.target.value; $o('old-e').textContent=''; e.target.removeAttribute('aria-invalid'); } });
 function weakPoints(){
   const wks=[...new Set(STATE.log.filter(e=>!e.dl && e.w<STATE.currentWeek && e.w>=STATE.currentWeek-4).map(e=>e.w))], real=wks.length>=2;
   const list=real?STATE.log.filter(e=>wks.includes(e.w)).map(e=>({name:e.ex,sets:1/wks.length,day:e.day})):STATE.program.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:e.sets,day:d.day})));
@@ -4327,7 +4453,7 @@ function handleHistClick(e){
   return false;
 }
 
-sheet.addEventListener('click',e=>handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
+sheet.addEventListener('click',e=>handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
 /* ---------- Datoer og missede dage ---------- */
 const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateOf = s => new Date(s+'T12:00');
@@ -4644,7 +4770,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='48';
+const APPV='49';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4850,7 +4976,7 @@ function renderSettingsPanel(){
   return `
   <section class="settings-panel">
     <h1 class="ptitle">${L('Mere','More')}</h1>
-    ${Profiles.data()}
+    ${Profiles.data()}${oldBtn()}
     ${Profiles.demo()?'':exportBtn}
     ${importPending ? `
     <div class="import-confirm">
@@ -4879,7 +5005,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 48</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 49</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -5102,7 +5228,7 @@ function syncNoteDraftFromDOM(){
 function handleInput(e){ if (KEEP.test(e.target.id)) kept[keepKey(e.target.id)]=e.target.value; if (editDraft&&e.target.closest('.day-panel')){ syncDraftFromDOM(); syncNoteDraftFromDOM(); } if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); if (e.target.id==='f-kg'||e.target.id==='f-reps') rememberTyped(); }
 
 function handleClick(e){
-  if (handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
   if (tabBtn){ mkView=null; svView=null; progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
