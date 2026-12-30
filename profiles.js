@@ -8,7 +8,9 @@
   }
   const N=window.Native, C=window.Cloud||null, $=(q,r)=>(r||document).querySelector(q), en=()=>{ try { if (me&&STATE&&STATE.settings&&STATE.settings.language) return STATE.settings.language==='en'; } catch(e){} try { return N.lang()==='en'; } catch(e){ return false; } };   // i appen gælder det sprog, man har valgt
   const T=(a,b)=>en()?b:a, esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const readP=()=>{ try { return JSON.parse(N.load('profiles')||'[]'); } catch(e){ return []; } }, writeP=p=>N.save('profiles',JSON.stringify(p));
+  const listOf=k=>{ try { const p=JSON.parse(N.load(k)); return Array.isArray(p)?p:null; } catch(e){ return null; } };
+  /* Listen over profiler ligger to steder (version 55), så en ødelagt fil ikke gør, at appen glemmer, hvem der træner */
+  const readP=()=>listOf('profiles')||listOf('profiles-kopi')||[], writeP=p=>{ const s=JSON.stringify(p), ok=N.save('profiles',s); if (ok) N.save('profiles-kopi',s); return ok; };
   let me=null, box=null, tries=0, lockUntil=0;
   const rnd=n=>{ const a=new Uint8Array(n); crypto.getRandomValues(a); return a; }, hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
   const newRec=()=>{ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789', out=[]; while (out.length<12) for (const b of rnd(24)) if (b<A.length*8 && out.length<12) out.push(A[b%A.length]); return out.join('').replace(/(....)(?=.)/g,'$1-'); };
@@ -56,12 +58,18 @@
     const P=readP(), back=P.length?`<button class="link-btn" data-go="list">${T('Tilbage','Back')}</button>`:'';
     if (v==='join') show(`<form data-do="join">${pitch()}<p>${T('Opret en konto, så følger din log med på alle dine telefoner.','Create an account and your log follows you to all your phones.')}</p>${field('p-name',T('Navn','Name'),'text')}${field('p-m',T('E-mail','Email'),'email','username')}${field('p-c1',T('Adgangskode, mindst 8 tegn','Password, at least 8 characters'),'password','new-password')}${field('p-c2',T('Gentag adgangskoden','Repeat the password'),'password','new-password')}<button class="btn-primary">${T('Opret konto','Create account')}</button></form><button class="link-btn" data-go="acc">${T('Jeg har en konto','I have an account')}</button><button class="link-btn" data-go="new">${T('Brug uden konto','Use without an account')}</button>${back}`);
     if (v==='acc') show(`<form data-do="acc"><p>${T('Log ind med din konto.','Log in to your account.')}</p>${field('p-m',T('E-mail','Email'),'email','username')}${field('p-c',T('Adgangskode','Password'),'password','current-password')}<button class="btn-primary">${T('Log ind','Log in')}</button></form><button class="link-btn" data-go="mail">${T('Glemt adgangskode?','Forgot password?')}</button><button class="link-btn" data-go="join">${T('Opret konto','Create account')}</button>${back}`);
-    if (v==='mail') show(`<form data-do="mail"><p>${T('Skriv din e-mail, så sender vi et link til en ny adgangskode.','Enter your email and we will send a link to a new password.')}</p>${field('p-m',T('E-mail','Email'),'email','username')}<button class="btn-primary">${T('Send link','Send link')}</button></form><button class="link-btn" data-go="acc">${T('Tilbage','Back')}</button>`); if (id) sel=P.find(p=>p.id===id);
+    if (v==='mail') show(`<form data-do="mail"><p>${T('Skriv din e-mail, så sender vi et link til en ny adgangskode.','Enter your email and we will send a link to a new password.')}</p>${field('p-m',T('E-mail','Email'),'email','username')}<button class="btn-primary">${T('Send link','Send link')}</button></form><button class="link-btn" data-go="acc">${T('Tilbage','Back')}</button>`); if (id&&v==='login') sel=P.find(p=>p.id===id);
     if (v==='list') show(`<p>${T('Hvem skal træne?','Who is training?')}</p><div class="who">${P.map(p=>`<button data-go="login" data-id="${p.id}"><i>${esc(p.name.slice(0,1).toUpperCase())}</i>${esc(p.name)}</button>`).join('')}</div><button class="link-btn" data-go="${C?'acc':'new'}">${C?T('+ Log ind eller opret','+ Log in or create'):T('+ Ny profil','+ New profile')}</button>`);
     if (v==='new') show(`<form data-do="create">${pitch()}<p>${P.length?T('Opret en ny profil.','Create a new profile.'):T('Opret din profil. Din log bliver gemt på denne telefon.','Create your profile. Your log is saved on this phone.')}</p>${field('p-name',T('Navn','Name'),'text')}${field('p-c1',T('Kode, mindst 4 tegn','Code, at least 4 characters'),'password','new-password')}${field('p-c2',T('Gentag koden','Repeat the code'),'password','new-password')}<button class="btn-primary">${T('Opret profil','Create profile')}</button></form>${C?`<button class="link-btn" data-go="acc">${T('Brug en konto','Use an account')}</button>`:''}${back}`);
     if (v==='login') show(`<form data-do="login"><p>${T('Hej','Hi')} <b>${esc(sel.name)}</b></p>${field('p-c',sel.uid?T('Adgangskode','Password'):T('Kode','Code'),'password','current-password')}<button class="btn-primary">${T('Log ind','Log in')}</button></form><button class="link-btn" data-go="${sel.uid?'mail':'forgot'}">${sel.uid?T('Glemt adgangskode?','Forgot password?'):T('Glemt kode?','Forgot code?')}</button> <button class="link-btn" data-go="list">${T('Skift profil','Switch profile')}</button>`);
     if (v==='forgot') show(`<form data-do="reset"><p>${T('Skriv den gendannelseskode, du fik, da du oprettede profilen.','Enter the recovery code you got when creating the profile.')}</p>${field('p-r',T('Gendannelseskode','Recovery code'),'text')}${field('p-c1',T('Ny kode, mindst 4 tegn','New code, at least 4 characters'),'password','new-password')}${field('p-c2',T('Gentag den nye kode','Repeat the new code'),'password','new-password')}<button class="btn-primary">${T('Gem ny kode','Save new code')}</button></form><button class="link-btn" data-go="login" data-id="${sel.id}">${T('Tilbage','Back')}</button>`);
     if (v==='rec') show(`<p>${T('Skriv denne gendannelseskode ned. Du skal bruge den, hvis du glemmer din kode.','Write down this recovery code. You need it if you forget your code.')}</p><p class="rec">${pendingRec}</p><button class="btn-primary" data-go="enter">${T('Jeg har skrevet den ned','I have written it down')}</button>`);
+    if (v==='broken'){ const K=copies(), sets=n=>`${n} ${T('sæt','sets')}`;
+      show(`<h2>${T('Din log kunne ikke læses','Your log could not be read')}</h2><p>${K.length?T('Filen på telefonen er ødelagt. Appen gemmer en kopi for hver dag, så du kan fortsætte fra en af dem. Det, du har logget efter kopien, mangler.','The file on your phone is damaged. The app keeps a copy for each day, so you can continue from one of them. Anything you logged after the copy is missing.'):T('Filen på telefonen er ødelagt, og der er ingen kopi på telefonen. Har du downloadet dine data, kan du starte tomt og uploade dem under Mere.','The file on your phone is damaged, and there is no copy on the phone. If you have downloaded your data, you can start empty and upload it under More.')}</p>${K.length?`<div class="olds">${K.map((k,i)=>`<button data-go="copy" data-id="${esc(k.d)}">${i?'':T('Fortsæt fra ','Continue from ')}${i?dayTxt(k.d):en()?dayTxt(k.d):dayTxt(k.d).toLowerCase()}<small>${sets(k.n)}${i?'':T(', den nyeste',', the latest')}</small></button>`).join('')}</div>`:''}${badRaw?`<button class="link-btn" data-go="keepbad">${T('Download den ødelagte fil','Download the damaged file')}</button>`:''}<button class="link-btn" data-go="empty">${T('Start med en tom log','Start with an empty log')}</button>`); }
+    if (v==='copy') useCopy(id);
+    if (v==='keepbad') N.saveBackup('workoutmaxing-oedelagt.json',badRaw);
+    if (v==='empty') show(`<h2>${T('Start med en tom log?','Start with an empty log?')}</h2><p>${T('Kopierne bliver på telefonen et par uger og kan hentes under Mere.','The copies stay on your phone for a couple of weeks and can be opened under More.')}</p><button class="btn-primary" data-go="broken">${T('Tilbage','Back')}</button><button class="link-btn" data-go="empty-yes">${T('Ja, start tomt','Yes, start empty')}</button>`);
+    if (v==='empty-yes'){ N.remove(me.id+'-data'); blank=me.id; enter(); }
     if (v==='enter'){ delete sel.recNew; upd(sel); enter(); }
   }
   const two=()=>{ const a=val('p-c1'); if (a.length<4){ err(T('Koden skal være på mindst 4 tegn.','The code must be at least 4 characters.')); return null; } if (a!==val('p-c2')){ err(T('De to koder er ikke ens.','The two codes do not match.')); return null; } return a; };
@@ -99,7 +107,7 @@
       const k=$('#f-kg'), r=$('#f-reps'), o=k&&[k.value,r.value,document.activeElement&&document.activeElement.id]; render();
       if (o&&d&&$('#f-kg')&&(o[2]==='f-kg'||o[2]==='f-reps')){ $('#f-kg').value=o[0]; $('#f-reps').value=o[1]; $('#'+o[2]).focus(); paintBar(); } } };
   function link(){
-    if (!C||!me.uid) return; const raw=N.load(me.id+'-data'); let good=false; try { good=Array.isArray(JSON.parse(raw).log); } catch(e){}
+    if (!C||!me.uid) return; const raw=N.load(me.id+'-data'); const good=!!readable(raw);
     if (!good) N.remove(me.id+'-cloud');            // loggen mangler på telefonen: hent den fra kontoen i stedet for at slette den der
     C.open(me,hooks);
     if (!N.load(me.id+'-cloud')){ if (!me.auto&&!STATE.settings.profileName) STATE.settings.profileName=me.name; if (good) N.save(me.id+'-foerkonto',raw); C.saved(JSON.stringify(STATE)); }
@@ -117,12 +125,29 @@
   /* Helt ny i appen: er der hentet en nyere version, skiftes der med det samme, så ingen skal lukke og åbne appen. Kun når der ikke er noget at miste */
   function newest(){ if (!N.updateReady||!N.updateReady()||N.load(me.id+'-data')) return false; N.applyUpdate(); return true; }
   const untouched=()=>box?!$('.rec',box)&&![...box.querySelectorAll('input')].some(i=>i.value):!!me&&setupMode()==='ask'&&!suPath&&!mkView&&!sheet.open&&!mkAny();
-  function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; N.setSession(me.id); if (!me.lock) N.save('last',me.id); else N.remove('last'); if (newest()) return; if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (!demo) link(); if (window.appFile) appFile(); if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
+  /* Kan loggen på telefonen ikke læses (version 55), må appen ikke starte tom og gemme oven i den. Er loggen på en konto, hentes den derfra. Ellers vælger man en kopi.
+     Den ødelagte fil bliver lagt til side som <profil>-oedelagt. */
+  let refetch=false, badRaw='', blank='';
+  const readable=raw=>{ try { const s=JSON.parse(raw); return s&&typeof s.updatedAt==='string'&&Array.isArray(s.log)&&Array.isArray(s.program)&&s.settings&&typeof s.settings==='object'?s:null; } catch(e){ return null; } };
+  const copies=()=>{ let B=[]; try { B=JSON.parse(N.backups(me.id)||'[]'); } catch(e){} const out=[]; for (const d of B){ if (out.length===3) break; const s=readable(N.backup(me.id,d)); if (s) out.push({d,n:s.log.length}); } return out; };
+  function broken(){
+    if (blank===me.id) return false; const raw=N.load(me.id+'-data'); if (raw?readable(raw):!me.uid&&N.backups(me.id).length<3) return false;
+    let joined=false; try { joined=!!JSON.parse(N.load(me.id+'-cloud')).joined; } catch(e){}
+    if (me.uid&&(joined||!raw&&!copies().length)){ if (raw){ N.save(me.id+'-oedelagt',raw); N.remove(me.id+'-data'); } refetch=joined; return false; }   // link() henter loggen fra kontoen
+    badRaw=raw; if (raw) N.save(me.id+'-oedelagt',raw); go('broken'); return true;
+  }
+  const dayTxt=d=>{ const x=new Date(d+'T12:00'); if (isNaN(x)) return d; const s=x.toLocaleDateString(en()?'en-GB':'da-DK',{weekday:'long',day:'numeric',month:'long'}); return s[0].toUpperCase()+s.slice(1); };
+  function useCopy(d){
+    const raw=N.backup(me.id,d); if (!readable(raw)) return;
+    N.remove(me.id+'-data'); if (!N.save(me.id+'-data',raw)) return err(T('Kopien kunne ikke gemmes. Telefonen er måske fuld.','The copy could not be saved. Your phone may be full.'));   // fjernes først, så den ødelagte fil ikke bliver dagens kopi
+    enter(); toast(T('Din log er tilbage.','Your log is back.'));
+  }
+  function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; if (me.lock){ me.lock=false; upd(me); } N.setSession(me.id); N.save('last',me.id); if (newest()) return; if (!demo&&broken()) return; if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (blank===me.id){ blank=''; touch(); } if (!demo) link(); if (window.appFile) appFile(); if (refetch){ refetch=false; openSheet(T('Loggen på telefonen kunne ikke læses','The log on this phone could not be read'),`<p>${T('Den bliver hentet fra din konto i stedet. Det, du har logget siden sidste synkronisering, kan mangle.','It is fetched from your account instead. Anything you logged since the last sync may be missing.')}</p><button type="button" class="btn-primary" data-action="close-sheet">OK</button>`); } if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
   window.Profiles={
     inside:()=>!!me&&!box,
     start(cb){
       begin=cb; demo=N.load('testdata')==='1'; if (demo) N.remove('testdata'); upNext=N.load('aabn-upload')==='1'; if (upNext) N.remove('aabn-upload'); const P=readP(), id=N.session()||N.load('last'); sel=P.find(p=>p.id===id);
-      if (sel && (!sel.lock || N.session()===sel.id)) return enter();
+      if (P.length&&!listOf('profiles-kopi')) writeP(P); if (sel) return enter();   // "Kræv kode, hver gang" er fjernet i version 55. Havde man den slået til, skrives koden én sidste gang, for 'last' var ikke gemt
       if (!P.length) go(C?'join':'new'); else if (P.length===1) go('login',P[0].id); else go('list');
     },
     demo:()=>demo,
@@ -139,7 +164,7 @@
       const B=demo?[]:JSON.parse(N.backups(me.id)||'[]'), btn=(k,p,l)=>`<button type="button" data-app="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`;
       return `<h2>${T('Dine data','Your data')}</h2><p class="lede-small">${demo?T('Download gemmer din rigtige log, ikke testdata. Upload afslutter testdata først.','Download saves your real log, not the test data. Upload exits the test data first.'):T('Download gemmer log, program og mål i én fil, fx i Google Drev. Upload henter dem ind igen.','Download saves your log, program and goals in one file, for example in Google Drive. Upload brings them back.')}</p>
         <div class="dbtns">${btn('save','M12 4v11M7 10.5l5 5 5-5M5 20h14',T('Download data','Download data'))}${btn('open','M12 16V5M7 9.5l5-5 5 5M5 20h14',T('Upload data','Upload data'))}</div>
-        ${B.length?`<details class="picker"><summary>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}</summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(b)}</button>`).join('')}</div></details>`:''}`;
+        ${B.length?`<details class="picker copies"><summary><span>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}<small>${T('Én for hver dag, du har brugt appen','One for each day you used the app')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(dayTxt(b))}</button>`).join('')}</div></details>`:''}`;
     },
     /* Før upload: vis, hvad der er i kopien, og hvad der er i appen nu */
     askReset(){
@@ -152,7 +177,7 @@
     },
     html(){
       if (demo) return '';
-      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="lock" aria-pressed="${!!me.lock}">${T('Kræv kode, hver gang appen åbnes','Ask for the code every time')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button>${me.uid?'':`<button type="button" data-app="rec">${T('Ny gendannelseskode','New recovery code')}</button>`}</div>
+      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button>${me.uid?'':`<button type="button" data-app="rec">${T('Ny gendannelseskode','New recovery code')}</button>`}</div>
         ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}`;
     },
     /* Skriv et forslag til den, der laver appen. Kræver en konto, så ingen udefra kan fylde databasen */
@@ -168,7 +193,6 @@
     if (a==='reset-yes'&&!demo){ sheet.close(); resetLog(); }
     if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
-    if (a==='lock'){ me.lock=!me.lock; upd(me); if (me.lock) N.remove('last'); else N.save('last',me.id); render(); }
     if (a==='save'){ savingSheet=false; shSaving=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
     if (a==='open'){ shPick=false; if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));

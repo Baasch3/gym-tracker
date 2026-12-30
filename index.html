@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-rsCPh5uy2vDw0JF4jKNKuYEx0WU43dRlRqaIQziVOv8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-PStuBZiaHipC1KAZpoJ1CbQRXqLZl5H52KVF1bTIZIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -863,7 +863,7 @@ button:not(:disabled):active,summary:active{opacity:.55}.go:active,.step div but
 /* Skivernes farver: rød, blå, gul, grøn, sort og to til uger med seks og syv dage */
 :root,.c4{--c:#2b3037;--cr:43,48,55;--on:#fff;--onr:255,255,255}.c0{--c:#c81e2c;--cr:200,30,44;--on:#fff;--onr:255,255,255}.c1{--c:#1450b4;--cr:20,80,180;--on:#fff;--onr:255,255,255}.c2{--c:#f6c21a;--cr:246,194,26;--on:#15181c;--onr:21,24,28}.c3{--c:#0c7a45;--cr:12,122,69;--on:#fff;--onr:255,255,255}.c5{--c:#6a35a8;--cr:106,53,168;--on:#fff;--onr:255,255,255}.c6{--c:#0b6f7c;--cr:11,111,124;--on:#fff;--onr:255,255,255}
 :root[data-theme="dark"] .c4{--c:#e9ebed;--cr:233,235,237;--on:#15181c;--onr:21,24,28}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .c4{--c:#e9ebed;--cr:233,235,237;--on:#15181c;--onr:21,24,28}}
-:root,.c0,.c1,.c2,.c3,.c4,.c5,.c6{--on2:rgba(var(--onr),.88)}
+:root,.c0,.c1,.c2,.c3,.c4,.c5,.c6{--on2:rgba(var(--onr),.88);--tile:rgba(var(--onr),.14)}.c3,.c6{--tile:rgba(0,0,0,.16)}
 body{font:16px/1.45 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 button,input,select,textarea{font-family:inherit}
 h1,h2,h3,.settings-subhead{font-family:Archivo,sans-serif!important;font-stretch:114%;font-weight:800!important;letter-spacing:-.02em;line-height:1.08!important}
@@ -923,7 +923,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 .today b.txt{font-size:clamp(1.25rem,6.4vw,1.8rem);letter-spacing:-.03em;white-space:normal;text-align:right;line-height:1.05}.today.long b{font-size:1.5rem}.today.long p{flex-wrap:wrap}
 .why,.today+.why{margin:6px 0 0;font-size:1rem;line-height:1.35;color:var(--on)}.why b{color:inherit}
 .bar-pic{margin:8px 0 0;text-align:left;font-size:1rem;color:var(--on)}.bar-pic svg{height:auto;max-width:none;margin:0}.bar-pic p{margin:5px 0 0;line-height:1.35}
-.exnote,.stage .day-note,.warm,.ssline{background:rgba(var(--onr),.14);color:var(--on)}.exnote{margin:8px 0 2px}.exnote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.exnote,.stage .day-note,.warm,.ssline{background:var(--tile);color:var(--on)}.exnote{margin:8px 0 2px}.exnote span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #entry .day-note{margin:0 16px 12px}#entry .warm{margin:0 16px 14px;font-weight:650;font-size:1.1rem}
 .steps{gap:10px;margin:0;padding:14px 16px 0;max-width:none}
 .step{padding:8px;border-radius:16px;background:var(--bg);color:var(--ink)}
@@ -931,9 +931,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 .step input{height:52px;color:var(--ink);font:800 2.9rem/1 Archivo,sans-serif;font-size:2.9rem!important;font-stretch:108%;letter-spacing:-.045em;border-radius:10px}.step input::placeholder{color:var(--ink-soft)}.step input:focus,.step input:focus-visible{outline:0;background:var(--fill)}
 .step div button{min-height:48px;border-radius:11px;background:var(--fill);font-weight:700;font-size:calc(1.1rem*var(--fb,1));white-space:nowrap}.step div button:active{background:var(--border)}
 .chips{margin:0;padding:10px 16px 0}.chips button{min-height:46px;border:0;border-radius:12px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(var(--onr),.45)}
-.chips button.logged{background:rgba(var(--onr),.17);box-shadow:none}.chips button.now{box-shadow:inset 0 0 0 3px var(--on)}.chips button.add{font-weight:650}
+.chips button.logged{background:var(--tile);box-shadow:none}.chips button.now{box-shadow:inset 0 0 0 3px var(--on)}.chips button.add{font-weight:650}
 .chips .pop{animation:pop .3s cubic-bezier(.2,.9,.3,1.25)}@keyframes pop{from{transform:scale(.88);opacity:.3}}
-.tools,.shero .tools{gap:8px;margin:0}.stage .tools{padding:10px 16px 0}.tools button,.shero .tools button{min-height:46px;border:0;border-radius:12px;background:rgba(var(--onr),.14);color:var(--on);font-weight:650}
+.tools,.shero .tools{gap:8px;margin:0}.stage .tools{padding:10px 16px 0}.tools button,.shero .tools button{min-height:46px;border:0;border-radius:12px;background:var(--tile);color:var(--on);font-weight:650}
 #entry{padding-bottom:16px}
 .done{padding:18px 16px 18px}.done .bars{padding:0;margin-bottom:16px}.done h2{font-size:2.1rem}.done .tools{padding:12px 0 0}.done .tools:empty{display:none}
 .sum{grid-template-columns:auto auto auto;justify-content:space-between}.sum span{color:var(--on);font-size:1rem}.sum b{font-size:clamp(1.6rem,8.6vw,2.2rem)}
@@ -968,7 +968,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 /* Styrke */
 .shero{margin:0 -16px;padding:16px 16px 18px;color:var(--on)}.sname b{font-size:1.75rem}.sname span{border-radius:12px;background:var(--on);color:var(--c);font-weight:700}
 .snum strong{font-size:5.2rem;letter-spacing:-.06em}.snum em{font-size:1.6rem;color:inherit}.sset b{font-size:1.3rem}.sset,.sgrow{color:inherit}.st{font-size:13px;fill:var(--on)}.sr{font-weight:700}.sl{stroke-width:4}.sa{fill:rgba(var(--onr),.12)}.sg{stroke:var(--on)}
-.shero .sinfo,.sbar,.shero .meter{background:rgba(var(--onr),.14)}.sbar{background:rgba(var(--onr),.24)}.sbar i{background:var(--on)}.srec p b,.snext p:first-child b{font-size:1.3rem}.smax b{font-size:1.7rem}.smax button{border-radius:12px;font-weight:700;color:var(--c)}.srec,.snext,.smax{border-color:rgba(var(--onr),.25)}
+.shero .sinfo,.sbar,.shero .meter{background:var(--tile)}.sbar{background:rgba(var(--onr),.24)}.sbar i{background:var(--on)}.srec p b,.snext p:first-child b{font-size:1.3rem}.smax b{font-size:1.7rem}.smax button{border-radius:12px;font-weight:700;color:var(--c)}.srec,.snext,.smax{border-color:rgba(var(--onr),.25)}
 .srow{grid-template-columns:10px minmax(0,1fr) 62px 84px}.plt{width:10px;height:36px;border-radius:3px;background:var(--c)}.sn>span{text-decoration:none;font-weight:650}.srow>b{font-size:1.2rem}.spark{width:62px;stroke:var(--ink);stroke-width:2.5}.spark circle{fill:var(--ink)}.srow:active{background:none;box-shadow:none}
 .goal .top2 b{font-size:1.1rem}
 /* Krop */
@@ -1110,7 +1110,7 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .su-ask .link-btn,.gate .link-btn{background:rgba(255,255,255,.12);color:#fff}.gate .link-btn{margin:0 8px 8px 0}
 .su-ask .link-btn{margin-top:28px}
 .hbtn,.stage .hbtn,.slist .hbtn,.prs .hbtn{text-decoration:none;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--fill)}
-.stage .hbtn{background:rgba(var(--onr),.14);margin-top:8px;line-height:1.3}
+.stage .hbtn{background:var(--tile);margin-top:8px;line-height:1.3}
 .gate .btn-primary{margin-bottom:14px}
 /* Version 45 */
 .su-list button[aria-pressed=true] small{color:#15181c}
@@ -1162,6 +1162,9 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 /* Version 54: muskler på egne øvelser, og dropsæt */
 .nomus{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--fill)}.nomus p{margin:0;overflow-wrap:anywhere}.nomus .btn-secondary{width:100%;margin:10px 0 0;background:var(--bg);overflow-wrap:anywhere}
 .tools .dsb[aria-pressed="true"]{background:var(--on);color:var(--c)}.musopts+.q{margin-top:20px}
+/* Version 55: listen med kopier kan ses at kunne foldes ud, og skærmen, når loggen ikke kan læses */
+.copies summary{list-style:none;justify-content:space-between;gap:12px;color:var(--ink);padding:0 2px}.copies{margin:14px 0 18px}.copies[open] .opts{margin-top:10px}.copies summary::-webkit-details-marker{display:none}.copies summary svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.copies[open] summary svg{transform:rotate(180deg)}.copies summary small{display:block;font-weight:450;font-size:1rem;color:var(--ink-soft)}
+.gate h2{font-size:1.6rem;line-height:1.15;margin:0 0 10px}.gate .olds{display:grid;gap:8px;margin:0 0 14px}.gate .olds button{min-height:52px;border:0;border-radius:12px;padding:8px 14px;text-align:left;font:inherit;font-weight:650;color:#fff;background:rgba(255,255,255,.12)}.gate .olds small{display:block;font-weight:450;opacity:.88}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -3021,7 +3024,7 @@ function cleanBackup(p){
   const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x), str=x=>typeof x==='string'&&x.trim()!=='', iso=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(dateOf(x)), n=v=>typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?num(v):NaN;
   if (!obj(p)||!Array.isArray(p.program)||!Array.isArray(p.log)||!obj(p.settings)) return null; let lost=0;
   const list=(A,f)=>A===undefined?undefined:(Array.isArray(A)?A:(lost++,[])).filter(x=>{ const ok=obj(x)&&f(x); if (!ok) lost++; return ok; });
-  const exOk=e=>{ if (!obj(e)||!str(e.name)) return false; const t=n(e.target), s=n(e.sets); e.target=t>=1?t:8; if (e.sets!==undefined) e.sets=s>=1?Math.min(10,Math.round(s)):3; if (e.tmp&&!(obj(e.tmp)&&(!e.tmp.ex||exOk(e.tmp.ex)))) delete e.tmp; return true; };
+  const exOk=e=>{ if (!obj(e)||!str(e.name)) return false; const t=n(e.target), s=n(e.sets); e.target=t>=1?t:8; if (e.sets!==undefined) e.sets=s>=1?Math.min(10,Math.round(s)):3; if (e.tmp&&!(obj(e.tmp)&&(!e.tmp.ex||exOk(e.tmp.ex)))) delete e.tmp; if (e.fx!==undefined&&!(obj(e.fx)&&GROUPS.some(g=>g[0]===e.fx.g)&&['n','to','w'].every(k=>e.fx[k]===undefined||typeof e.fx[k]==='number'))) delete e.fx; return true; };
   const progOk=P=>{ const seen=new Set(); return list(P,d=>{ if (!ALL_WEEKDAYS.includes(d.day)||seen.has(d.day)||!Array.isArray(d.exercises)) return false; seen.add(d.day); d.title=typeof d.title==='string'?d.title:''; if (typeof d.subtitle!=='string') d.subtitle=''; d.exercises=list(d.exercises,exOk); if (d.notes!==undefined) d.notes=list(d.notes,x=>typeof x.text==='string'); return true; }); };
   p.program=progOk(p.program);
   p.log=list(p.log,e=>{ const w=n(e.w), s=n(e.s), r=n(e.r), k=n(e.k==null?0:e.k); if (!(Number.isInteger(w)&&w>=1&&Number.isInteger(s)&&s>=1&&r>0&&k>=0&&isFinite(r)&&isFinite(k)&&str(e.ex)&&str(e.day))) return false; Object.assign(e,{w,s,r,k}); if (e.date!==undefined&&!iso(e.date)) delete e.date; if (e.km!==undefined&&!((e.km=n(e.km))>0&&isFinite(e.km))) delete e.km; return true; });
@@ -3029,10 +3032,13 @@ function cleanBackup(p){
   p.goals=list(p.goals,g=>{ g.kg=n(g.kg); g.reps=n(g.reps); return str(g.ex)&&g.kg>=0&&g.reps>=1; });
   p.maxes=list(p.maxes,m=>{ m.kg=n(m.kg); return str(m.ex)&&m.kg>0&&iso(m.date); });
   p.measures=list(p.measures,m=>{ if (!iso(m.date)) return false; MEAS.forEach(([k])=>{ if (m[k]!==undefined&&!((m[k]=n(m[k]))>0)) delete m[k]; }); return MEAS.some(([k])=>m[k]!==undefined); });
-  p.savedPrograms=list(p.savedPrograms,q=>{ if (!Array.isArray(q.program)) return false; q.program=progOk(q.program); if (!str(q.name)) q.name=q.program.map(d=>d.title).join(', '); return q.program.length>0; });
+  p.savedPrograms=list(p.savedPrograms,q=>{ if (!Array.isArray(q.program)) return false; q.program=progOk(q.program); if (!iso(q.date)) q.date=todayISO(); if (!str(q.name)) q.name=q.program.map(d=>d.title).join(', '); return q.program.length>0; });
   for (const k of ['week','exNotes','steps','bars','extra','plans','exMus']) if (p[k]!==undefined&&!obj(p[k])) delete p[k];
+  // Én forkert note eller vægt må ikke vælte siden: den forkerte linje tages ud, resten bliver (version 55)
+  const vals=(k,f)=>{ if (p[k]) for (const n of Object.keys(p[k])) if (!f(p[k][n])){ delete p[k][n]; lost++; } }, pos=x=>typeof x==='number'&&x>0&&isFinite(x);
+  vals('exNotes',str); vals('steps',pos); vals('bars',pos); vals('extra',str); vals('plans',obj); vals('exMus',obj);
   if (p.week&&!(iso(p.week.start)&&obj(p.week.moves)&&Array.isArray(p.week.skip))) delete p.week;
-  if (p.settings.planner!==undefined&&!(obj(p.settings.planner)&&Array.isArray(p.settings.planner.days)&&Array.isArray(p.settings.planner.avoid))) delete p.settings.planner;
+  if (p.settings.planner!==undefined&&!(obj(p.settings.planner)&&Array.isArray(p.settings.planner.days)&&Array.isArray(p.settings.planner.avoid)&&(p.settings.planner.goal===undefined||['muscle','strength','health'].includes(p.settings.planner.goal)))) delete p.settings.planner;
   if (p.settings.compoundExercises!==undefined&&!Array.isArray(p.settings.compoundExercises)) delete p.settings.compoundExercises;
   p.currentWeek=p.log.reduce((m,e)=>Math.max(m,e.w),Math.max(1,Math.floor(n(p.currentWeek))||1));
   for (const k of Object.keys(p)) if (p[k]===undefined) delete p[k];
@@ -3519,7 +3525,7 @@ function logXlsx(){
   const str=(v,s)=>`<c t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${tx(v)}</t></is></c>`, n=v=>Number.isFinite(v)?`<c><v>${v}</v></c>`:'<c/>', day=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?`<c s="1"><v>${Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5)+25569}</v></c>`:'<c/>';
   const H=[...t('csvHeaders')]; H.splice(6,0,L('Sekunder','Seconds')); H.push('Km',L('Dropsæt','Drop set'));
   const log=[...STATE.log].sort((a,b)=>a.w-b.w||String(a.date||'').localeCompare(String(b.date||'')));
-  const rows=log.map(e=>{ const sec=e.u==='s'; return `<row>${day(e.date)}${n(e.w)}${str(dayDisplayName(e.day))}${str(e.ex)}${n(e.s)}${sec?'<c/>':n(e.r)}${sec?n(e.r):'<c/>'}${n(e.k)}${sec?'<c/>':n(round2(e.r*e.k))}${n(e.km)}${e.ds?str(L('ja','yes')):'<c/>'}</row>`; }).join('');
+  const rows=log.map(e=>{ const sec=e.u==='s'; return `<row>${day(e.date)}${n(e.w)}${str(dayDisplayName(e.day))}${str(e.ex)}${n(setNo(e))}${sec?'<c/>':n(e.r)}${sec?n(e.r):'<c/>'}${n(e.k)}${sec?'<c/>':n(round2(e.r*e.k))}${n(e.km)}${e.ds?str(L('ja','yes')):'<c/>'}</row>`; }).join('');
   return zipB64([
     ['[Content_Types].xml',`${X}<Types xmlns="${S}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
     ['_rels/.rels',`${X}<Relationships xmlns="${S}package/2006/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
@@ -4066,7 +4072,9 @@ function weekOf(date){
   if (same) return same.w; if (mon===mondayOf(todayISO())) return cur;
   const old=D.filter(e=>e.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0], w=old?old.w:D.length?Math.min(...D.map(e=>e.w)):cur; return w===cur?cur-1:w;
 }
-const soloNext = (w,ex,not) => Math.max(0,...STATE.log.filter(e=>e.w===w&&isSolo(e)&&e.ex===ex&&!(not&&not.has(e))).map(e=>e.s))+1;
+/* Nummeret er lavet af tiden og et tilfældigt tal (version 55), så to telefoner aldrig giver hver sin tur det samme nummer og overskriver hinanden. Det vises ikke; setNo giver 1, 2, 3 */
+const soloNext = (w,ex) => { let s=Math.max(1,Date.now()-176e10)*100+Math.floor(Math.random()*100); while (STATE.log.some(e=>e.w===w&&isSolo(e)&&e.ex===ex&&e.s===s)) s++; return s; };
+const setNo = e => isSolo(e)?STATE.log.filter(x=>x.w===e.w&&isSolo(x)&&x.ex===e.ex&&x.s<=e.s).length:e.s;
 function cardioLog(){
   const r=cardioRead(); if (!r) return; const x=cd.x, km=cd.km.trim()===''?0:num(cd.km), bad=badKm(km);
   if (bad){ toast(bad); document.getElementById('cd-km').focus(); return; }
@@ -4116,7 +4124,7 @@ function fixStore(){
     if (r.fresh&&r.r.trim()==='') return;
     const C=cardioOf(g.ex), km=C&&r.k.trim()!==''?num(r.k):0, k=C||r.k.trim()===''?0:num(r.k), n=C?cSec(r.r):num(r.r);
     if (r.e){ if (r.e.k!==k||r.e.r!==n||C&&(r.e.km||0)!==km){ r.e.k=k; r.e.r=n; if (C) setKm(r.e,km); } return; }
-    const b=r.like, s=Math.max(0,...STATE.log.filter(e=>e.w===b.w&&e.day===b.day&&e.ex===b.ex&&!kill.has(e)).map(e=>e.s))+1, e={...b,s,k,r:n}; delete e.rir; delete e.ds; setKm(e,km);
+    const b=r.like, s=isSolo(b)?soloNext(b.w,b.ex):Math.max(0,...STATE.log.filter(e=>e.w===b.w&&e.day===b.day&&e.ex===b.ex&&!kill.has(e)).map(e=>e.s))+1, e={...b,s,k,r:n}; delete e.rir; delete e.ds; setKm(e,km);
     let i=-1; STATE.log.forEach((y,j)=>{ if (y.w===b.w&&y.day===b.day&&y.ex===b.ex) i=j; }); if (i<0) STATE.log.forEach((y,j)=>{ if (y.w===b.w&&y.day===b.day) i=j; }); STATE.log.splice(i<0?STATE.log.length:i+1,0,e);
   }));
   STATE.log=STATE.log.filter(e=>!kill.has(e)); if (kill.has(lastSet)) lastSet=null; if (kill.has(rirAsk)) rirAsk=null;
@@ -5154,7 +5162,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='54';
+const APPV='55';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5388,7 +5396,7 @@ function renderSettingsPanel(){
     <p class="lede-small">${t('restLede')}</p>${alarmNote()}
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
-    <p class="credit">${L('Indhold: version','Content: version')} 54</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 55</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -5576,7 +5584,7 @@ function buildCsvText(){
   const sorted = [...STATE.log].sort((a,b)=> a.w - b.w || String(a.date||'').localeCompare(String(b.date||'')));
   const lines = [header.join('\t')];
   sorted.forEach(e => {
-    const row = [e.date || '', e.w, dayDisplayName(e.day), e.ex, e.s, cardioOf(e.ex)&&e.u==='s'?cTxt(e):fmtNum(e.r)+(e.u==='s'?' '+SEK():''), fmtNum(e.k), fmtNum(e.u==='s'?0:e.r*e.k)];
+    const row = [e.date || '', e.w, dayDisplayName(e.day), e.ex, setNo(e), cardioOf(e.ex)&&e.u==='s'?cTxt(e):fmtNum(e.r)+(e.u==='s'?' '+SEK():''), fmtNum(e.k), fmtNum(e.u==='s'?0:e.r*e.k)];
     lines.push(row.map(csvEscape).join('\t'));
   });
   return lines.join('\r\n');
