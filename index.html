@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-bq9vvJro1VgjIYw1y7iZo889xg5vpNRi2+tYiod9K5I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-rsCPh5uy2vDw0JF4jKNKuYEx0WU43dRlRqaIQziVOv8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1151,6 +1151,17 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .sh-o{width:100%;resize:none;font-size:1rem;line-height:1.45}.sh-ok{margin:10px 0 0;font-weight:650;color:var(--good)}.sh-ok:empty{display:none}
 .sheet .sh-n{margin:0;font-size:1.375rem;font-weight:750;overflow-wrap:anywhere}.sh-n+p{margin:2px 0 0}.sh-d{margin-top:22px}.sh-d li span:first-child{min-width:0;overflow-wrap:anywhere}.sh-d small{display:block;font-size:.875rem;color:var(--ink-soft)}
 .sheet .in>p:has(+.sh-o){margin-top:0}#sh-o{margin-top:12px}
+/* Version 52 */
+.restday{margin:0 0 10px;line-height:1.35;color:var(--ink-soft)}.restday b{color:var(--ink);font-weight:650}
+.stage .titlerow .daname{display:block;margin:0;font-size:1rem;line-height:1.2;color:inherit}.stage .titlerow .daname+.hbtn{margin-top:4px;padding-top:3px;padding-bottom:3px;min-height:44px;line-height:1.2}
+.gate .pitch{font-size:1.2rem;font-weight:600;line-height:1.35}
+/* Version 53 */
+.unsaved{display:flex;align-items:center;gap:12px;margin:8px 12px;padding:10px 12px;border-radius:12px;background:#8f1d1d;color:#fff}.unsaved p{flex:1;margin:0;font-size:1rem;line-height:1.3}.unsaved b{display:block;font-size:1rem}.unsaved button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:#fff;color:#15181c;font-family:inherit;font-size:1rem;font-weight:700}
+#lib-grid button{content-visibility:auto;contain-intrinsic-size:auto 128px}
+.noapp{max-width:32rem;margin:0 auto;padding:18vh 24px;font-size:1.125rem;line-height:1.5}.noapp h1{margin:0 0 12px}.noapp p{margin:0 0 10px}
+/* Version 54: muskler på egne øvelser, og dropsæt */
+.nomus{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--fill)}.nomus p{margin:0;overflow-wrap:anywhere}.nomus .btn-secondary{width:100%;margin:10px 0 0;background:var(--bg);overflow-wrap:anywhere}
+.tools .dsb[aria-pressed="true"]{background:var(--on);color:var(--c)}.musopts+.q{margin-top:20px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1447,7 +1458,7 @@ function loadOf(e){ return e.k + bodyOf(e.ex,e.w); }
 function num(v){ const s=String(v).trim().replace(',','.'); return /^-?(\d+\.?\d*|\.\d+)\s*[a-zæøå]*\.?$/i.test(s)&&!/^-?[\d.]+e/i.test(s)?parseFloat(s):NaN; }
 function kgText(name,k){ return cardioOf(name) ? '' : freeEx(name) ? (freeEx(name).eq==='band'?L('elastik','band'):t('bwShort')) : helped(name) ? L('med hjælp','with help') : carried(name) ? (k?`${fmtLoad(k)} kg`:L('vælg vægt','choose weight')) : kindOf(name)==='bw' ? (k ? `+${fmtLoad(k)} kg` : t('bwShort')) : `${fmtLoad(k)} kg`; }
 function fmtLoad(k){ const s=String(Math.round(k*100)/100); return lang()==='en' ? s : s.replace('.', ','); }
-function setText(e){ if (e.u==='s'&&cardioOf(e.ex)) return cTxt(e); if (e.u==='s') return `${fmtLoad(e.r)} ${SEK()}${e.k?` × ${kgText(e.ex,e.k)}`:''}`; return `${fmtLoad(e.r)} × ${kgText(e.ex,e.k)}`; }
+function setText(e){ if (e.u==='s'&&cardioOf(e.ex)) return cTxt(e); if (e.u==='s') return `${fmtLoad(e.r)} ${SEK()}${e.k?` × ${kgText(e.ex,e.k)}`:''}`; return `${fmtLoad(e.r)} × ${kgText(e.ex,e.k)}${e.ds?' '+dropWord():''}`; }
 
 function loggedSet(day,ex,s){ return STATE.log.find(e=>e.w===STATE.currentWeek && e.day===day && e.ex===ex && e.s===s); }
 function daySets(day,ex){ return STATE.log.filter(e=>e.w===STATE.currentWeek && e.day===day && e.ex===ex).sort((a,b)=>a.s-b.s); }
@@ -1542,26 +1553,26 @@ function handleFocusClick(e){
   if (a==='focus-set'){ focus.set=Number(b.dataset.set); render(); return true; }
   if (a==='extra-set'){ if (ex.doneW){ ex.undone=ex.doneW; delete ex.doneW; } else ex.more={w:STATE.currentWeek,n:setTotal(d.day,ex)+1-baseSets(ex,d.day)}; focus.set=null; touch(); render(); return true; }
   if (a==='warmup'){ focus.warm=!focus.warm; const k=document.getElementById('f-kg').value, r=document.getElementById('f-reps').value; render(); document.getElementById('f-kg').value=k; document.getElementById('f-reps').value=r; paintBar(); return true; }
-  if (a==='undo-set'){ STATE.log=STATE.log.filter(x=>x!==lastSet); const i=d.exercises.findIndex(x=>x.name===lastSet.ex); if (i>=0) focus.ex=i; focus.set=null; lastSet=null; saveTyped(); setRest(null); touch(); render(); toast(t('setUndone')); return true; }
+  if (a==='undo-set'){ STATE.log=STATE.log.filter(x=>x!==lastSet); const i=d.exercises.findIndex(x=>x.name===lastSet.ex); const sw=i>=0&&i!==focus.ex; if (i>=0) focus.ex=i; focus.set=null; lastSet=null; saveTyped(); setRest(null); touch(); render(); if (sw) scrollTo(0,0); toast(t('setUndone')); return true; }
   if (a==='delete-set'){ const x=loggedSet(d.day,ex.name,Number(b.dataset.set)); if (x) askDelete(L(`Slet sæt ${x.s}?`,`Delete set ${x.s}?`),`${escHtml(x.ex)}: ${setText(x)}. ${NOUNDO()}`,L('Slet sættet','Delete set'),()=>{ STATE.log=STATE.log.filter(y=>y!==x); focus.set=null; touch(); render(); toast(L('Sættet er slettet.','Set deleted.')); }); return true; }
   if (a==='finish-set'){
     const kEl=document.getElementById('f-kg'), rEl=document.getElementById('f-reps');
     const C=cardioOf(ex.name), km=C&&kEl.value.trim()!==''?num(kEl.value):0, k=C||kEl.value.trim()===''&&(ex.kind==='bw'||isTimed(ex.name))?0:num(kEl.value), r=C?cSec(rEl.value):num(rEl.value), s=Number(b.dataset.set);
-    if (C&&(badMin(r)||badKm(km))){ toast(badMin(r)||badKm(km)); (badMin(r)?rEl:kEl).focus(); return true; }
-    if (isNaN(k)||k<0){ toast(t('needKg')); kEl.focus(); return true; }
-    if (isNaN(r)||r<=0){ toast(isTimed(ex.name)?L('Skriv antal sekunder først.','Enter the seconds first.'):t('needReps')); rEl.focus(); return true; }
-    const odd=badKg(k)||badReps(ex.name,r); if (odd){ toast(odd); (badKg(k)?kEl:rEl).focus(); return true; }
+    if (C&&(badMin(r)||badKm(km))){ toastBad(badMin(r)||badKm(km)); (badMin(r)?rEl:kEl).focus(); return true; }
+    if (isNaN(k)||k<0){ toastBad(t('needKg')); kEl.focus(); return true; }
+    if (isNaN(r)||r<=0){ toastBad(isTimed(ex.name)?L('Skriv antal sekunder først.','Enter the seconds first.'):t('needReps')); rEl.focus(); return true; }
+    const odd=badKg(k)||badReps(ex.name,r); if (odd){ toastBad(odd); (badKg(k)?kEl:rEl).focus(); return true; }
     const far=farOff(ex.name,k,r,loggedSet(d.day,ex.name,s)); if (far){ sureSheet(far); return true; }
-    delete typed[typedKey(d.day,ex.name,s)];
+    dropBad(); delete typed[typedKey(d.day,ex.name,s)];
     const old=loggedSet(d.day,ex.name,s);
     if (old){ old.k=k; old.r=r; if (C) setKm(old,km); focus.set=null; touch(); render(); return true; }
-    const entry={w:STATE.currentWeek, day:d.day, ex:ex.name, s, r, k, t:goalOf(ex), ...(ex.st?{st:ex.st}:{}), ...(isTimed(ex.name)?{u:'s'}:{}), ...(km>0?{km}:{}), p:d.title, date:sessionDate(), ...(isDeload()?{dl:true}:{})};
+    const ds=k>0&&isDrop(d,ex,s,null); dropKey=''; const entry={w:STATE.currentWeek, day:d.day, ex:ex.name, s, r, k, t:goalOf(ex), ...(ds?{ds:1}:{}), ...(ex.st?{st:ex.st}:{}), ...(isTimed(ex.name)?{u:'s'}:{}), ...(km>0?{km}:{}), p:d.title, date:sessionDate(), ...(isDeload()?{dl:true}:{})};
     STATE.log.push(entry); setDoneAt=e.timeStamp; popSet=entry; keepPlan(); lastSet=entry; saveTyped(); focus.set=null; wk().at=[Date.now(),entry.date,d.day]; delete wk().was; delete ex.undone;
     if (isRecord(entry,STATE.log)) toast(t('newPr',ex.name));
     rirAsk = null;
     touch();
-    afterSet(d,ex,s); checkGoals(entry);
-    render(); showEntry(); return true;
+    const was=focus.ex; afterSet(d,ex,s); checkGoals(entry);
+    render(); showEntry(focus.ex!==was); return true;
   }
   return false;
 }
@@ -1647,7 +1658,7 @@ function timedSuggestion(name,target,day){
 }
 /* Tidligere træninger, nyeste sidst. Ligger øvelsen på flere dage, sammenlignes samme dag. */
 function sessionsOf(name, day){
-  const all=exerciseLog(name).filter(e=>!e.dl && !(e.w===STATE.currentWeek && e.day===day));
+  const all=exerciseLog(name).filter(e=>!e.dl && !e.ds && !(e.w===STATE.currentWeek && e.day===day));
   const several=STATE.program.filter(d=>d.exercises.some(e=>e.name===name)).length>1;
   const same=several?all.filter(e=>e.day===day):[], use=same.length?same:all, m=new Map();
   use.forEach(e=>{ const k=e.w+'|'+e.day; if (!m.has(k)) m.set(k,[]); m.get(k).push(e); });
@@ -1702,7 +1713,7 @@ function stSessions(name,kind,day){
   for (const e of STATE.log){
     if (e.ex!==name) continue;
     if (e.w===STATE.currentWeek && e.day===day) break;
-    if (e.st!==kind || e.dl || !ST[kind].some(x=>x[1]===e.t)) continue;
+    if (e.st!==kind || e.dl || e.ds || !ST[kind].some(x=>x[1]===e.t)) continue;
     const k=e.w+'|'+e.day; if (!m.has(k)) m.set(k,[]); m.get(k).push(e);
   }
   return [...m.values()].map(s=>{
@@ -1934,7 +1945,7 @@ const NYE=[
 {"n": "Pistol squat", "img": "pistol-squat", "p": "squat", "eq": "bw", "m1": ["qu", "gl"], "m2": ["ha"], "lv": 2, "al": ["squat på ét ben", "pistol squats"], "da": "Squat på ét ben", "cue": ["Stræk det ene ben frem, og gå ned på det andet, så dybt du kan styre.", "Extend one leg forward and lower on the other as deep as you can control."]},
 {"n": "Nordic curl", "img": "nordic-curl", "p": "kneeflex", "eq": "bw", "m1": ["ha"], "m2": ["gl"], "lv": 2, "al": ["sænk dig frem fra knæ", "nordic curls", "nordic hamstring curl"], "da": "Sænk dig frem fra knæ", "cue": ["Stå på knæ med fødderne holdt fast, og sænk kroppen langsomt forover.", "Kneel with your feet held down and lower your body slowly forward."]}
 ]; LIB.push(...NYE);
-const daName = x => x&&x.da&&x.da!==x.n&&lang()==='da' ? `<small class="daname">${x.da}</small>` : '';
+const daName = x => x&&(x.da||x.dk)&&(x.da||x.dk)!==x.n&&lang()==='da' ? `<small class="daname">${x.da||x.dk}</small>` : '';
 const cueOf = x => L(...(x.cue||CUE[x.p]));
 const nextStep = name => (findLib(name)||{}).next||'';
 /* ---------- 26 øvelser med udstyr (version 36) ----------
@@ -2272,10 +2283,10 @@ function ownName(x){
 let libFilter={q:'',g:'',eq:''}, sheetMode=null;
 const WORDS={ row:'roning', lunge:'udfald', thrust:'hofteløft', squat:'knæbøj', calf:'tåhævning', vpull:'nedtræk', shrug:'skuldertræk', kneeext:'benstræk', kneeflex:'lårcurl', lraise:'sideløft' };
 function libMatches(){
-  const q=libFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g=GROUPS.find(g=>g[0]===libFilter.g), name=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[name(x),...x.m1.flatMap(m=>MUS[m]),...EQ[x.eq],...(x.eqn||[]),...(x.til?['genoptræning rehab',...x.til]:[]),...(x.cardio?cardioWords(x):[]),WORDS[x.p]||''].join(' ').toLowerCase(), first=x=>q.every(w=>name(x).includes(w))?0:1;
-  return LIB.filter(x=>q.every(w=>all(x).includes(w)) && (libFilter.g==='cardio' ? x.cardio && (!libFilter.cg || x.grp===libFilter.cg) : libFilter.g==='til' ? x.til : g && x.cardio ? false : !g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq)).sort((a,b)=>first(a)-first(b));
+  const q=libFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g=GROUPS.find(g=>g[0]===libFilter.g), name=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[name(x),...x.m1.flatMap(m=>MUS[m]),...EQ[x.eq],...(x.eqn||[]),...(x.til?['genoptræning rehab',...x.til]:[]),...(x.cardio?cardioWords(x):[]),WORDS[x.p]||'',x.dk||'',x.m1.includes('gl')?'bagdel balder':''].join(' ').toLowerCase(), first=x=>q.every(w=>hasWord(name(x)+' '+(x.dk||'').toLowerCase(),w))?0:1;
+  return LIB.filter(x=>q.every(w=>hasWord(all(x),w)) && (libFilter.g==='cardio' ? x.cardio && (!libFilter.cg || x.grp===libFilter.cg) : libFilter.g==='til' ? x.til : g && x.cardio ? false : !g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq)).sort((a,b)=>first(a)-first(b));
 }
-function libGrid(action){ const m=libMatches(); if (action==='mk-pick'&&!mk.blank){ const p=findLib(mk.s[mk.at].x).p; m.sort((a,b)=>(b.p===p)-(a.p===p)); } return m.length ? (libFilter.g==='cardio'&&!libFilter.q.trim() ? cardioGroups(m,action) : m.map(x=>cardHtml(x,action)).join('')) : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
+function libGrid(action){ const m=libMatches(); if (action==='mk-pick'&&!mk.blank){ const p=findLib(mk.s[mk.at].x).p; m.sort((a,b)=>(b.p===p)-(a.p===p)); } return m.length ? (libFilter.g==='cardio'&&!libFilter.q.trim() ? cardioGroups(m,action) : (artLater(),m.map((x,i)=>cardHtml(x,action,i>=ART0)).join(''))) : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
 function libControls(){
   const b=(k,v,l)=>`<button type="button" data-action="lib-filter" data-k="${k}" data-v="${v}" aria-pressed="${libFilter[k]===v}">${l}</button>`;
   return `<input class="field" id="lib-q" type="search" autocomplete="off" placeholder="${L('Søg efter øvelse, muskel eller udstyr','Search exercise, muscle or equipment')}" aria-label="${L('Søg','Search')}" value="${escAttr(libFilter.q)}">
@@ -2492,7 +2503,7 @@ function buildBase(id,f){
 }
 function volumeOf(list){  // list: [{name,sets,day}] → sæt og dage pr. muskelgruppe
   const v={}; GROUPS.forEach(g=>v[g[0]]={sets:0,days:new Set()});
-  list.forEach(e=>{ const x=findLib(e.name); if (!x||x.cardio) return; GROUPS.forEach(g=>{ if (x.m1.some(m=>g[1].includes(m))){ v[g[0]].sets+=e.sets; v[g[0]].days.add(e.day); } else if (x.m2.some(m=>g[1].includes(m))) v[g[0]].sets+=e.sets/2; }); });
+  list.forEach(e=>{ const x=musOf(e.name); if (!x||x.cardio) return; GROUPS.forEach(g=>{ if (x.m1.some(m=>g[1].includes(m))){ v[g[0]].sets+=e.sets; v[g[0]].days.add(e.day); } else if (x.m2.some(m=>g[1].includes(m))) v[g[0]].sets+=e.sets/2; }); });
   return v;
 }
 function volumeHtml(v){ return `<div class="vol">${GROUPS.map(g=>`<span>${L(g[2],g[3])}</span><div><i style="width:${Math.min(100,v[g[0]].sets/16*100)}%"></i></div><span>${fmtLoad(v[g[0]].sets)}</span>`).join('')}</div><p class="muted">${L('Stregen viser 10 sæt om ugen. Hjælpemuskler tæller som et halvt sæt.','The line marks 10 sets a week. Assisting muscles count as half a set.')}</p>`; }
@@ -2602,7 +2613,7 @@ function archiveProgram(){
   const name=[...STATE.program].sort((a,b)=>ALL_WEEKDAYS.indexOf(a.day)-ALL_WEEKDAYS.indexOf(b.day)).map(d=>d.title).join(', ');
   STATE.savedPrograms=[{name,date:todayISO(),program:JSON.parse(JSON.stringify(STATE.program))},...(STATE.savedPrograms||[]).filter(p=>p.keep||JSON.stringify(p.program)!==JSON.stringify(STATE.program))];
 }
-function afterSwitch(msg,back){ if (!back) msg+=weekAfterSwitch(); planPick=null; qOn=false; suPath=null; mkView=null; svView=null; progView='mine'; progDay=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; typed={}; STATE.week=back||{n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
+function afterSwitch(msg,back){ if (!back) msg+=weekAfterSwitch(); planPick=null; qOn=false; suPath=null; mkView=null; svView=null; progView='mine'; progDay=null; focus.day=null; editingDay=null; lastSet=null; lastDay=null; typed={}; rirAsk=null; STATE.week=back||{n:STATE.currentWeek,start:todayISO(),moves:{},skip:[]}; currentTab=defaultTabForToday(); touch(); render(); scrollTo(0,0); toast(msg); }
 
 /* ---------- Kropsvægt på ugens første træningsdag ---------- */
 function bwCard(d){
@@ -2611,7 +2622,7 @@ function bwCard(d){
   if (days.slice(0,i).some(x=>STATE.log.some(e=>e.w===STATE.currentWeek && e.day===x.day))) return '';
   if (i>0 && planned(d.day)!==todayISO()) return '';
   const last=[...(STATE.bodyweight||[])].sort((a,b)=>a.week-b.week).pop();
-  return `<div class="bwcard"><label for="bw-first">${L('Kropsvægt i dag','Bodyweight today')}</label><input class="field" id="bw-first" type="text" inputmode="decimal" autocomplete="off" placeholder="${last?fmtLoad(last.kg):'kg'}"><button type="button" class="btn-primary" data-action="save-bw-first">${t('saveBtn')}</button><button type="button" class="link-btn" data-action="skip-bw">${L('Spring over denne uge','Skip this week')}</button></div>`;
+  return `<div class="bwcard"><label for="bw-first">${L('Kropsvægt i dag','Bodyweight today')}</label><input class="field" id="bw-first" type="text" inputmode="decimal" autocomplete="off" placeholder="${last?fmtLoad(last.kg):'kg'}"><button type="button" class="btn-primary" data-action="save-bw-first">${t('saveBtn')}</button><button type="button" class="link-btn" data-action="skip-bw">${L('Spring vejningen over','Skip weighing in')}</button></div>`;
 }
 
 function handlePlanClick(e){
@@ -2648,7 +2659,7 @@ function paintGrid(){ const root=sheet.open?sheet:document, g=root.querySelector
 const CODES_OF={}; Object.entries(SVG_OF).forEach(([c,ms])=>ms.forEach(m=>(CODES_OF[m]=CODES_OF[m]||[]).push(c)));
 function muscleSets(S){
   const v={}; Object.keys(CODES_OF).forEach(m=>v[m]={n:0,ex:new Map()});
-  S.forEach(e=>{ const x=findLib(e.ex); if (!x||x.cardio) return; Object.entries(CODES_OF).forEach(([m,cs])=>{ const p=cs.some(c=>x.m1.includes(c))?1:cs.some(c=>x.m2.includes(c))?.5:0; if (p){ v[m].n+=p; v[m].ex.set(e.ex,(v[m].ex.get(e.ex)||0)+1); } }); });
+  S.forEach(e=>{ const x=musOf(e.ex); if (!x||x.cardio) return; Object.entries(CODES_OF).forEach(([m,cs])=>{ const p=cs.some(c=>x.m1.includes(c))?1:cs.some(c=>x.m2.includes(c))?.5:0; if (p){ v[m].n+=p; v[m].ex.set(e.ex,(v[m].ex.get(e.ex)||0)+1); } }); });
   return v;
 }
 const svgName = m => ({front_deltoids:L('Skuldre, forside','Shoulders, front'),back_deltoids:L('Skuldre, bagside','Shoulders, back'),gluteal:L('Baller','Glutes')})[m] || (s=>s[0].toUpperCase()+s.slice(1))(L(...MUS[CODES_OF[m][0]]));
@@ -2658,7 +2669,7 @@ function heatMap(src){
   const wk1=src[0]==='w', A=wk1?5:3, B=wk1?10:6, v=muscleSets(heatSets(src)), lv=n=>n<=0?'':n<A?'h1':n<B?'h2':'h3';
   return `<div class="heat"><svg viewBox="0 0 212 200" role="group" aria-label="${wk1?L('Muskelkort for ugen','Muscle map for the week'):L('Muskelkort for dagen','Muscle map for the day')}">${['f','b'].map((s,i)=>`<g transform="translate(${i*106+3} 0)">${BODY[s].map(([m,ps])=>ps.map(p=>`<polygon points="${p}" ${v[m]?`class="${lv(v[m].n)}" data-action="heat-pick" data-v="${m}" data-w="${escAttr(src)}"`:''}/>`).join('')).join('')}</g>`).join('')}</svg>
     <div class="heatkey"><span><i class="k0"></i>0</span><span><i class="k1"></i>${L(`under ${A} sæt`,`under ${A} sets`)}</span><span><i class="k2x"></i>${A}–${B-1}</span><span><i class="k3"></i>${L(`${B} eller flere`,`${B} or more`)}</span></div>
-    <div class="heatinfo" aria-live="polite">${L('Tryk på en muskel for at se, hvad der har ramt den.','Tap a muscle to see what has trained it.')}</div></div>`;
+    <div class="heatinfo" aria-live="polite">${L('Tryk på en muskel for at se, hvad der har ramt den.','Tap a muscle to see what has trained it.')}</div></div>${musLine(heatSets(src))}`;
 }
 
 let dayMapMode='day';
@@ -2780,6 +2791,7 @@ function addStore(){
 let typed={};
 const typedKey=(day,ex,s)=>[STATE.currentWeek,day,ex,s].join('|');
 function rememberTyped(){
+  dropBad();
   sumOff(); fitNums();
   const d=dayNow(), k=document.getElementById('f-kg'), r=document.getElementById('f-reps'), go=document.querySelector('[data-action="finish-set"]');
   if (d&&k&&r&&go&&d.exercises[focus.ex]) typed[typedKey(d.day,d.exercises[focus.ex].name,Number(go.dataset.set))]={k:k.value,r:r.value};
@@ -2911,7 +2923,7 @@ function weekGoal(d,ex,sug){
   const x=cardioOf(ex.name); if (x) return {kg:cPace(x),reps:planTxt({...ex,sets:setTotal(d.day,ex)})};
   const n=setTotal(d.day,ex), sec=isTimed(ex.name), u=sec?SEK():'reps', aim=goalOf(ex), G=Array.from({length:n},(_,i)=>sug.goal[i]), all=n>0&&G.every(r=>r>0);
   const reps=ex.st?`${n} × ${aim}`:!all?`${n} × ${aim}`:G.every(r=>r===G[0])?`${n} × ${fmtLoad(G[0])}`:G.map(fmtLoad).join(', ');
-  const kg=sug.weight==null?(kindOf(ex.name)==='bw'?kgText(ex.name,0):L('Vælg vægt','Choose weight')):sug.small?L('Lidt ekstra vægt','A little extra weight'):kgText(ex.name,sug.weight);
+  const kg=sug.weight==null?(kindOf(ex.name)==='bw'?kgText(ex.name,0):(E=>E.length&&E[E.length-1].k>0?kgText(ex.name,E[E.length-1].k):L('Vælg vægt','Choose weight'))(daySets(d.day,ex.name))):sug.small?L('Lidt ekstra vægt','A little extra weight'):kgText(ex.name,sug.weight);
   return {kg:upFirst(kg),reps:`${reps} ${u}`};
 }
 
@@ -2969,7 +2981,7 @@ function backToForm(){ const h=heldForm; heldForm=null; sheetMode=h.mode; sheet.
 function renameFollow(from,to){
   if (from===to||STATE.program.some(d=>d.exercises.some(e=>e.name===from))||STATE.log.some(e=>e.ex===to)) return;
   const a=findLib(from), b=findLib(to); if (b&&a!==b) return;
-  for (const k of ['exNotes','steps','bars','extra']){ const o=STATE[k]; if (o&&o[from]!=null&&o[to]==null){ const n={...o,[to]:o[from]}; delete n[from]; STATE[k]=n; } }
+  for (const k of ['exNotes','steps','bars','extra','exMus']){ const o=STATE[k]; if (o&&o[from]!=null&&o[to]==null){ const n={...o,[to]:o[from]}; delete n[from]; STATE[k]=n; } }
   if (STATE.goals) STATE.goals=STATE.goals.map(g=>g.ex===from&&!goalHit(g)?{...g,ex:to}:g);
 }
 function badRow(ex){
@@ -3018,7 +3030,7 @@ function cleanBackup(p){
   p.maxes=list(p.maxes,m=>{ m.kg=n(m.kg); return str(m.ex)&&m.kg>0&&iso(m.date); });
   p.measures=list(p.measures,m=>{ if (!iso(m.date)) return false; MEAS.forEach(([k])=>{ if (m[k]!==undefined&&!((m[k]=n(m[k]))>0)) delete m[k]; }); return MEAS.some(([k])=>m[k]!==undefined); });
   p.savedPrograms=list(p.savedPrograms,q=>{ if (!Array.isArray(q.program)) return false; q.program=progOk(q.program); if (!str(q.name)) q.name=q.program.map(d=>d.title).join(', '); return q.program.length>0; });
-  for (const k of ['week','exNotes','steps','bars','extra','plans']) if (p[k]!==undefined&&!obj(p[k])) delete p[k];
+  for (const k of ['week','exNotes','steps','bars','extra','plans','exMus']) if (p[k]!==undefined&&!obj(p[k])) delete p[k];
   if (p.week&&!(iso(p.week.start)&&obj(p.week.moves)&&Array.isArray(p.week.skip))) delete p.week;
   if (p.settings.planner!==undefined&&!(obj(p.settings.planner)&&Array.isArray(p.settings.planner.days)&&Array.isArray(p.settings.planner.avoid))) delete p.settings.planner;
   if (p.settings.compoundExercises!==undefined&&!Array.isArray(p.settings.compoundExercises)) delete p.settings.compoundExercises;
@@ -3211,39 +3223,39 @@ function renderHeader(){
   const short = d => (d.label && d.label.trim()) ? d.label.trim().slice(0,6) : dayLabel(ALL_WEEKDAYS[wdIndex(planned(d.day))]).slice(0,3);
   return `<header><div class="top"><h1>${t('weekHeading', STATE.currentWeek)}<small>${t('daysDone',doneCount,days.length)}</small></h1>
     ${weekButton()?`<button class="btn-ghost ${weekConfirming?'confirming':''}" data-action="new-week" type="button">${weekConfirming?t('newWeekConfirm',STATE.currentWeek+1):t('newWeekBtn')}</button>`:''}</div>
-    ${d0&&editingDay!==d0.day?weekCard()+movedCard()+missedCard()+deloadCard():''}
+    ${d0&&editingDay!==d0.day?restLine()+weekCard()+movedCard()+missedCard()+deloadCard():''}
     <nav class="days ${days.length>5?'many':''} ${days.length>6?'m7':''}">${days.map((d,i)=>`<button type="button" data-tab="${d.day}" class="${colOf(d.day)} ${done[i]?'done':isLogged(d.day)?'half':dayOff(d.day)?'skip':''} ${wk().moves[d.day]?'moved':''} ${d.day===currentTab?'active':''}" aria-label="${escAttr(dayDisplayName(d.day))}${done[i]?' ✓':isLogged(d.day)?', '+L('i gang','in progress'):''}" ${d.day===currentTab?'aria-current="true"':''}>${done[i]?`<i>${I_OK}</i> `:''}<span>${escHtml(short(d))}</span></button>`).join('')}</nav></header>`;
 }
 /* Alt om det sæt, der står i felterne for én øvelse */
 function setView(d,i){
   const ex=d.exercises[i], total=setTotal(d.day,ex), open=nextSet(d.day,ex), s=(i===focus.ex&&focus.set)||open||total;
-  const cur=loggedSet(d.day,ex.name,s), sug=suggestion(ex.name,ex.target,d.day), prevSet=daySets(d.day,ex.name).filter(e=>e.s<s).pop(), lastSame=sug.last.find(e=>e.s===s), aim=goalOf(ex);
+  const cur=loggedSet(d.day,ex.name,s), sug=suggestion(ex.name,ex.target,d.day), allPrev=daySets(d.day,ex.name).filter(e=>e.s<s), prevSet=allPrev.filter(e=>!e.ds).pop(), drop=isDrop(d,ex,s,cur), from=drop&&!cur?allPrev.pop():null, lastSame=sug.last.find(e=>e.s===s), aim=goalOf(ex);
   const stEnd=ex.st && ex.st!=='t2' && !cur && !isDeload() && s===setsOf(ex,d.day) && sug.weight!=null;
-  const tooHeavy=!cur && !isTimed(ex.name) && prevSet && prevSet.k>0 && prevSet.r<(ex.st?aim:ex.target)-1, bw=ex.kind==='bw'||isTimed(ex.name), sec=isTimed(ex.name)&&!(cur&&cur.u!=='s');
-  const C=cardioOf(ex.name), kg0=C ? (cur&&cur.km||0) : cur ? cur.k : prevSet ? (tooHeavy ? lower(ex.name,prevSet.k,.93) : prevSet.k) : sug.weight!=null ? sug.weight : bw ? 0 : '';
+  const tooHeavy=!cur && !drop && !isTimed(ex.name) && prevSet && prevSet.k>0 && prevSet.r<(ex.st?aim:ex.target)-1, bw=ex.kind==='bw'||isTimed(ex.name), sec=isTimed(ex.name)&&!(cur&&cur.u!=='s');
+  const C=cardioOf(ex.name), kg0=C ? (cur&&cur.km||0) : cur ? cur.k : from&&from.k>0 ? lower(ex.name,from.k,.8) : prevSet ? (tooHeavy ? lower(ex.name,prevSet.k,.93) : prevSet.k) : sug.weight!=null ? sug.weight : bw ? 0 : '';
   const reps0=C ? cMin(cur ? cur.r : aim) : cur ? cur.r : sug.goal[s-1] || ((sug.trend==='flat' && sug.status!=='convert' && lastSame) ? Math.max(1,lastSame.r) : aim);
   const ty=typed[typedKey(d.day,ex.name,s)]||{}, kg=num(ty.k)>=0 ? num(ty.k) : kg0, reps=num(ty.r)>0 ? num(ty.r) : reps0;
-  return {ex,total,open,s,cur,sug,stEnd,tooHeavy,bw,sec,kg,reps};
+  return {ex,total,open,s,cur,sug,drop,stEnd:stEnd&&!drop,tooHeavy,bw,sec,kg,reps};
 }
 function slideHtml(d,i){
   const ex=d.exercises[i], total=setTotal(d.day,ex), on=i===focus.ex, x=findLib(ex.name), art=x?`<button type="button" class="thumb" data-action="show-ex" data-name="${escAttr(x.n)}" aria-label="${L('Se musklerne','See the muscles')}">${artHtml(x)}${I_INFO}</button>`:'';
-  const head=more=>`<div class="titlerow"><div>${tmpLine(d,ex)}${mateIdx(d,i)>=0?`<span class="ssline">${L('Supersæt med','Superset with')} ${escHtml(ex.ss)}</span>`:''}<h2>${escHtml(ex.name)}</h2>${more}</div>${art}</div>`;
+  const head=more=>`<div class="titlerow"><div>${tmpLine(d,ex)}${mateIdx(d,i)>=0?`<span class="ssline">${L('Supersæt med','Superset with')} ${escHtml(ex.ss)}</span>`:''}<h2>${escHtml(ex.name)}</h2>${daName(x)}${more}</div>${art}</div>`;
   if (skipped(ex)) return `<li class="slide ${on?'on':''}">${head(`<p class="why">${L('Sprunget over i dag. Den er tilbage i næste uge.','Skipped today. It is back next week.')}${total?' '+L(`Du nåede ${total} sæt.`,`You did ${total} ${total===1?'set':'sets'}.`):''}</p>`)}</li>`;
   const v=setView(d,i), {sug}=v, g=weekGoal(d,ex,sug), split=x=>x.replace(/^(.*\d)\s+(\D+)$/,'$1 <small>$2</small>'), isKg=/\d/.test(g.kg);
   return `<li class="slide ${on?'on':''}">${head(sug.last.length?`<button type="button" class="hbtn" data-action="show-hist" data-ex="${escAttr(ex.name)}">${t('lastTime',sug.last[0].w,setsShort(sug.last))}</button>`:'')}
     ${exNote(ex.name)?`<button type="button" class="exnote" data-action="open-set"><span>${escHtml(exNote(ex.name))}</span></button>`:''}
     <div class="today ${g.reps.length>12?'long':''}"><small>${sug.status==='new'?L('Dit mål','Your goal'):L('Ugens mål','Goal this week')}</small><p><b>${split(g.reps)}</b><b class="${isKg?'':'txt'}">${split(g.kg)}</b></p></div>
-    <p class="why">${v.stEnd&&!v.tooHeavy?'':sug.trend==='up'?'<b>↑</b> ':sug.trend==='down'?'<b>↓</b> ':''}${v.tooHeavy?L('Sidste sæt blev tungt, så dette er lidt lettere.','The last set was heavy, so this one is a bit lighter.'):v.stEnd?stLast():sug.note||sug.detail}</p></li>`;
+    <p class="why">${v.drop||v.stEnd&&!v.tooHeavy?'':sug.trend==='up'?'<b>↑</b> ':sug.trend==='down'?'<b>↓</b> ':''}${v.drop?L('Dropsæt: gå ned i vægt, og fortsæt uden pause. Det påvirker ikke din næste vægt.','Drop set: lower the weight and keep going without rest. It does not affect your next weight.'):v.tooHeavy?L('Sidste sæt blev tungt, så dette er lidt lettere.','The last set was heavy, so this one is a bit lighter.'):v.stEnd?stLast():sug.status==='new'&&daySets(d.day,ex.name).length&&!cardioOf(ex.name)?(v.open?L('Bliv på vægten, hvis du kunne tage 2 reps mere. Ellers gå lidt ned.','Stay at this weight if you could do 2 more reps. Otherwise go a bit lighter.'):L('Første gang er logget. Næste gang får du et mål ud fra i dag.','Your first time is logged. Next time you get a goal based on today.')):sug.note||sug.detail}</p></li>`;
 }
 function undoBtn(d){ return lastSet && STATE.log.includes(lastSet) && lastSet.day===d.day ? `<button type="button" data-action="undo-set">${t('undoSet')}</button>` : ''; }
 function entryHtml(d){
   const ex=d.exercises[focus.ex], undo=undoBtn(d); if (skipped(ex)) return undo?`<div class="tools">${undo}</div>`:'';
   const {total,open,s,cur,sug,bw,sec,kg,reps}=setView(d,focus.ex), k0=num(kg)||0, kUp=round2(nextLoad(ex.name,k0,1)-k0), kDown=round2(k0-nextLoad(ex.name,k0,-1)), warm=sug.weight>0&&!bw?warmFor(ex.name,sug.weight):[];
-  const chips=Array.from({length:total},(_,i)=>i+1).map(n=>{ const l=loggedSet(d.day,ex.name,n); return `<button type="button" class="${l?'logged':''} ${n===s?'now':''} ${l&&l===lastSet&&popSet===l?'pop':''}" data-action="focus-set" data-set="${n}">${l?setText(l):n}</button>`; }).join('')+(open?'':`<button type="button" class="add" data-action="extra-set">${t('extraSet')}</button>`);
-  const tools=`${cur?`<button type="button" data-action="delete-set" data-set="${s}">${t('deleteSet')}</button>`:''}${!cur&&((ex.more&&ex.more.w===STATE.currentWeek&&ex.more.n>0&&total>Math.max(0,...daySets(d.day,ex.name).map(e=>e.s)))||ex.undone===STATE.currentWeek)?`<button type="button" data-action="drop-set">${L('Fjern ekstra sæt','Remove extra set')}</button>`:''}${undo}${warm.length?`<button type="button" data-action="warmup" aria-expanded="${focus.warm}">${t('warmupBtn')}</button>`:''}`;
+  const chips=Array.from({length:total},(_,i)=>i+1).map(n=>{ const l=loggedSet(d.day,ex.name,n); return `<button type="button" class="${l?'logged':''} ${n===s?'now':''} ${l&&l===lastSet&&popSet===l?'pop':''}" data-action="focus-set" data-set="${n}">${l?setText(l):n}</button>`; }).join('')+(open?'':`<button type="button" class="add" data-action="extra-set">${t('extraSet')}</button>${canDrop(ex,total+1)&&heavyBefore(d,ex,total+1)?`<button type="button" class="add" data-action="ds-add">${L('+ Dropsæt','+ Drop set')}</button>`:''}`);
+  const tools=`${canDrop(ex,s)&&(heavyBefore(d,ex,s)||cur&&cur.ds)?`<button type="button" class="dsb" data-action="ds" data-set="${s}" aria-pressed="${isDrop(d,ex,s,cur)}">${L('Dropsæt','Drop set')}</button>`:''}${cur?`<button type="button" data-action="delete-set" data-set="${s}">${t('deleteSet')}</button>`:''}${!cur&&((ex.more&&ex.more.w===STATE.currentWeek&&ex.more.n>0&&total>Math.max(0,...daySets(d.day,ex.name).map(e=>e.s)))||ex.undone===STATE.currentWeek)?`<button type="button" data-action="drop-set">${L('Fjern ekstra sæt','Remove extra set')}</button>`:''}${undo}${warm.length?`<button type="button" data-action="warmup" aria-expanded="${focus.warm}">${t('warmupBtn')}</button>`:''}`;
   if (cardioOf(ex.name)) return cardioEntry(d,ex,cur,kg,reps,chips,tools);
   return `<div class="steps">
-      <div class="step" ${helped(ex.name)||freeEx(ex.name)?'hidden':''}><label for="f-kg">${t(bw&&!carried(ex.name)?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
+      <div class="step" ${helped(ex.name)||freeEx(ex.name)?'hidden':''}><label for="f-kg">${perDb(ex.name)?L('Kg pr. håndvægt','Kg per dumbbell'):t(bw&&!carried(ex.name)?'kgExtraLabel':'kgLabel')}</label><input id="f-kg" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="–" value="${kg===''?'':fmtLoad(kg)}"><div><button type="button" data-step="kg" data-by="-1" aria-label="−${fmtLoad(kDown)} kg" ${kDown?'':'disabled'}>−${kDown?fmtLoad(kDown):''}</button><button type="button" data-step="kg" data-by="1" aria-label="+${fmtLoad(kUp)} kg">+${fmtLoad(kUp)}</button></div></div>
       <div class="step"><label for="f-reps">${sec?L('Sekunder','Seconds'):t('repsLabel')}</label><input id="f-reps" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${fmtLoad(reps)}"><div><button type="button" data-step="reps" data-by="${sec?-5:-1}" aria-label="${sec?L('−5 sekunder','−5 seconds'):'−1 rep'}">${sec?'−5':'−1'}</button><button type="button" data-step="reps" data-by="${sec?5:1}" aria-label="${sec?L('+5 sekunder','+5 seconds'):'+1 rep'}">${sec?'+5':'+1'}</button></div></div>
     </div>
     <div class="chips">${chips}</div>${ex.kind==='bar'?`<div class="bar-pic" id="bar-pic">${barbell(num(kg),ex.name)}</div>`:''}${tools?`<div class="tools">${tools}</div>`:''}
@@ -3283,8 +3295,9 @@ function renderDayPanel(d){
     const sets = STATE.log.filter(e=>e.w===STATE.currentWeek && e.day===d.day);
     const before = STATE.log.filter(e=>!sets.includes(e));
     const prs = [...new Set(sets.map(e=>e.ex))].filter(n=>{ const b=sets.filter(e=>e.ex===n).reduce((m,e)=>e.k>m.k||(e.k===m.k&&e.r>m.r)?e:m); return isRecord(b,[...before,b]); });
-    const lift = Math.round(sets.reduce((s,e)=>s+(e.u==='s'?0:e.r)*(['vpull'].includes((findLib(e.ex)||{}).p)||/^(Negative d|D)ips$/.test((findLib(e.ex)||{}).n)?loadOf(e):e.k),0)).toLocaleString(lang()==='en'?'en':'da');
-    return shell('',`<div class="done">${barsHtml(d)}<h2>${sets.length?t('dayDone',escHtml(d.title)):L('Alt er sprunget over','Everything is skipped')}</h2>${sets.length&&!noCardio(sets).length?cardioNums(sets,prs.length):`<div class="sum"><div><b>${noCardio(sets).length}</b><span>${t('sumSets')}</span></div><div><b>${lift}</b><span>${t('sumLift')}</span></div><div><b>${prs.length}</b><span>${t('sumPr')}</span></div></div>${cSum(sets).C.length?`<p class="why">Cardio: ${cSumTxt(sets)}</p>`:''}`}${prs.length?`<p class="why">${prs.map(escHtml).join(', ')}</p>`:''}<div class="tools">${undoBtn(d)}</div></div>`);
+    const lift = Math.round(sets.reduce((s,e)=>s+liftKg(e),0)).toLocaleString(lang()==='en'?'en':'da');
+    const gain = sessionGain(sets,before);
+    return shell('',`<div class="done">${barsHtml(d)}<h2>${sets.length?t('dayDone',escHtml(d.title)):L('Alt er sprunget over','Everything is skipped')}</h2>${sets.length&&!noCardio(sets).length?cardioNums(sets,prs.length):`<div class="sum"><div><b>${noCardio(sets).length}</b><span>${t('sumSets')}</span></div><div><b>${lift}</b><span>${t('sumLift')}</span></div>${gainNum(gain)}</div>${gain.seen?'':`<p class="why">${L('Første gang er logget. Næste gang kan du se, hvad der er gået frem.','Your first time is logged. Next time you can see what has improved.')}</p>`}${cSum(sets).C.length?`<p class="why">Cardio: ${cSumTxt(sets)}</p>`:''}`}${prs.length?`<p class="why"><b>${prs.length===1?L('Ny PR','New PR'):L('Nye PR\'er','New PRs')}:</b> ${prs.map(escHtml).join(', ')}</p>`:''}${planned(d.day)<=todayISO()?nextLine():''}<div class="tools">${undoBtn(d)}</div></div>`);
   }
   return shell(`<div class="stage-head"><span id="place">${placeText(d)}</span><button type="button" data-action="open-opt" aria-label="${L('Tilpas øvelsen','Adjust exercise')}">${I_TUNE}${L('Tilpas','Adjust')}</button></div><div id="bars">${barsHtml(d)}</div>`,`<ol class="track">${d.exercises.map((_,i)=>slideHtml(d,i)).join('')}</ol><div id="entry">${entryHtml(d)}</div>`);
 }
@@ -3299,7 +3312,7 @@ function renderDock(){
   const isDay = !PAGES.includes(currentTab), d=isDay?dayNow():null;
   const home = isDay ? currentTab : (STATE.program.some(d=>d.day===lastDay) ? lastDay : defaultTabForToday());
   const tab = (key,icon,label,on)=>`<button type="button" data-tab="${key}" class="${on?'active':''}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon]}</svg>${label}</button>`;
-  return `<div class="dock ${colOf(home)}"><div id="rest-slot">${renderRestTimer()}</div><div id="go-slot">${goHtml(d)}</div><nav class="tabs">
+  return `<div class="dock ${colOf(home)}"><div id="unsaved">${unsavedHtml()}</div><div id="rest-slot">${renderRestTimer()}</div><div id="go-slot">${goHtml(d)}</div><nav class="tabs">
 ${tab(home,'train',t('tabTrain'),isDay)}${tab('Fremgang','prog',t('tabProgress'),currentTab==='Fremgang')}${tab('Program','log','Program',currentTab==='Program')}${tab('Bibliotek','lib',L('Øvelser','Exercises'),currentTab==='Bibliotek')}${tab('Indstillinger','set',L('Mere','More'),currentTab==='Indstillinger')}</nav></div>`;
 }
 /* Stryg til siden: øvelserne ligger i et bånd, der selv stopper ved én ad gangen. Felter, knap og liste følger med, så snart en ny øvelse fylder mest */
@@ -3402,7 +3415,7 @@ function renderProgram(){
 }
 
 /* ---------- Øvelser og Krop ---------- */
-function cardHtml(x, action){ const taken=action==='swap-to'&&swapTaken(x)||action==='mk-pick'&&mkTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox">${artHtml(x)}</span><span><b>${escHtml(x.n)}</b>${daName(x)}<small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${eqName(x)}</small></span></button>`; }
+function cardHtml(x, action, lz){ const taken=action==='swap-to'&&swapTaken(x)||action==='mk-pick'&&mkTaken(x); return `<button type="button" data-action="${action}" data-name="${escAttr(x.n)}" ${taken?'disabled':''}><span class="artbox"${lz?` data-lz="${escAttr(x.n)}"`:''}>${lz?'':artHtml(x)}</span><span><b>${escHtml(x.n)}</b>${daName(x)}<small>${taken?L('Er på dagen','Already on this day')+' · ':''}${upFirst(musNames(x.m1).toLowerCase())}</small><small>${eqName(x)}</small></span></button>`; }
 function renderLibrary(){
   return `<section class="page"><h1 class="ptitle">${L('Øvelser','Exercises')}</h1><p class="muted">${L(`${LIB.length} øvelser. Tryk på en for at se musklerne og lægge den ind på en dag.`,`${LIB.length} exercises. Tap one to see the muscles and add it to a day.`)}</p><div id="lib-controls">${libControls()}</div><div class="lib" id="lib-grid">${libGrid('show-ex')}</div>${CREDIT()}</section>`;
 }
@@ -3504,9 +3517,9 @@ function logXlsx(){
   const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', S='http://schemas.openxmlformats.org/', O=S+'officeDocument/2006/relationships', M=S+'spreadsheetml/2006/main';
   const tx=v=>String(v).replace(/[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const str=(v,s)=>`<c t="inlineStr"${s?` s="${s}"`:''}><is><t xml:space="preserve">${tx(v)}</t></is></c>`, n=v=>Number.isFinite(v)?`<c><v>${v}</v></c>`:'<c/>', day=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?`<c s="1"><v>${Math.round(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8))/864e5)+25569}</v></c>`:'<c/>';
-  const H=[...t('csvHeaders')]; H.splice(6,0,L('Sekunder','Seconds')); H.push('Km');
+  const H=[...t('csvHeaders')]; H.splice(6,0,L('Sekunder','Seconds')); H.push('Km',L('Dropsæt','Drop set'));
   const log=[...STATE.log].sort((a,b)=>a.w-b.w||String(a.date||'').localeCompare(String(b.date||'')));
-  const rows=log.map(e=>{ const sec=e.u==='s'; return `<row>${day(e.date)}${n(e.w)}${str(dayDisplayName(e.day))}${str(e.ex)}${n(e.s)}${sec?'<c/>':n(e.r)}${sec?n(e.r):'<c/>'}${n(e.k)}${sec?'<c/>':n(round2(e.r*e.k))}${n(e.km)}</row>`; }).join('');
+  const rows=log.map(e=>{ const sec=e.u==='s'; return `<row>${day(e.date)}${n(e.w)}${str(dayDisplayName(e.day))}${str(e.ex)}${n(e.s)}${sec?'<c/>':n(e.r)}${sec?n(e.r):'<c/>'}${n(e.k)}${sec?'<c/>':n(round2(e.r*e.k))}${n(e.km)}${e.ds?str(L('ja','yes')):'<c/>'}</row>`; }).join('');
   return zipB64([
     ['[Content_Types].xml',`${X}<Types xmlns="${S}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
     ['_rels/.rels',`${X}<Relationships xmlns="${S}package/2006/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
@@ -3646,12 +3659,13 @@ function calNext(name){
 }
 /* ---------- Version 31: de 9 fund fra gennemgangen af 30 ---------- */
 /* 1: når pausen eller spørgsmålet om reps kommer frem, rulles kg og reps op over den. Øvelsen kan være på vej ind, så der regnes med dens højde */
-function showEntry(){
+function showEntry(moved){
+  if (moved) scrollTo(0,0);
   if (restTimerEndAt==null&&!document.querySelector('.rir')) return;
   requestAnimationFrame(()=>{
     const f=document.querySelector('.steps'), dock=document.querySelector('.dock'), tr=document.querySelector('.track'); if (!f||!dock||document.documentElement.classList.contains('kbopen')) return;
-    const by=f.getBoundingClientRect().bottom+(tr&&slideHs[focus.ex]?slideHs[focus.ex]-tr.offsetHeight:0)-dock.getBoundingClientRect().top+10;
-    const ms=document.getElementById('toast'); if (by>0&&ms) placeToast(ms,by);
+    const full=f.getBoundingClientRect().bottom+(tr&&slideHs[focus.ex]?slideHs[focus.ex]-tr.offsetHeight:0)-dock.getBoundingClientRect().top+10;
+    const nm=moved&&document.querySelector('.slide.on h2'), by=nm?Math.min(full,nm.getBoundingClientRect().top-10):full, ms=document.getElementById('toast'); if (by>0&&ms) placeToast(ms,by);
     if (by>0) scrollBy({top:by,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   });
 }
@@ -3944,7 +3958,7 @@ function suSplits(f){
   const rec=recommendId(f), P=PRESETS.filter(p=>possible(p.id,f)), n=Math.min(6,Math.max(2,f.days.length)), best=P.filter(p=>p.id===rec), other=P.filter(p=>p.id!==rec);
   const row=p=>`<button type="button" class="${p.id===rec?'best':''}" data-action="su-pick" data-v="${p.id}"><span>${p.id===rec?`<em>${L('Passer bedst til dine svar','Best fit for your answers')}</em>`:''}<b>${p.id===rec?L(...p.n):L(...p.n).replace(/, \d+ (dage|days)$/,'')}</b><small>${L(...p.s)}</small>${dayPills(buildPlan(p.id,f).program)}</span></button>`;
   const part=(h,A)=>A.length?`${h?`<h3 class="spg">${h}</h3>`:''}<div class="splits">${A.map(row).join('')}</div>`:'';
-  return savedList()+part(keptOf().length?L('Forslag til dig','Suggested for you'):'',best)+blankRow()+part(L(`Andre splits med ${n} dage`,`Other splits with ${n} days`),other.filter(p=>splitDays(p)===n))+[2,3,4,5,6].filter(d=>d!==n).map(d=>part(L(`Splits med ${d} dage`,`Splits with ${d} days`),other.filter(p=>splitDays(p)===d))).join('');
+  return savedList()+part(keptOf().length?L('Forslag til dig','Suggested for you'):'',best)+(mkAny()&&mk.blank?blankRow():'')+part(L(`Andre splits med ${n} dage`,`Other splits with ${n} days`),other.filter(p=>splitDays(p)===n))+(mkAny()&&mk.blank?'':blankRow())+[2,3,4,5,6].filter(d=>d!==n).map(d=>part(L(`Splits med ${d} dage`,`Splits with ${d} days`),other.filter(p=>splitDays(p)===d))).join('');
 }
 const cardioOf = n => { const x=findLib(n); return x&&x.cardio?x:null; };
 const noCardio = E => E.filter(e=>!cardioOf(e.ex||e.name));
@@ -4102,7 +4116,7 @@ function fixStore(){
     if (r.fresh&&r.r.trim()==='') return;
     const C=cardioOf(g.ex), km=C&&r.k.trim()!==''?num(r.k):0, k=C||r.k.trim()===''?0:num(r.k), n=C?cSec(r.r):num(r.r);
     if (r.e){ if (r.e.k!==k||r.e.r!==n||C&&(r.e.km||0)!==km){ r.e.k=k; r.e.r=n; if (C) setKm(r.e,km); } return; }
-    const b=r.like, s=Math.max(0,...STATE.log.filter(e=>e.w===b.w&&e.day===b.day&&e.ex===b.ex&&!kill.has(e)).map(e=>e.s))+1, e={...b,s,k,r:n}; delete e.rir; setKm(e,km);
+    const b=r.like, s=Math.max(0,...STATE.log.filter(e=>e.w===b.w&&e.day===b.day&&e.ex===b.ex&&!kill.has(e)).map(e=>e.s))+1, e={...b,s,k,r:n}; delete e.rir; delete e.ds; setKm(e,km);
     let i=-1; STATE.log.forEach((y,j)=>{ if (y.w===b.w&&y.day===b.day&&y.ex===b.ex) i=j; }); if (i<0) STATE.log.forEach((y,j)=>{ if (y.w===b.w&&y.day===b.day) i=j; }); STATE.log.splice(i<0?STATE.log.length:i+1,0,e);
   }));
   STATE.log=STATE.log.filter(e=>!kill.has(e)); if (kill.has(lastSet)) lastSet=null; if (kill.has(rirAsk)) rirAsk=null;
@@ -4150,7 +4164,7 @@ function plannedOn(s){ return STATE.program.filter(d=>!isLogged(d.day) && !dayOf
 function dayDetail(s,E){
   const head=`<h3>${(x=>x[0].toUpperCase()+x.slice(1))(longDate(s))}</h3>`;
   if (!E){ const P=plannedOn(s); return P.length?head+P.map(d=>`<p><b>${escHtml(d.title)}</b> ${L('er planlagt','is planned')}: ${d.exercises.map(e=>escHtml(e.name)).join(', ')}.</p><button type="button" class="btn-ghost" data-tab="${d.day}">${L('Åbn dagen','Open the day')}</button>`).join(''):canAdd(s)?head+addDetail(s):''; }
-  const names=[...new Set(E.map(e=>e.ex))], ti=[...new Set(E.map(e=>e.p).filter(Boolean))], lift=Math.round(E.reduce((a,e)=>a+liftKg(e),0)).toLocaleString(lang()==='en'?'en':'da');
+  const names=[...new Set(E.map(e=>e.ex))], ti=[...new Set(E.map(e=>e.p).filter(Boolean).map(oldTitle))], lift=Math.round(E.reduce((a,e)=>a+liftKg(e),0)).toLocaleString(lang()==='en'?'en':'da');
   return `${head}<p class="muted">${ti.length?ti.map(escHtml).join(', ')+' · ':''}${[...(noCardio(E).length?[`${noCardio(E).length} ${L('sæt','sets')}`,`${lift} ${L('kg løftet','kg lifted')}`]:[]),...(cSum(E).C.length?[(noCardio(E).length?'cardio ':'')+cSumTxt(E)]:[])].join(' · ')}${E.every(e=>e.dl)?' · '+L('let uge','light week'):''}</p><ul class="plain">${names.map(n=>`<li><span>${histBtn(n)}</span><b>${setsShort(E.filter(e=>e.ex===n))}</b></li>`).join('')}</ul><button type="button" class="btn-secondary fixbtn" data-action="fix-open" data-v="${s}">${L('Ret træningen','Edit session')}</button>${noCardio(E).length?heatMap('t'+s):''}${E.every(isSolo)?plannedOn(s).map(d=>`<p><b>${escHtml(d.title)}</b> ${L('er også planlagt','is also planned')}.</p><button type="button" class="btn-ghost" data-tab="${d.day}">${L('Åbn dagen','Open the day')}</button>`).join(''):''}`;
 }
 
@@ -4160,7 +4174,7 @@ function setsShort(S){  // 8, 8, 7 × 80 kg når vægten er ens
   const s=[...S].sort((a,b)=>a.s-b.s);
   if (s.length&&s.every(e=>e.u==='s')&&cardioOf(s[0].ex)) return s.map(cTxt).join(' + ');
   if (s.every(e=>e.u==='s'&&e.k===s[0].k)) return `${s.map(e=>fmtLoad(e.r)).join(', ')} ${SEK()}${s[0].k?` × ${kgText(s[0].ex,s[0].k)}`:''}`;
-  return s.every(e=>e.k===s[0].k&&e.u!=='s') ? `${s.map(e=>fmtLoad(e.r)).join(', ')} × ${kgText(s[0].ex,s[0].k)}` : s.map(setText).join(', ');
+  return s.every(e=>e.k===s[0].k&&e.u!=='s'&&!e.ds) ? `${s.map(e=>fmtLoad(e.r)).join(', ')} × ${kgText(s[0].ex,s[0].k)}` : s.map(setText).join(', ');
 }
 function histSheet(n){
   if (cardioOf(n)) return cardioHist(n);
@@ -4192,7 +4206,7 @@ const fxOf=P=>[...new Set(P.flatMap(d=>d.exercises.map(e=>e.fx&&e.fx.n>0?e.fx.g:
 const fxSince=P=>Math.min(...P.flatMap(d=>d.exercises.filter(e=>e.fx).map(e=>e.fx.w)));
 const fxSets=e=>e.st?stNow(e).sets:e.sets||3;
 const fxVol=P=>volumeOf(P.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:fxSets(e),day:d.day}))));
-const fxHits=(e,g)=>{ const x=findLib(e.name); return !!x&&!x.cardio&&x.m1.some(m=>fxG(g)[1].includes(m)); };
+const fxHits=(e,g)=>{ const x=musOf(e.name); return !!x&&!x.cardio&&x.m1.some(m=>fxG(g)[1].includes(m)); };
 const fxMain=(e,g)=>{ const x=findLib(e.name); return !!x&&!x.cardio&&!x.til&&fxG(g)[1].includes(x.m1[0]); };
 function fxMins(d,f){ return 6+d.exercises.reduce((s,e)=>{ const x=findLib(e.name); if (x&&x.cardio) return s+(e.target||0)/60; const r=e.rest||Math.min(planCap(f),autoRest(x,e.name,f.goal)); return s+(fxSets(e)*(r+40)+75)/60; },0); }
 const fxLong=(P,f)=>Math.round(Math.max(...P.map(d=>fxMins(d,f))));
@@ -4451,7 +4465,7 @@ function shLine(e){
 }
 function shText(P,name){
   const D=shDays(P), n=D.reduce((s,d)=>s+d.exercises.length,0);
-  return `Workoutmaxing split: ${shClean(name,60)}\n${shCount(D.length,n)}\n\n${D.map(d=>`${dayLabel(d.day).toUpperCase()}${shClean(d.title,40)?': '+shClean(d.title,40):''}\n${d.exercises.map(shLine).join('\n')}`).join('\n\n')}\n\n${L('Sådan får du det: Kopiér hele beskeden. Åbn Workoutmaxing, tryk på Program, Del eller hent split, Hent et split fra en ven og Indsæt tekst.','How to get it: Copy the whole message. Open Workoutmaxing, tap Program, Share or get a split, Get a split from a friend and Paste text.')}`;
+  return `Workoutmaxing split: ${shClean(name,60)}\n${shCount(D.length,n)}\n\n${D.map(d=>`${dayLabel(d.day).toUpperCase()}${shClean(d.title,40)?': '+shClean(d.title,40):''}\n${d.exercises.map(shLine).join('\n')}`).join('\n\n')}\n\n${L('Sådan får du det: Kopiér hele beskeden. Åbn Workoutmaxing, tryk på Program, Del eller hent split, Hent et split fra en ven og Indsæt tekst. Har du ikke appen, så bed den, der sendte dig splittet, om den.','How to get it: Copy the whole message. Open Workoutmaxing, tap Program, Share or get a split, Get a split from a friend and Paste text. If you do not have the app, ask the person who sent you the split for it.')}`;
 }
 /* Teksten -> {name, program, own} eller {err}. own = øvelser, appen ikke kender */
 function shRead(raw,inner){
@@ -4565,11 +4579,237 @@ const shBtn=()=>Profiles.demo()?'':`<button type="button" class="btn-secondary" 
 /* Sættes beskeden ind, går den selv videre */
 sheet.addEventListener('paste',e=>{ if (e.target.id!=='sh-t') return; const x=e.clipboardData&&e.clipboardData.getData('text'), f=e.target; if (!x) return; e.preventDefault(); f.value=f.value.slice(0,f.selectionStart)+x+f.value.slice(f.selectionEnd); f.blur(); shCheck(); });
 sheet.addEventListener('input',e=>{ if (e.target.id==='sh-t'){ shIn=e.target.value; $o('sh-e').textContent=''; e.target.removeAttribute('aria-invalid'); } });
+/* ---------- Version 52: ti rettelser set med en ny brugers øjne ---------- */
+/* Dansk forklaring til de 98 ældste øvelser. Den ligger i dk og ikke i da, for da betyder også "nyere øvelse" i buildPlan, swap og mere */
+const DK52=`Benchpress|Bænkpres med stang
+Incline bench press|Skrå bænkpres med stang
+Dumbbell bench press|Bænkpres med håndvægte
+Incline dumbbell press|Skrå bænkpres med håndvægte
+Decline bench press|Bænkpres med hovedet nedad
+Machine chest press|Brystpres i maskine
+Incline machine press|Skråt brystpres i maskine
+Smith machine bench press|Bænkpres i Smith-maskine
+Push ups|Armbøjninger
+Push ups, feet elevated|Armbøjninger med fødderne højt
+Dips|Sænk og pres dig op mellem to barrer
+Cable crossover|Før armene sammen i kabel
+Dumbbell flyes|Før armene sammen, liggende på bænk
+Incline dumbbell flyes|Før armene sammen på skrå bænk
+Pec deck|Brystmaskine, før armene sammen
+Barbell shoulder press|Skulderpres med stang
+Dumbbell shoulder press|Skulderpres med håndvægte
+Machine shoulder press|Skulderpres i maskine
+Arnold press|Skulderpres, hvor hænderne drejer
+Lateral raise|Sidehævning med håndvægte
+Front raise|Løft armene frem med håndvægte
+Upright row|Træk op langs kroppen i kabel
+Rear delt raise|Sidehævning, foroverbøjet
+Cable rear delt fly|Før armene bagud i kabel
+Rear delt row|Roning med albuerne ud til siden
+Face pull|Træk rebet mod ansigtet
+Barbell shrugs|Skuldertræk med stang
+Dumbbell shrugs|Skuldertræk med håndvægte
+Pull ups|Kropshævninger, håndfladerne væk fra dig
+Chin ups|Kropshævninger, håndfladerne mod dig
+Lat pulldown|Træk stangen ned til brystet
+Underhand pulldown|Træk ned med håndfladerne mod dig
+V-bar pulldown|Træk ned med smalt greb
+Straight arm pulldown|Træk ned med strakte arme
+Dumbbell pullover|Før vægten bag hovedet, liggende
+Seated cable row|Siddende roning i kabel
+Bent over row|Foroverbøjet roning med stang
+Reverse grip row|Roning med håndfladerne opad
+T-bar row|Roning i T-bar-maskine
+One arm dumbbell row|Roning med én håndvægt
+Inverted row|Roning under en stang
+Deadlift|Dødløft med stang
+Dumbbell deadlift|Dødløft med håndvægte
+Romanian deadlift|Rumænsk dødløft, næsten strakte ben
+Single leg RDL|Rumænsk dødløft på ét ben
+Good morning|Bøj forover med stang på ryggen
+Back extension|Rygstræk på bænk
+Superman|Løft arme og ben, liggende på maven
+Squat|Knæbøj med stang
+Front squat|Knæbøj med stangen foran
+Dumbbell squat|Knæbøj med håndvægte
+Bodyweight squat|Knæbøj uden vægt
+Smith machine squat|Knæbøj i Smith-maskine
+Hack squat|Knæbøj i skrå maskine
+Leg press|Benpres i maskine
+Kettlebell thruster|Knæbøj og pres over hovedet
+Barbell lunge|Udfald med stang
+Dumbbell lunge|Udfald med håndvægte
+Reverse lunge|Udfald bagud
+Walking lunge|Gående udfald
+Bodyweight lunge|Udfald uden vægt
+Step up|Træd op på en kasse
+Bulgarian split squat|Udfald med bageste fod på bænk
+Leg extension|Benstræk i maskine
+Lying leg curl|Bøj benene, liggende i maskine
+Seated leg curl|Bøj benene, siddende i maskine
+Hip thrust|Hofteløft med stang
+Glute bridge|Bækkenløft på gulvet
+Cable kickback|Spark benet bagud i kabel
+Adductor machine|Saml benene i maskine
+Abductor machine|Spred benene i maskine
+Standing calf raise|Stående tåhævning i maskine
+Seated calf raise|Siddende tåhævning i maskine
+Dumbbell calf raise|Tåhævning med håndvægte
+Barbell curl|Bøj armene med stang
+EZ bar curl|Bøj armene med buet stang
+Dumbbell curl|Bøj armene med håndvægte
+Hammer curl|Bøj armene med tommelfingeren op
+Incline curl|Bøj armene på skrå bænk
+Cable curl|Bøj armene i kabel
+Preacher curl|Bøj armene over en pude
+Concentration curl|Bøj én arm, siddende
+Rope pushdown|Pres rebet ned
+Triceps pushdown|Pres stangen ned i kabel
+Skullcrusher|Stræk armene med stang, liggende
+Overhead triceps extension|Stræk armene over hovedet
+Close grip bench press|Bænkpres med smalt greb
+Triceps kickback|Stræk armen bagud
+Bench dips|Dips på en bænk
+Triceps push up|Armbøjninger med smalle hænder
+Cable crunch|Mavebøjning i kabel
+Crunch|Mavebøjning
+Decline crunch|Mavebøjning på skrå bænk
+Leg raise|Løft benene, liggende på ryggen
+Reverse crunch|Løft hoften, liggende på ryggen
+Bicycle crunch|Mavebøjning, albue mod modsat knæ
+Ab rollout|Rul frem på knæ og tilbage
+Side plank|Sideplanke`;
+DK52.split('\n').forEach(l=>{ const [n,d]=l.split('|'), x=findLib(n); if (x&&!x.da) x.dk=d; });
+/* Ental og flertal i søgningen: mavebøjninger finder også mavebøjning */
+const hasWord=(s,w)=>s.includes(w)||(w.length>6&&s.includes(w.replace(/(er|s)$/,'')));
+
+/* Kg skrives pr. håndvægt. Bruger øvelsen to, tæller begge med i "kg løftet". Selve loggen er urørt */
+const perDb=name=>gear(name)==='db'&&!/plate pinch/i.test(name);
+const TWO_DB=new Set(['Dumbbell bench press','Incline dumbbell press','Decline dumbbell press','Dumbbell flyes','Incline dumbbell flyes','Dumbbell shoulder press','Arnold press','Lateral raise','Front raise','Rear delt raise','Rear delt row','Prone rear delt raise','Dumbbell shrugs','Chest supported row','Dumbbell deadlift','Dumbbell squat','Dumbbell lunge','Reverse lunge','Walking lunge','Step up','Bulgarian split squat','Dumbbell curl','Hammer curl','Incline curl','Zottman curl','Reverse curl'].map(n=>findLib(n)));
+const dbCount=x=>TWO_DB.has(x)?2:1;
+
+/* Næste træning: først det, der er tilbage i ugen, ellers den første dag i næste uge */
+function nextUp(){
+  const d=openDays().find(d=>planned(d)>=todayISO()); if (d) return {d:STATE.program.find(x=>x.day===d),s:planned(d)};
+  const f=weekSorted(STATE.program).find(x=>x.exercises.length); return f?{d:f,s:plusDays(weekMonday(),7+ALL_WEEKDAYS.indexOf(f.day))}:null;
+}
+const whenName=s=>{ const w=dateName(s), n=Math.round((dateOf(s)-dateOf(todayISO()))/DAYMS); return n<2?w:lang()==='en'?'on '+w[0].toUpperCase()+w.slice(1):'på '+w; };
+function restLine(){
+  const T=todayISO(); if (missedDays().length&&wk().hide!==T || STATE.log.some(e=>e.date===T)) return '';
+  const n=nextUp(); return !n||n.s===T?'':`<p class="restday">${L(`Ingen træning i dag. Næste er <b>${escHtml(n.d.title)}</b> ${whenName(n.s)}.`,`No training today. Next is <b>${escHtml(n.d.title)}</b> ${whenName(n.s)}.`)}</p>`;
+}
+const nextLine=()=>{ const n=nextUp(); return n&&n.s!==todayISO()?`<p class="why">${L(`Næste træning er ${escHtml(n.d.title)} ${whenName(n.s)}.`,`Next session is ${escHtml(n.d.title)} ${whenName(n.s)}.`)}</p>`:''; };
+
+/* Hvor mange af dagens øvelser gik frem siden sidst: mere vægt, eller flere reps på samme vægt */
+function sessionGain(sets,before){
+  let up=0, seen=0; const top=A=>{ const k=Math.max(...A.map(e=>e.k)), R=A.filter(e=>e.k===k).map(e=>e.r); return {k,m:Math.max(...R),s:R.reduce((a,b)=>a+b,0)}; };
+  const N=[...new Set(noCardio(sets).map(e=>e.ex))];
+  N.forEach(n=>{
+    const S=sameUnit(sets.filter(e=>e.ex===n)), P=before.filter(e=>e.ex===n&&!e.dl&&e.u===S[0].u); if (!P.length) return; seen++;
+    const w=Math.max(...P.map(e=>e.w)), W=P.filter(e=>e.w===w), l=W[W.length-1], a=top(S), b=top(W.filter(e=>e.day===l.day));
+    if (a.k>b.k||(a.k===b.k&&(a.m>b.m||a.s>b.s))) up++;
+  });
+  return {up,seen,n:N.length};
+}
+const gainNum=g=>g.up?`<div><b>${g.up}</b><span>${g.up===1?L('øvelse gik frem','exercise improved'):L('øvelser gik frem','exercises improved')}</span></div>`:`<div><b>${g.n}</b><span>${g.n===1?L('øvelse','exercise'):L('øvelser','exercises')}</span></div>`;
+/* ---------- Version 53: syv rettelser fra den strenge test af 51 ---------- */
+/* 2: kan loggen ikke gemmes, bliver advarslen stående over knappen, til det er lykkedes. Loggen er stadig i appen, så intet skal tastes igen */
+let unsaved=false;
+function unsavedHtml(){ return unsaved?`<div class="unsaved" role="alert"><p><b>${L('Det sidste er ikke gemt','Your latest changes are not saved')}</b>${L('Telefonen er måske fuld. Slet noget, og tryk Gem igen, før du lukker appen.','Your phone may be full. Delete something and tap Save again before you close the app.')}</p><button type="button" data-action="save-again">${L('Gem igen','Save again')}</button></div>`:''; }
+function setUnsaved(v){ if (unsaved===v) return; unsaved=v; const e=document.getElementById('unsaved'); if (e) e.innerHTML=unsavedHtml(); }
+function saveAgain(){ persistAsync(true); if (unsaved) return false; saveTyped(); toast(L('Nu er alt gemt.','Everything is saved now.')); return true; }
+function handleUnsaved(e){ if (!e.target.closest('[data-action=save-again]')) return false; if (!saveAgain()) toast(L('Der er stadig ikke plads.','There is still no space.')); return true; }
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden&&unsaved) saveAgain(); });
+/* 4: en besked om et forkert tal forsvinder, så snart tallet rettes */
+let badToast=false;
+function toastBad(msg){ toast(msg); badToast=true; }
+function dropBad(){ if (badToast){ badToast=false; const e=document.getElementById('toast'); if (e) e.classList.remove('show'); } }
+/* 3: appens egne navne på dage og muskler følger sproget. Navne, man selv har skrevet, passer ikke på listen og bliver stående */
+let pairs53=null;
+function titlePairs(){
+  if (pairs53) return pairs53; const P=[...Object.values(DAYT),...CAL,...Object.values(STP).flat(),['Ny dag','New day'],[STRINGS.da.dayFallback,STRINGS.en.dayFallback]], M=Object.values(MUS), up=upFirst;
+  M.forEach(a=>{ P.push([up(a[0]),up(a[1])]); M.forEach(b=>P.push([up(a[0]+' og '+b[0]),up(a[1]+' and '+b[1])])); });
+  const m=[new Map(),new Map()]; P.forEach(p=>[0,1].forEach(i=>{ if (!m[i].has(p[i])) m[i].set(p[i],p[1-i]); })); return pairs53=m;
+}
+
+const swapTitle=(s,to)=>titlePairs()[to==='en'?0:1].get(s)||s;
+function swapSub(s,to){ const i=to==='en'?0:1, A=(s||'').split(', ').map(w=>Object.values(MUS).find(m=>m[i]===w)); return s&&A.every(Boolean)?A.map(m=>m[1-i]).join(', '):s; }
+function swapLang(to){
+  const day=d=>{ if (d.day===editingDay&&STATE.program.includes(d)) return; if (d.title) d.title=swapTitle(d.title,to); if (d.subtitle) d.subtitle=swapSub(d.subtitle,to); };   // en dag, der er ved at blive rettet, røres ikke
+  STATE.program.forEach(day); (STATE.savedPrograms||[]).forEach(p=>{ p.program.forEach(day); if (!p.keep&&p.name) p.name=p.name.split(', ').map(s=>swapTitle(s,to)).join(', '); });
+  if (mk&&Array.isArray(mk.days)){ mk.days.forEach(d=>{ if (d.title) d.title=swapTitle(d.title,to); }); mkSave(); }
+}
+/* Gamle træninger har dagens navn fra dengang. Loggen røres ikke, kun visningen */
+const oldTitle=s=>{ const P=[STATE.program,...(STATE.savedPrograms||[]).map(p=>p.program)].flat(); return P.some(d=>d.title===s)?s:swapTitle(s,lang()); };
+/* 5: en træning, der er begyndt, men ikke færdig, tælles med og nævnes */
+const sessNum=st=>{ const n=st.days+st.solo+st.open; return `<div><b>${n}</b><span>${n===1?L('træning','session'):L('træninger','sessions')}${st.open?`<br>${n===1?'':st.open+' '}${st.open===1?L('ikke færdig','not finished'):L('ikke færdige','not finished')}`:''}</span></div>`; };
+/* 6: de første tegninger kommer med det samme, resten i små bidder bagefter, så listen er klar til tryk med det samme */
+let artJob=0;
+const ART0=8;
+function artLater(){
+  clearTimeout(artJob); artJob=setTimeout(function step(){
+    const g=(sheet.open?sheet:document).querySelector('#lib-grid'), A=g?[...g.querySelectorAll('[data-lz]')]:[]; if (!A.length) return;
+    const near=A.findIndex(e=>e.getBoundingClientRect().bottom>-200), i=near<0?0:near;
+    A.slice(i,i+10).forEach(e=>{ const x=findLib(e.dataset.lz); e.removeAttribute('data-lz'); if (x) e.innerHTML=artHtml(x); });
+    artJob=setTimeout(step,16);
+  },0);
+}
+/* ---------- Version 54: muskler på egne øvelser, og dropsæt ---------- */
+/* Egne øvelser findes ikke i LIB. Deres muskler ligger i STATE.exMus = {navn:{a:[træner mest],b:[hjælper til]}} med koderne fra GROUPS */
+const musGroups=A=>GROUPS.filter(g=>Array.isArray(A)&&A.includes(g[0]));
+function musOf(name){
+  const x=findLib(name); if (x) return x;
+  const o=STATE.exMus&&Object.prototype.hasOwnProperty.call(STATE.exMus,name)?STATE.exMus[name]:null; if (!o||!musGroups(o.a).length) return null;
+  const code=A=>musGroups(A).map(g=>g[1][0]), m1=code(o.a);
+  return {own:1,n:name,m1,m2:code(o.b).filter(m=>!m1.includes(m)),p:m1.includes('ch')?'hpress':m1.includes('bk')?'row':''};   // p bruges kun til pres mod træk i Fokus
+}
+const noMus=name=>!musOf(name)&&!cardioOf(name);
+let musName='';
+function musBlock(name){
+  const o=(STATE.exMus||{})[name]||{}, A=musGroups(o.a).map(g=>g[0]), B=musGroups(o.b).map(g=>g[0]);
+  const row=(k,on,G)=>`<div class="opts musopts">${G.map(g=>`<button type="button" data-action="mus-set" data-k="${k}" data-v="${g[0]}" data-ex="${escAttr(name)}" aria-pressed="${on.includes(g[0])}">${L(g[2],g[3])}</button>`).join('')}</div>`;
+  return `<p class="q">${L('Træner mest','Mainly trains')}</p><p class="muted">${L('Vælg en eller flere. Så kommer øvelsen med på muskelkortet, også for det, du allerede har logget.','Choose one or more. The exercise then counts on the muscle map, including what you have already logged.')}</p>${row('a',A,GROUPS)}${A.length?`<p class="q">${L('Hjælper til','Also helps')}</p><p class="muted">${L('Kan springes over. Tæller som et halvt sæt.','Optional. Counts as half a set.')}</p>${row('b',B,GROUPS.filter(g=>!A.includes(g[0])))}`:''}`;
+}
+function musSheet(name){
+  musName=name; sheetMode='mus';
+  openSheet(escHtml(name),`${musBlock(name)}<div class="swall"><button type="button" class="btn-primary" data-action="close-sheet">${L('Færdig','Done')}</button></div>`);
+}
+function musLine(S){
+  const N=[...new Set(S.map(e=>e.ex))].filter(noMus); if (!N.length) return '';
+  return `<div class="nomus"><p>${N.length===1?L(`<b>${escHtml(N[0])}</b> mangler på kortet, fordi appen ikke kender musklerne.`,`<b>${escHtml(N[0])}</b> is not on the map because the app does not know its muscles.`):L(`${N.length} af dine egne øvelser mangler på kortet, fordi appen ikke kender musklerne.`,`${N.length} of your own exercises are not on the map because the app does not know their muscles.`)}</p>${N.slice(0,4).map(n=>`<button type="button" class="btn-secondary" data-action="mus-open" data-ex="${escAttr(n)}">${N.length===1?L('Vælg muskler','Choose muscles'):escHtml(n)}</button>`).join('')}</div>`;
+}
+function handle54(e){
+  const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, n=b.dataset.ex, v=b.dataset.v;
+  if (a==='mus-open'){ musSheet(n); return true; }
+  if (a==='mus-set'){
+    const o=(STATE.exMus||{})[n]||{}, k=b.dataset.k, q={a:musGroups(o.a).map(g=>g[0]),b:musGroups(o.b).map(g=>g[0])};
+    q[k]=q[k].includes(v)?q[k].filter(x=>x!==v):[...q[k],v]; q.b=q.b.filter(x=>!q.a.includes(x));
+    const all={...(STATE.exMus||{})}; if (q.a.length) all[n]=q; else delete all[n]; STATE.exMus=all; touch();
+    const y=sheet.scrollTop; if (sheetMode==='set') setSheet(); else musSheet(n); sheet.scrollTop=y;
+    const f=[...sheet.querySelectorAll('[data-action="mus-set"]')].find(x=>x.dataset.k===k&&x.dataset.v===v); if (f) f.focus({preventScroll:true}); return true; }
+  if (a==='ds-add'||a==='ds'){
+    const d=dayNow(), ex=d&&d.exercises[focus.ex]; if (!ex) return true;
+    if (a==='ds-add'){ if (ex.doneW){ ex.undone=ex.doneW; delete ex.doneW; } else ex.more={w:STATE.currentWeek,n:setTotal(d.day,ex)+1-baseSets(ex,d.day)}; focus.set=null; touch(); dropKey=typedKey(d.day,ex.name,setTotal(d.day,ex)); setRest(null); render(); return true; }
+    const s=Number(b.dataset.set), cur=loggedSet(d.day,ex.name,s), key=typedKey(d.day,ex.name,s);
+    if (cur){ if (cur.ds) delete cur.ds; else cur.ds=1; if (rirAsk===cur) rirAsk=null; focus.set=s; touch(); render(); return true; }
+    if (dropKey===key) dropKey=''; else { dropKey=key; setRest(null); }
+    delete typed[key]; saveTyped(); render(); return true; }
+  return false;
+}
+document.addEventListener('click',e=>{ if (!e.composedPath().includes(sheet)) handle54(e); });
+sheet.addEventListener('close',()=>{ if (musName){ musName=''; render(); } });
+
+/* Dropsæt: ds:1 på sættet. Det tæller i sæt, kg løftet og muskler, men ikke når den næste vægt regnes ud */
+let dropKey='';
+const canDrop=(ex,s)=>s>1&&!isTimed(ex.name)&&!cardioOf(ex.name)&&!freeEx(ex.name)&&!helped(ex.name);
+const isDrop=(d,ex,s,cur)=>cur?!!cur.ds:canDrop(ex,s)&&dropKey===typedKey(d.day,ex.name,s);
+const heavyBefore=(d,ex,s)=>daySets(d.day,ex.name).some(e=>e.s<s&&e.k>0);
+const dropWord=()=>L('dropsæt','drop set');
 function weakPoints(){
   const wks=[...new Set(STATE.log.filter(e=>!e.dl && e.w<STATE.currentWeek && e.w>=STATE.currentWeek-4).map(e=>e.w))], real=wks.length>=2;
   const list=real?STATE.log.filter(e=>wks.includes(e.w)).map(e=>({name:e.ex,sets:1/wks.length,day:e.day})):STATE.program.flatMap(d=>d.exercises.map(e=>({name:e.name,sets:e.sets,day:d.day})));
   if (!list.length) return {real,n:wks.length,out:[]};
-  const v=volumeOf(list), sum=ps=>list.reduce((s,e)=>s+(ps.includes((findLib(e.name)||{}).p)?e.sets:0),0), r1=x=>fmtLoad(Math.round(x*2)/2);
+  const v=volumeOf(list), sum=ps=>list.reduce((s,e)=>s+(ps.includes((musOf(e.name)||{}).p)?e.sets:0),0), r1=x=>fmtLoad(Math.round(x*2)/2);
   const push=sum(['hpress','ipress','vpress','fly']), pull=sum(['vpull','row','rear','pullover']), inProg=new Set(STATE.program.flatMap(d=>d.exercises.map(e=>findLib(e.name)))), own=fxOf(STATE.program), f=planner(), used=new Set(), done=new Set(), out=[];
   const find=(test)=>{ const c=LIB.filter(x=>!x.cardio&&test(x)&&allowed(x,f)&&!used.has(x)); const x=c.find(x=>!inProg.has(x))||c[0]; if (x) used.add(x); return x; };
   const add=(ti,tx,test)=>{ if (out.length>=3) return; const x=find(test); if (x) out.push({ti,tx,x}); };
@@ -4597,7 +4837,7 @@ function handleHistClick(e){
   return false;
 }
 
-sheet.addEventListener('click',e=>handleShare(e)||handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
+sheet.addEventListener('click',e=>handle54(e)||handleShare(e)||handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
 /* ---------- Datoer og missede dage ---------- */
 const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateOf = s => new Date(s+'T12:00');
@@ -4658,7 +4898,7 @@ function pairUp(d,ex,other){
 }
 function afterSet(d,ex,s){
   const i=focus.ex, m=mateIdx(d,i), mate=m>=0?d.exercises[m]:null, mn=mate?nextSet(d.day,mate):null, en=nextSet(d.day,ex);
-  if (!en && !isDeload() && !isTimed(ex.name) && !ex.st) askRir(STATE.log[STATE.log.length-1]);
+  if (!en && !isDeload() && !isTimed(ex.name) && !ex.st && !STATE.log[STATE.log.length-1].ds) askRir(STATE.log[STATE.log.length-1]);
   if (mn && mn<=s){ focus.ex=m; focus.warm=false; setRest(null); return; }
   if (mate && (mn || en)){ focus.ex = !en ? m : !mn ? i : (mn<en || (mn===en && m<i)) ? m : i; }
   else if (!en) focus.ex=goOn(d,i);
@@ -4675,7 +4915,7 @@ function setSheet(){
     <label class="lab" for="ex-note">${L('Note','Note')}</label><p class="muted" style="margin:2px 0 6px">${L('Fx sædehøjde eller greb. Den vises, hver gang du laver øvelsen.','Seat height or grip, for example. Shown every time you do this exercise.')}</p>
     <textarea class="field" id="ex-note" maxlength="400">${escHtml(exNote(ex.name))}</textarea>
     <p class="q">${L('Pause mellem sæt','Rest between sets')}</p>${restOff()?`<p class="muted">${L('Pausen er slået fra under Mere.','Rest is turned off under More.')}</p>`:`<div class="opts">${[0,30,45,60,90,120,150,180,240,300].map(v=>`<button type="button" data-action="ex-rest" data-v="${v}" aria-pressed="${(ex.rest||0)===v}">${v?fmtSeconds(v):L('Automatisk','Automatic')+' ('+fmtSeconds(STATE.settings.restMode==='fixed'?STATE.settings.restSecs:auto)+')'}</button>`).join('')}</div>`}
-    ${stepSetting(ex)}${extraSetting(ex)}${barSetting(ex)}
+    ${stepSetting(ex)}${extraSetting(ex)}${barSetting(ex)}${findLib(ex.name)?'':musBlock(ex.name)}
     <p class="q">${L('Supersæt','Superset')}</p>${m>=0?`<p>${L('Laves skiftevis med','Alternates with')} <b>${escHtml(d.exercises[m].name)}</b>.</p><button type="button" class="btn-ghost" data-action="ss-off">${L('Fjern supersæt','Remove superset')}</button>`:others.length?`<p class="muted">${L('Vælg den øvelse, du vil lave skiftevis med. Du holder først pause, når begge er lavet. Øverst står dem, der rammer andre muskler.','Choose the exercise to alternate with. You rest once both are done. Those that hit other muscles come first.')}</p><div class="opts">${others.map(y=>`<button type="button" data-action="ss-on" data-idx="${d.exercises.indexOf(y)}">${escHtml(y.name)}</button>`).join('')}</div>`:`<p class="muted">${L('Der skal mindst to øvelser på dagen.','The day needs at least two exercises.')}</p>`}
     ${cardioOf(ex.name)?'':`<p class="q">${L('Mål','Goal')}</p><button type="button" class="btn-ghost" data-action="goal-new" data-ex="${escAttr(ex.name)}">${L('Sæt et mål for øvelsen','Set a goal for this exercise')}</button>`}`);
 }
@@ -4721,12 +4961,12 @@ function goalTops(series,maxV){ return series.flatMap(s=>(STATE.goals||[]).filte
 
 /* ---------- Ugens opsummering ---------- */
 let sumWeek=null;
-function liftKg(e){ if (e.u==='s') return 0; const x=findLib(e.ex)||{}; return e.r*(x.p==='vpull'||x.n==='Dips'||x.n==='Negative dips'?loadOf(e):e.k); }
+function liftKg(e){ if (e.u==='s') return 0; const x=findLib(e.ex)||{}; return e.r*(x.p==='vpull'||x.n==='Dips'||x.n==='Negative dips'?loadOf(e):e.k*dbCount(x)); }
 function weekStats(w){
   const S=STATE.log.filter(e=>e.w===w), before=STATE.log.filter(e=>e.w<w), better=(e,m)=>e.k>m.k||(e.k===m.k&&e.r>m.r);
   const names=[...new Set(S.map(e=>e.ex))], best=(A,n)=>A.filter(e=>e.ex===n).reduce((m,e)=>!m||better(e,m)?e:m,null);
   const prs=names.map(n=>{ const a=best(sameUnit(S.filter(e=>e.ex===n)),n); return {n,a,b:best(before.filter(e=>e.u===a.u),n)}; }).filter(x=>x.b && beats(x.a,x.b));
-  return {S,solo:new Set(S.filter(isSolo).map(e=>e.date)).size,days:[...new Set(S.filter(e=>!isSolo(e)).map(e=>e.day))].filter(k=>{ const d=w===STATE.currentWeek&&STATE.program.find(d=>d.day===k); return !d||dayDone(d); }).length,sets:noCardio(S).length,lift:Math.round(S.reduce((s,e)=>s+liftKg(e),0)),prs};
+  return {S,solo:new Set(S.filter(isSolo).map(e=>e.date)).size,days:[...new Set(S.filter(e=>!isSolo(e)).map(e=>e.day))].filter(k=>{ const d=w===STATE.currentWeek&&STATE.program.find(d=>d.day===k); return !d||dayDone(d); }).length,open:w===STATE.currentWeek?[...new Set(S.filter(e=>!isSolo(e)).map(e=>e.day))].filter(k=>{ const d=STATE.program.find(d=>d.day===k); return d&&!dayDone(d); }).length:0,sets:noCardio(S).length,lift:Math.round(S.reduce((s,e)=>s+liftKg(e),0)),prs};
 }
 function weekTips(w,st){
   const out=[], now=w===STATE.currentWeek, P=planFor(w), n=P&&!P.cut?P.d:0, list=a=>a.length>1?a.slice(0,-1).join(', ')+L(' og ',' and ')+a[a.length-1]:a[0];
@@ -4747,7 +4987,7 @@ function weekTips(w,st){
 function weekSummary(w){
   const st=weekStats(w), pv=weekStats(w-1), nf=v=>v.toLocaleString(lang()==='en'?'en':'da'), diff=pv.lift&&st.lift?Math.round((st.lift/pv.lift-1)*100):null;
   if (!st.S.length) return `<p class="muted" style="margin-top:16px">${L('Ingen træning logget i denne uge.','No training logged this week.')}</p>`;
-  return `<div class="nums"><div><b>${st.days+st.solo}</b><span>${L('træninger','sessions')}</span></div><div><b>${st.sets}</b><span>${L('sæt','sets')}</span></div><div><b>${nf(st.lift)}</b><span>${L('kg løftet','kg lifted')}${diff!=null&&w<STATE.currentWeek?`<br>${diff>0?'+':diff<0?'−':''}${Math.abs(diff)} % ${L('fra uge','from week')} ${w-1}`:''}</span></div></div>
+  return `<div class="nums">${sessNum(st)}<div><b>${st.sets}</b><span>${L('sæt','sets')}</span></div><div><b>${nf(st.lift)}</b><span>${L('kg løftet','kg lifted')}${diff!=null&&w<STATE.currentWeek?`<br>${diff>0?'+':diff<0?'−':''}${Math.abs(diff)} % ${L('fra uge','from week')} ${w-1}`:''}</span></div></div>
     ${cardioWeek(w)}${st.sets?`<h3>${L('Det har du ramt','What you trained')}</h3>${heatMap('w'+w)}`:''}
     <h3>${L('Fokus','Focus')}</h3><ul class="plain">${weekTips(w,st).map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${w===STATE.currentWeek?renderWeak():''}
     <h3>${L('Nye PR\'er','New PRs')}</h3>${prList(st.prs)}`;
@@ -4779,7 +5019,7 @@ function growth(name){
   const E=[...m.entries()].sort((a,b)=>a[0]-b[0]), moves=E.some(x=>x[1].k!==E[0][1].k), unit=moves||E.some(x=>x[1].k>0)?'kg':'reps', P=E.map(([w,e])=>({w,e,v:unit==='kg'?e.k:e.r,s:moves?e.k:e.r}));
   const rec=P.reduce((b,p)=>heavier(p.e,b)?p.e:b,null)||personalRecord(name), g={name,P,unit,rec,gain:null};
   if (P.length<2) return g;
-  const a=P[0].e, z=P[P.length-1].e, dk=z.k-a.k; g.now=z; g.gain=dk||z.r-a.r; g.sec=E[0][1].u==='s'; g.gu=dk?'kg':g.sec?SEK():'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30; g.pct=dk&&kindOf(name)!=='bw'?Math.round(g.rank*100):0;
+  const a=P[0].e, z=P[P.length-1].e, dk=z.k-a.k; g.now=z; g.gain=dk||z.r-a.r; g.sec=E[0][1].u==='s'; g.gu=dk?'kg':g.sec?SEK():Math.abs(g.gain)===1?'rep':'reps'; g.rank=dk?dk/(loadOf(a)||dk):g.gain/30; g.pct=dk&&kindOf(name)!=='bw'?Math.round(g.rank*100):0;
   return g;
 }
 /* Estimeret maks vises kun på store løft */
@@ -4914,7 +5154,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='51';
+const APPV='54';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5148,7 +5388,7 @@ function renderSettingsPanel(){
     <p class="lede-small">${t('restLede')}</p>${alarmNote()}
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
-    <p class="credit">${L('Indhold: version','Content: version')} 51</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 54</p>
     ${Profiles.update()}
   </section>`;
 }
@@ -5263,7 +5503,7 @@ function toast(msg){
     document.body.appendChild(el);
   }
   (sheet.open ? sheet : document.body).appendChild(el);
-  el.textContent = msg; placeToast(el);
+  badToast=false; el.textContent = msg; placeToast(el);
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=> el.classList.remove('show'), 3200);
@@ -5314,14 +5554,14 @@ function startNewWeek(){
   persistAsync();
 }
 
-async function persistAsync(){
+async function persistAsync(quiet){
   // Local-only by design: every visitor's data stays in their own browser
   // (via localStorage) and is never published or synced anywhere else, so
   // sharing this page's link never mixes one person's log with another's.
   try {
-    AppStore.setItem(STORE, JSON.stringify(addedDay ? {...STATE, program:STATE.program.filter(d=>d.day!==addedDay || d.exercises.length)} : STATE));   // en ny dag gemmes først, når den er færdig
+    AppStore.setItem(STORE, JSON.stringify(addedDay ? {...STATE, program:STATE.program.filter(d=>d.day!==addedDay || d.exercises.length)} : STATE)); setUnsaved(false);   // en ny dag gemmes først, når den er færdig
   } catch(e){
-    toast(t('localSaveFailed'));
+    setUnsaved(true); if (!quiet&&(sheet.open||!document.getElementById('unsaved'))) toast(t('localSaveFailed'));
   }
 }
 
@@ -5371,7 +5611,7 @@ function syncNoteDraftFromDOM(){
 function handleInput(e){ if (KEEP.test(e.target.id)) kept[keepKey(e.target.id)]=e.target.value; if (editDraft&&e.target.closest('.day-panel')){ syncDraftFromDOM(); syncNoteDraftFromDOM(); } if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); if (e.target.id==='f-kg'||e.target.id==='f-reps') rememberTyped(); }
 
 function handleClick(e){
-  if (handleShare(e) || handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleUnsaved(e) || handleShare(e) || handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
   if (tabBtn){ mkView=null; svView=null; progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
@@ -5462,6 +5702,7 @@ function handleClick(e){
     dayObj.subtitle = newSubtitle;
     dayObj.label = newLabel;
     dayObj.notes = cleanedNotes;
+    const had=new Set(dayObj.exercises.map(x=>x.name)), ask=saveGo?null:cleaned.find(x=>!had.has(x.name)&&!renamed.some(r=>r[1]===x.name)&&noMus(x.name));
     dayObj.exercises = cleaned; renamed.forEach(r=>renameFollow(...r));
     STATE.updatedAt = new Date().toISOString();
     editingDay = null; editDraft = null; noteDraft = null; editMeta = null; editSort = false; focus.day = null;
@@ -5469,7 +5710,7 @@ function handleClick(e){
     if (currentTab==='Program') progDay = newWeekday; else currentTab = newWeekday;
     render();
     toast(t('dayUpdated', dayDisplayName(newWeekday), cleaned.length));
-    persistAsync();
+    persistAsync(); if (ask) musSheet(ask.name);
     return;
   }
   const addDayBtn = e.target.closest('[data-action="add-day"]');
@@ -5507,6 +5748,7 @@ function handleClick(e){
   }
   const langBtn = e.target.closest('[data-action="set-language"]');
   if (langBtn){
+    if (lang()!==langBtn.dataset.langValue) swapLang(langBtn.dataset.langValue);
     STATE.settings.language = langBtn.dataset.langValue;
     document.documentElement.lang = STATE.settings.language;
     STATE.updatedAt = new Date().toISOString();
