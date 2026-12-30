@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-9u+YuGDKBKSNb057x+Wd6Kb4JBlCpmOFVu4cv61Sx50='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-CqrEielcLPmNgp8CHO9xInMjScb6tpuh8WFCY9AiZic='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -929,7 +929,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 .step{padding:8px;border-radius:16px;background:var(--bg);color:var(--ink)}
 .step label{font-size:1rem;font-weight:600;color:var(--ink-soft)}
 .step input{height:52px;color:var(--ink);font:800 2.9rem/1 Archivo,sans-serif;font-size:2.9rem!important;font-stretch:108%;letter-spacing:-.045em;border-radius:10px}.step input::placeholder{color:var(--ink-soft)}.step input:focus,.step input:focus-visible{outline:0;background:var(--fill)}
-.step div button{min-height:48px;border-radius:11px;background:var(--fill);font-weight:700;font-size:1.1rem}.step div button:active{background:var(--border)}
+.step div button{min-height:48px;border-radius:11px;background:var(--fill);font-weight:700;font-size:calc(1.1rem*var(--fb,1));white-space:nowrap}.step div button:active{background:var(--border)}
 .chips{margin:0;padding:10px 16px 0}.chips button{min-height:46px;border:0;border-radius:12px;font-weight:700;box-shadow:inset 0 0 0 2px rgba(var(--onr),.45)}
 .chips button.logged{background:rgba(var(--onr),.17);box-shadow:none}.chips button.now{box-shadow:inset 0 0 0 3px var(--on)}.chips button.add{font-weight:650}
 .chips .pop{animation:pop .3s cubic-bezier(.2,.9,.3,1.25)}@keyframes pop{from{transform:scale(.88);opacity:.3}}
@@ -1067,7 +1067,8 @@ dialog.sheet::backdrop{transition:background-color .22s,display .22s allow-discr
 .edit-row .edit-kind{grid-column:1/3}.edit-row .edit-swap{grid-column:3/5;padding:0 4px}@media(max-width:350px){.edit-row .edit-kind,.edit-row .edit-swap{font-size:.875rem}}
 .hchart{--on:var(--ink);--onr:22,25,29;margin:18px 0 8px}.hchart .sh{pointer-events:none}.chart-wrap{--chart-1:var(--ink);--chart-2:var(--ink)}
 :root[data-theme="dark"] .hchart{--onr:255,255,255}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hchart{--onr:255,255,255}}
-</style></head><body>
+
+.fb-count{margin:.35rem 0 0;font-size:0.875rem;color:var(--ink-soft);text-align:right}</style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
 <script src="img.js"></script>
@@ -3216,6 +3217,7 @@ function exportLog(){
 /* Et langt tal eller stor skrift på telefonen: tallet i kg og reps gøres så lille, at det hele kan ses */
 function fitNums(){
   document.querySelectorAll('.step input').forEach(i=>{ i.style.removeProperty('--fn'); let f=1; for (let k=0;k<4&&i.clientWidth&&i.scrollWidth>i.clientWidth;k++){ f*=i.clientWidth/i.scrollWidth*.98; i.style.setProperty('--fn',f.toFixed(3)); } });
+  document.querySelectorAll('.step div button').forEach(b=>{ b.style.removeProperty('--fb'); let f=1; for (let k=0;k<4&&b.clientWidth&&b.scrollWidth>b.clientWidth;k++){ f*=b.clientWidth/b.scrollWidth*.98; b.style.setProperty('--fb',f.toFixed(3)); } });   // Version 35: +/- teksten krymper, hvis den ved stor skrift ikke kan være på knappen
 }
 /* Lukkes tastaturet med telefonens tilbageknap, har feltet stadig fokus. Slip det, så næste tryk igen markerer hele tallet */
 let kbWas=false, kbW=innerWidth;
@@ -3802,7 +3804,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='34';
+const APPV='35';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4037,7 +4039,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 34</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 35</p>
     ${Profiles.update()}
   </section>`;
 }
