@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-Myc69WKyZadG7XMBjTTIvOV7RHfYHUh0CtCnDd0FzUU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-QtJPCvy0d4bJk7rZF4fLpWMiSacM2z+so6GogHT4Er0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1085,8 +1085,8 @@ dialog.sheet::backdrop{transition:background-color .22s,display .22s allow-discr
 .answer.mkuse .mkgo{background:var(--bg);color:var(--ink)}.su-ask .splits button{color:#fff;border-color:rgba(255,255,255,.2)}.su-ask .splits small{color:rgba(255,255,255,.88)}.su-ask h3{margin:26px 0 0}
 .answer .mkgo+p{margin:14px 0 0}
 label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
-/* Version 42: cardio */
-.cdpick h3:first-child{margin-top:0}
+/* Version 42 og 43: cardio */
+.cdpick .lib h3:first-child{margin-top:8px}.opts.row[hidden]{display:none}
 .cdtop{text-align:center}.cdtop .pic{margin:0 auto}
 .opts .cdmin{width:5.2rem;min-height:48px;text-align:center}
 .cddays button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}
@@ -1094,6 +1094,7 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .cdgo{width:100%;margin-top:20px}
 .cdacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.cdacts button{flex:1 1 9rem;margin:0}
 .addtoday+.addtoday{margin-top:8px}
+.cdpick>.opts{margin:12px 0 20px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -1877,7 +1878,7 @@ const NYE=[
 {"n": "Pistol squat", "img": "pistol-squat", "p": "squat", "eq": "bw", "m1": ["qu", "gl"], "m2": ["ha"], "lv": 2, "al": ["squat på ét ben", "pistol squats"], "da": "Squat på ét ben", "cue": ["Stræk det ene ben frem, og gå ned på det andet, så dybt du kan styre.", "Extend one leg forward and lower on the other as deep as you can control."]},
 {"n": "Nordic curl", "img": "nordic-curl", "p": "kneeflex", "eq": "bw", "m1": ["ha"], "m2": ["gl"], "lv": 2, "al": ["sænk dig frem fra knæ", "nordic curls", "nordic hamstring curl"], "da": "Sænk dig frem fra knæ", "cue": ["Stå på knæ med fødderne holdt fast, og sænk kroppen langsomt forover.", "Kneel with your feet held down and lower your body slowly forward."]}
 ]; LIB.push(...NYE);
-const daName = x => x&&x.da&&lang()==='da' ? `<small class="daname">${x.da}</small>` : '';
+const daName = x => x&&x.da&&x.da!==x.n&&lang()==='da' ? `<small class="daname">${x.da}</small>` : '';
 const cueOf = x => L(...(x.cue||CUE[x.p]));
 const nextStep = name => (findLib(name)||{}).next||'';
 /* ---------- 26 øvelser med udstyr (version 36) ----------
@@ -2087,16 +2088,16 @@ const NOTER={
 "Side plank":["Støt på den ene underarm. Løft hoften, til kroppen er lige fra hoved til fod, og hold.", "Support yourself on one forearm. Lift your hips until your body is straight from head to feet and hold."]
 };
 LIB.forEach(x=>{ if (!x.cue&&NOTER[x.n]) x.cue=NOTER[x.n]; });
-/* ---------- Cardio (version 42) ----------
+/* ---------- Cardio (version 42, og 30 flere i 43) ----------
    Samme felter som de andre øvelser. cardio:1 = logges i minutter og eventuelt km. Sættet har u:'s', k:0, r = sekunder og km = distance, hvis man har skrevet den.
-   min = minutter, når øvelsen lægges ind. km:0 = der spørges ikke om distance. hard:1 = skal gå hurtigt. Navnet er nøglen i loggen og må ikke ændres.
+   min = minutter, når øvelsen lægges ind. km:0 = der spørges ikke om distance. hard:1 = skal gå hurtigt, hard:2 = i eget tempo (spil, dans og lignende). grp = gruppen, den står i (CGRP). Navnet er nøglen i loggen og må ikke ændres.
    "romaskine" er allerede et søgeord for Seated rows, så det må ikke stå her: gamle logge skal blive ved med at pege på den.
    Cardio uden for splittet ligger i loggen med day:'Cardio', så det aldrig tæller som en af splittets dage. */
 const MASK=['Cardiomaskine','Cardio machine'], FRI=['Intet udstyr','No equipment'];
 const CARDIO=[
 ['Treadmill run','treadmill-run','Løb på løbebånd',1,25,1,MASK,['qu','ha','ca'],['gl'],['løbebånd','treadmill','running machine'],'Løb midt på båndet, og se frem. Sæt båndet på 1 procent stigning, hvis det skal føles som udenfor.','Run in the middle of the belt and look ahead. Set a 1 percent incline if you want it to feel like outdoors.'],
-['Incline treadmill walk','incline-treadmill-walk','Gang på løbebånd med stigning',1,30,1,MASK,['gl','ca'],['ha','qu'],['incline walk','12-3-30','gang på løbebånd','treadmill walk'],'Sæt båndet på 5 til 12 procent stigning, og gå i rask tempo. Slip håndtagene, så benene laver arbejdet.','Set the belt to a 5 to 12 percent incline and walk briskly. Let go of the handles so your legs do the work.'],
-['Stationary bike','stationary-bike','Motionscykel',1,30,1,MASK,['qu'],['ha','ca','gl'],['motionscykel','kondicykel','exercise bike','spinning','spin bike','indoor cycling'],'Stil sadlen, så knæet er let bøjet, når pedalen er nederst. Hold en jævn rytme.','Set the seat so your knee is slightly bent at the bottom of the pedal stroke. Keep a steady rhythm.'],
+['Incline treadmill walk','incline-treadmill-walk','Gang på løbebånd med stigning',1,30,1,MASK,['gl','ca'],['ha','qu'],['incline walk','12-3-30','gang med stigning'],'Sæt båndet på 5 til 12 procent stigning, og gå i rask tempo. Slip håndtagene, så benene laver arbejdet.','Set the belt to a 5 to 12 percent incline and walk briskly. Let go of the handles so your legs do the work.'],
+['Stationary bike','stationary-bike','Motionscykel',1,30,1,MASK,['qu'],['ha','ca','gl'],['motionscykel','kondicykel','exercise bike'],'Stil sadlen, så knæet er let bøjet, når pedalen er nederst. Hold en jævn rytme.','Set the seat so your knee is slightly bent at the bottom of the pedal stroke. Keep a steady rhythm.'],
 ['Recumbent bike','recumbent-bike','Siddecykel med ryglæn',1,30,1,MASK,['qu'],['ha','gl'],['siddecykel','liggecykel','recumbent bicycle'],'Sæt ryggen mod ryglænet, og stil sædet, så knæet er let bøjet, når benet er længst fremme.','Rest your back against the seat and set it so your knee is slightly bent when your leg is furthest out.'],
 ['Air bike','air-bike-machine','Cykel med håndtag og blæser',1,10,0,MASK,['qu','sh'],['ha','bk','ab'],['assault bike','fan bike','echo bike','airbike'],'Tryk med benene, og skub og træk med armene på samme tid. Jo hurtigere du kører, jo tungere bliver den.','Push with your legs while you push and pull with your arms. The faster you go, the heavier it gets.'],
 ['Elliptical','elliptical','Crosstrainer',1,25,0,MASK,['qu','gl'],['ha','bk','ch'],['crosstrainer','cross trainer','elliptical trainer','elliptisk'],'Hold hele foden på pedalen og kroppen rank. Skub og træk i håndtagene, så armene hjælper til.','Keep your whole foot on the pedal and your body upright. Push and pull the handles so your arms help.'],
@@ -2109,17 +2110,56 @@ const CARDIO=[
 ['Walking','walking','Gåtur',0,30,1,FRI,['ca'],['gl','ha'],['gang','gåtur','gå','walk','rask gang'],'Gå så rask, at du får varmen, og lad armene svinge med.','Walk briskly enough to get warm and let your arms swing.'],
 ['Hiking','hiking','Vandretur',0,60,1,['Rygsæk','Backpack'],['gl','qu'],['ca','ha'],['vandretur','vandring','hike','trekking','rucking'],'Tag små skridt opad, og brug hele foden. En rygsæk gør turen hårdere.','Take small steps uphill and use your whole foot. A backpack makes it harder.'],
 ['Stair running','stair-running','Løb på trapper',0,10,0,['Trappe','Stairs'],['qu','gl'],['ca','ha'],['trappeløb','trapper','stairs','løb på trapper','stair run'],'Løb op, og gå ned igen. Sæt hele foden på trinnet, og kig på trappen.','Run up and walk back down. Place your whole foot on the step and watch the stairs.',1],
-['Cycling','cycling','Cykling udenfor',0,45,1,['Cykel','Bike'],['qu'],['ha','ca','gl'],['cykling','cykeltur','cykel','bike ride','biking','landevejscykel','mountainbike','outdoor cycling'],'Vælg et let gear, og træd hurtigt og jævnt i stedet for tungt.','Choose a light gear and pedal quickly and evenly rather than heavily.'],
+['Cycling','cycling','Cykling udenfor',0,45,1,['Cykel','Bike'],['qu'],['ha','ca','gl'],['cykling','cykeltur','cykel','bike ride','biking','landevejscykel','outdoor cycling'],'Vælg et let gear, og træd hurtigt og jævnt i stedet for tungt.','Choose a light gear and pedal quickly and evenly rather than heavily.'],
 ['Swimming','swimming','Svømning',0,30,1,['Svømmehal eller åbent vand','Pool or open water'],['bk','sh'],['tr','ab'],['svømning','svøm','svømmetur','swim','crawl'],'Stræk armen langt frem, og pust ud under vandet. Skift gerne mellem stilarter.','Reach far forward and breathe out under water. Feel free to switch strokes.'],
 ['Kayaking','kayaking','Kajak',0,45,1,['Kajak','Kayak'],['bk','sh'],['ab','bi'],['kajak','kayak','paddling','kano','canoeing'],'Drej overkroppen med i hvert tag, så ryggen arbejder mere end armene.','Turn your upper body with each stroke so your back works more than your arms.'],
-['Cross-country skiing','cross-country-skiing','Langrend',0,45,1,['Ski og stave','Skis and poles'],['qu','bk'],['tr','gl','ca'],['langrend','nordic skiing','cross country skiing','ski'],'Glid på ét ben ad gangen, og skub fra med den modsatte stav.','Glide on one leg at a time and push off with the opposite pole.'],
-['Inline skating','inline-skating','Rulleskøjter',0,30,1,['Rulleskøjter','Inline skates'],['qu','gl'],['ab2','ca'],['rulleskøjter','rollerblading','skøjter','skating','ice skating'],'Bøj let i knæene, og skub ud til siden med ét ben ad gangen.','Bend your knees slightly and push out to the side with one leg at a time.'],
+['Cross-country skiing','cross-country-skiing','Langrend',0,45,1,['Ski og stave','Skis and poles'],['qu','bk'],['tr','gl','ca'],['langrend','nordic skiing','cross country skiing'],'Glid på ét ben ad gangen, og skub fra med den modsatte stav.','Glide on one leg at a time and push off with the opposite pole.'],
+['Inline skating','inline-skating','Rulleskøjter',0,30,1,['Rulleskøjter','Inline skates'],['qu','gl'],['ab2','ca'],['rulleskøjter','rollerblading','skating'],'Bøj let i knæene, og skub ud til siden med ét ben ad gangen.','Bend your knees slightly and push out to the side with one leg at a time.'],
 ['Jump rope','jump-rope','Sjipning',0,10,0,['Sjippetov','Jump rope'],['ca'],['sh','qu'],['sjipning','sjip','sjippetov','jumping rope','skipping','skipping rope'],'Hop lavt på forfoden, og drej tovet med håndleddene. Hold pause, når du har brug for det.','Take low hops on the front of your feet and turn the rope with your wrists. Rest when you need to.'],
 ['Jumping jacks','jumping-jacks','Sprællemænd',0,5,0,FRI,['ca','sh'],['qu','ab2'],['sprællemand','sprællemænd','jumping jack','star jumps'],'Hop ud med benene, mens armene går op over hovedet, og hop samlet igen. Land blødt.','Jump your legs out as your arms go overhead, then jump back together. Land softly.'],
 ['High knees','high-knees','Løb på stedet med høje knæ',0,5,0,FRI,['qu'],['ca','ab'],['høje knæløft','høje knæ','running in place','løb på stedet'],'Løb på stedet, og løft knæene til hoftehøjde. Bliv på forfoden.','Run in place and lift your knees to hip height. Stay on the front of your feet.',1],
 ['Burpees','burpees','Ned i planke og op i hop',0,5,0,FRI,['qu','ch'],['sh','tr','ab'],['burpee','englehop'],'Sæt hænderne i gulvet, hop benene bagud, hop frem igen, og slut med et hop opad.','Put your hands on the floor, jump your feet back, jump them in again and finish with a jump up.',1],
-['Shadow boxing','shadow-boxing','Skyggeboksning',0,10,0,FRI,['sh'],['tr','ab','ca'],['skyggeboksning','boksning','boxing','kickboxing','shadowboxing'],'Hold hænderne oppe ved kinden, og drej hoften med i hvert slag. Bliv let på fødderne.','Keep your hands up by your cheeks and turn your hips with each punch. Stay light on your feet.']
-].map(([n,img,da,mask,min,km,eqn,m1,m2,al,d,e,hard])=>({n,img,p:'cardio',eq:mask?'machine':'bw',eqn,m1,m2,lv:1,al:al.includes(da.toLowerCase())||da==='Romaskine'?al:[da.toLowerCase(),...al],da,cue:[d,e],free:1,cardio:1,mask,min,km,...(hard?{hard:1}:{})}));
+['Shadow boxing','shadow-boxing','Skyggeboksning',0,10,0,FRI,['sh'],['tr','ab','ca'],['skyggeboksning','shadowboxing'],'Hold hænderne oppe ved kinden, og drej hoften med i hvert slag. Bliv let på fødderne.','Keep your hands up by your cheeks and turn your hips with each punch. Stay light on your feet.'],
+['Treadmill walk','treadmill-walk','Gang på løbebånd',1,30,1,MASK,['ca'],['gl','ha'],['gang på løbebånd','walking on treadmill','treadmill walking'],'Gå i rask tempo, og lad armene svinge med. Hold ikke fast i håndtagene.','Walk briskly and let your arms swing. Do not hold on to the handles.'],
+['Spinning','spinning','Spinningcykel',1,45,1,MASK,['qu'],['gl','ha','ca'],['spinningcykel','spin bike','spin class','indoor cycling','indoor bike'],'Skru op for modstanden, når du står op i pedalerne. Hold ryggen lang og skuldrene nede.','Turn up the resistance when you stand on the pedals. Keep your back long and your shoulders down.'],
+['Curved treadmill','curved-treadmill','Buet løbebånd uden motor',1,15,1,MASK,['ha','ca'],['gl','qu'],['buet løbebånd','manual treadmill','non-motorized treadmill','assault runner'],'Du trækker selv båndet. Løb længere fremme for at få fart på, og længere tilbage for at bremse.','You move the belt yourself. Run further forward to speed up and further back to slow down.'],
+['Stepper','stepper','Trædemaskine',1,15,0,MASK,['gl','qu'],['ca'],['trædemaskine','mini stepper','stepper machine'],'Tryk pedalerne ned på skift, og hold hele foden på dem. Stå rank uden at hænge i håndtagene.','Press the pedals down in turn with your whole foot on them. Stand tall and do not hang on the handles.'],
+['Vertical climber','vertical-climber','Klatremaskine',1,10,0,MASK,['bk','qu'],['sh','gl','ca'],['klatremaskine','versaclimber','climbing machine','climber machine'],'Ræk op med den ene hånd, mens det ene ben skubber ned. Tag korte tag, og find en fast rytme.','Reach up with one hand as one leg pushes down. Take short strokes and find a steady rhythm.'],
+['Jacobs ladder','jacobs-ladder','Stige, der kører rundt',1,10,0,MASK,['qu','sh'],['gl','bk','ca'],["jacob's ladder",'jacob ladder','ladder climber'],'Spænd bæltet om livet, og kravl op ad stigen i et jævnt tempo. Bliv midt på stigen.','Fasten the belt around your waist and climb the ladder at an even pace. Stay in the middle of it.'],
+['Battle ropes','battle-ropes','Tunge reb',0,10,0,['Tunge reb','Heavy ropes'],['sh'],['fa','bk','ab'],['tunge reb','battle rope','battling ropes','kampreb'],'Bøj let i knæene, og slå rebene op og ned, så bølgerne når helt ud. Arbejd i korte omgange.','Bend your knees slightly and whip the ropes up and down so the waves reach the end. Work in short rounds.',1],
+['Sled push','sled-push','Skub slæde',0,10,0,['Slæde','Sled'],['qu','gl'],['ca','ha'],['slæde','skub slæde','skubbe slæde','prowler','sled'],'Læn dig ind over slæden med ryggen lige, og skub med korte, kraftige skridt.','Lean into the sled with a straight back and drive it with short, powerful steps.',1],
+['Skater jumps','skater-jumps','Hop fra side til side',0,5,0,FRI,['gl','qu'],['ab2','ca'],['skaterhop','skaters','skater hops','speed skaters'],'Hop ud til siden, og land blødt på ét ben. Det andet ben svinger bagom.','Jump out to the side and land softly on one leg. Let the other leg swing behind it.',1],
+['Butt kicks','butt-kicks','Løb på stedet med hælspark',0,5,0,FRI,['ha'],['ca','qu'],['hælspark','løb med hælspark','bum kicks'],'Løb på stedet, og spark hælene op mod ballerne. Bliv på forfoden.','Run in place and kick your heels up towards your glutes. Stay on the front of your feet.',1],
+['Bear crawl','bear-crawl','Bjørnegang',0,5,0,FRI,['sh','qu'],['ab','tr'],['bjørnegang','bjørnekravl','bear walk'],'Kravl på hænder og fødder med knæene lige over gulvet. Flyt modsat hånd og fod på samme tid.','Crawl on your hands and feet with your knees just off the floor. Move opposite hand and foot together.',1],
+['Heavy bag','heavy-bag','Boksning på sæk',0,15,0,['Boksesæk','Punching bag'],['sh'],['tr','ab','bk'],['boksning på sæk','boksesæk','boksning','boksetræning','boxing','punching bag','bag work'],'Ram med de to forreste knoer og et lige håndled. Få hænderne hurtigt tilbage til kinden.','Hit with your first two knuckles and a straight wrist. Bring your hands back to your cheeks quickly.',1],
+['Kickboxing','kickboxing','Kickboksning',0,30,0,FRI,['sh','qu'],['gl','ab','tr'],['kickboksning','kickbox','thaiboksning','muay thai','kampsport','martial arts'],'Drej på standfoden, når du sparker, og hold hænderne oppe hele tiden.','Turn on your standing foot when you kick and keep your hands up all the time.',2],
+['Dancing','dancing','Dans',0,30,0,FRI,['ca','qu'],['gl','ab'],['dans','dance','zumba','dance class','aerobic'],'Brug hele kroppen, og hold dig i gang mellem sangene.','Use your whole body and keep moving between songs.',2],
+['Step aerobics','step-aerobics','Stepaerobic',0,30,0,['Stepbænk','Step platform'],['qu','gl'],['ca','ha'],['stepaerobic','step aerobic','stepbænk','step class','step up aerobics'],'Sæt hele foden op på bænken, og træd let ned igen. Skift det ben, der går først.','Place your whole foot on the platform and step down lightly. Switch the leg that goes first.'],
+['Water aerobics','water-aerobics','Vandgymnastik',0,30,0,['Svømmehal','Pool'],['sh','qu'],['ch','bk','gl'],['vandgymnastik','aqua aerobics','aqua fitness','vandtræning','aquagym'],'Stå i vand til brystet, og skub hårdt mod vandet i begge retninger.','Stand in chest-deep water and push hard against the water in both directions.'],
+['Trail running','trail-running','Trailløb',0,40,1,['Løbesko til terræn','Trail shoes'],['qu','ca'],['gl','ha'],['trailløb','trail run','trail','skovløb','terrænløb'],'Tag korte skridt, og kig et par meter frem. Gå gerne op ad de stejle bakker.','Take short steps and look a few metres ahead. Feel free to walk up steep hills.'],
+['Mountain biking','mountain-biking','Mountainbike',0,60,1,['Mountainbike','Mountain bike'],['qu','gl'],['ha','ca','fa'],['mountainbike','mtb','mountain bike'],'Rejs dig let fra sadlen, når det bumler, og hold arme og ben bløde.','Rise slightly from the saddle on bumpy ground and keep your arms and legs loose.'],
+['Outdoor rowing','outdoor-rowing','Roning på vand',0,45,1,['Robåd','Rowing boat'],['bk','qu'],['bi','ha','gl'],['roning på vand','robåd','rowing on water','sculling','rowing boat'],'Skub med benene først, og slut med armene. Lad bladet gå roligt i vandet.','Push with your legs first and finish with your arms. Let the blade enter the water calmly.'],
+['Stand up paddling','stand-up-paddling','SUP, stående på bræt',0,45,1,['Bræt og pagaj','Board and paddle'],['ab','bk'],['sh','ob'],['sup','stand up paddle','paddleboard','paddleboarding'],'Bøj let i knæene, og stik pagajen helt ned foran dig. Træk med maven og ryggen.','Bend your knees slightly and sink the paddle fully in front of you. Pull with your core and back.'],
+['Ice skating','ice-skating','Skøjteløb',0,30,1,['Skøjter','Ice skates'],['qu','gl'],['ab2','ca'],['skøjteløb','skøjter','ishockey','ice hockey'],'Hold knæene bøjede, og skub skråt ud til siden. Glid lidt på hvert ben.','Keep your knees bent and push diagonally out to the side. Glide a little on each leg.'],
+['Climbing','climbing','Klatring',0,60,0,['Klatrevæg','Climbing wall'],['bk','fa'],['bi','qu'],['klatring','bouldering','boulder','klatrevæg','rock climbing'],'Skub med benene, og hold armene strakte, når du kan. Så holder grebet længere.','Push with your legs and keep your arms straight when you can. Your grip will last longer.',2],
+['Alpine skiing','alpine-skiing','Skiløb på pist',0,60,1,['Ski og stave','Skis and poles'],['qu','gl'],['ad','ca'],['skiløb','alpint','ski på pist','downhill skiing','skiing','snowboard'],'Pres skinnebenene frem mod støvlerne, og hold vægten på den yderste ski i svinget.','Press your shins into your boots and keep your weight on the outer ski in the turn.',2],
+['Football','football','Fodbold',0,60,0,['Bold','Ball'],['qu','ha'],['ca','ad'],['fodbold','soccer','indendørs fodbold','futsal'],'Varm op med let løb og et par retningsskift, før du sprinter.','Warm up with easy running and a few changes of direction before you sprint.',2],
+['Handball','handball','Håndbold',0,60,0,['Bold','Ball'],['sh','qu'],['ca','ab','tr'],['håndbold','beach handball'],'Varm skulderen op med lette kast, før du skyder hårdt.','Warm up your shoulder with easy throws before you shoot hard.',2],
+['Basketball','basketball','Basketball',0,45,0,['Bold','Ball'],['qu','ca'],['sh','gl'],['basket','streetbasket'],'Land på begge ben med bøjede knæ, når du hopper.','Land on both feet with bent knees when you jump.',2],
+['Badminton','badminton','Badminton',0,45,0,['Ketsjer','Racket'],['sh','qu'],['ca','fa'],['fjerbold'],'Gå tilbage til midten efter hvert slag, og ram bolden så højt som muligt.','Return to the middle after each shot and hit the shuttle as high as you can.',2],
+['Tennis','tennis','Tennis',0,60,0,['Ketsjer','Racket'],['sh','qu'],['fa','ca','ob'],['tennis single','tennis double'],'Drej skuldrene tidligt, og ram bolden foran kroppen.','Turn your shoulders early and hit the ball in front of your body.',2],
+['Padel','padel','Padel',0,60,0,['Bat','Racket'],['sh','qu'],['fa','ca','ob'],['padeltennis','padel tennis','paddle tennis'],'Bøj i knæene, hold battet foran dig, og brug korte sving.','Bend your knees, keep the racket in front of you and use short swings.',2],
+['Squash','squash','Squash',0,45,0,['Ketsjer','Racket'],['qu','sh'],['gl','fa','ca'],['racketball'],'Gå tilbage til midten efter hvert slag, og tag et langt skridt frem til de lave bolde.','Return to the middle after each shot and take a long step to reach low balls.',2]
+].map(([n,img,da,mask,min,km,eqn,m1,m2,al,d,e,hard])=>({n,img,p:'cardio',eq:mask?'machine':'bw',eqn,m1,m2,lv:1,al:al.includes(da.toLowerCase())||da==='Romaskine'?al:[da.toLowerCase(),...al],da,cue:[d,e],free:1,cardio:1,mask,min,km,...(hard?{hard}:{})}));
+/* Grupperne i den rækkefølge, de vises. Alt uden gruppe her er en maskine */
+const CGRP=[['mask','Maskiner','Machines',[]],
+ ['krop','Udstyr og egen krop','Equipment and bodyweight',['Jump rope','Jumping jacks','High knees','Butt kicks','Burpees','Skater jumps','Bear crawl','Battle ropes','Sled push']],
+ ['ude','Udendørs','Outdoors',['Running','Sprint intervals','Trail running','Walking','Hiking','Stair running','Cycling','Mountain biking','Inline skating','Climbing']],
+ ['vand','Vand, is og sne','Water, ice and snow',['Swimming','Outdoor rowing','Kayaking','Stand up paddling','Ice skating','Cross-country skiing','Alpine skiing']],
+ ['hold','Hold og kampsport','Classes and martial arts',['Dancing','Step aerobics','Water aerobics','Heavy bag','Shadow boxing','Kickboxing']],
+ ['spil','Boldspil','Ball games',['Football','Handball','Basketball','Badminton','Tennis','Padel','Squash']]];
+CGRP.forEach(([k,,,N])=>N.forEach(n=>{ CARDIO.find(x=>x.n===n).grp=k; })); CARDIO.forEach(x=>{ x.grp=x.grp||'mask'; });
+CARDIO.sort((a,b)=>{ const g=x=>CGRP.findIndex(c=>c[0]===x.grp), i=x=>CGRP[g(x)][3].indexOf(x.n); return g(a)-g(b)||i(a)-i(b); });
 LIB.push(...CARDIO);
 
 const libIndex = new Map(); LIB.forEach(x=>[x.n,...x.al].forEach(k=>libIndex.set(k.toLowerCase(),x)));
@@ -2176,15 +2216,16 @@ function ownName(x){
 let libFilter={q:'',g:'',eq:''}, sheetMode=null;
 const WORDS={ row:'roning', lunge:'udfald', thrust:'hofteløft', squat:'knæbøj', calf:'tåhævning', vpull:'nedtræk', shrug:'skuldertræk', kneeext:'benstræk', kneeflex:'lårcurl', lraise:'sideløft' };
 function libMatches(){
-  const q=libFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g=GROUPS.find(g=>g[0]===libFilter.g), name=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[name(x),...x.m1.flatMap(m=>MUS[m]),...EQ[x.eq],...(x.eqn||[]),...(x.til?['genoptræning rehab',...x.til]:[]),...(x.cardio?['cardio kondition konditionstræning',x.da]:[]),WORDS[x.p]||''].join(' ').toLowerCase(), first=x=>q.every(w=>name(x).includes(w))?0:1;
-  return LIB.filter(x=>q.every(w=>all(x).includes(w)) && (libFilter.g==='cardio' ? x.cardio : libFilter.g==='til' ? x.til : g && x.cardio ? false : !g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq)).sort((a,b)=>first(a)-first(b));
+  const q=libFilter.q.trim().toLowerCase().split(/\s+/).filter(Boolean), g=GROUPS.find(g=>g[0]===libFilter.g), name=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[name(x),...x.m1.flatMap(m=>MUS[m]),...EQ[x.eq],...(x.eqn||[]),...(x.til?['genoptræning rehab',...x.til]:[]),...(x.cardio?cardioWords(x):[]),WORDS[x.p]||''].join(' ').toLowerCase(), first=x=>q.every(w=>name(x).includes(w))?0:1;
+  return LIB.filter(x=>q.every(w=>all(x).includes(w)) && (libFilter.g==='cardio' ? x.cardio && (!libFilter.cg || x.grp===libFilter.cg) : libFilter.g==='til' ? x.til : g && x.cardio ? false : !g || x.m1.some(m=>g[1].includes(m))) && (!libFilter.eq || x.eq===libFilter.eq)).sort((a,b)=>first(a)-first(b));
 }
-function libGrid(action){ const m=libMatches(); if (action==='mk-pick'&&!mk.blank){ const p=findLib(mk.s[mk.at].x).p; m.sort((a,b)=>(b.p===p)-(a.p===p)); } return m.length ? m.map(x=>cardHtml(x,action)).join('') : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
+function libGrid(action){ const m=libMatches(); if (action==='mk-pick'&&!mk.blank){ const p=findLib(mk.s[mk.at].x).p; m.sort((a,b)=>(b.p===p)-(a.p===p)); } return m.length ? (libFilter.g==='cardio'&&!libFilter.q.trim() ? cardioGroups(m,action) : m.map(x=>cardHtml(x,action)).join('')) : `<p class="muted">${L('Ingen øvelser passer. Prøv et andet ord eller fjern et filter.','No matches. Try another word or remove a filter.')}</p>`; }
 function libControls(){
   const b=(k,v,l)=>`<button type="button" data-action="lib-filter" data-k="${k}" data-v="${v}" aria-pressed="${libFilter[k]===v}">${l}</button>`;
   return `<input class="field" id="lib-q" type="search" autocomplete="off" placeholder="${L('Søg efter øvelse, muskel eller udstyr','Search exercise, muscle or equipment')}" aria-label="${L('Søg','Search')}" value="${escAttr(libFilter.q)}">
     <div class="opts row">${b('g','',L('Alle muskler','All muscles'))}${b('g','cardio','Cardio')}${GROUPS.map(g=>b('g',g[0],L(g[2],g[3]))).join('')}${b('g','til',L('Genoptræning','Rehab'))}</div>
-    <div class="opts row" style="margin-top:0">${b('eq','',L('Alt udstyr','All equipment'))}${Object.keys(EQ).map(e=>b('eq',e,L(...EQ[e]))).join('')}</div>`;
+    <div class="opts row" id="lib-cg" style="margin-top:0" ${libFilter.g==='cardio'?'':'hidden'}>${groupBtns('lib-filter',libFilter.cg)}</div>
+    <div class="opts row" id="lib-eq" style="margin-top:0" ${libFilter.g==='cardio'?'hidden':''}>${b('eq','',L('Alt udstyr','All equipment'))}${Object.keys(EQ).map(e=>b('eq',e,L(...EQ[e]))).join('')}</div>`;
 }
 const CREDIT = () => `<p class="credit">${L('Stregtegninger','Line drawings')}: <a href="https://github.com/everkinetic/data">Everkinetic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, ${L('beskåret, samlet to og to, og nogle er tegnet om','cropped, paired and some redrawn')}. ${L('Muskelkort','Muscle map')}: body-highlighter, © 2020 GV79, MIT.</p>`;
 
@@ -2244,7 +2285,7 @@ const swapDay = () => swapRow==null ? dayNow().exercises : editDraft;
 const swapTaken = y => swapDay().some(e=>findLib(e.name)===y);
 /* Hvor godt y erstatter x. 0 = træner ikke det samme */
 function swapScore(x,y){
-  if (x.cardio||y.cardio) return x.cardio&&y.cardio?3+(x.eq===y.eq?2:0)+(x.hard===y.hard?1:0)+y.m1.filter(m=>x.m1.includes(m)).length*.5:0;
+  if (x.cardio||y.cardio) return x.cardio&&y.cardio?3+(x.grp===y.grp?2:0)+(x.eq===y.eq?1:0)+(x.hard===y.hard?1:0)+y.m1.filter(m=>x.m1.includes(m)).length*.5:0;
   const both=y.m1.filter(m=>x.m1.includes(m)), helps=y.m1.filter(m=>x.m2.includes(m));
   if (!both.length && !helps.length) return 0;
   let s=both.length*3+(y.p===x.p?4:0)+(y.m1[0]===x.m1[0]?2:0)+y.m2.filter(m=>x.m2.includes(m)).length*.5;
@@ -2520,7 +2561,7 @@ function handlePlanClick(e){
   if (a==='close-sheet'){ closeSheet(); return true; }
   if (handleMkClick(e)) return true;
   if (a==='show-ex'){ detailSheet(x); return true; }
-  if (a==='lib-filter'){ libFilter[b.dataset.k]=b.dataset.v; const root=sheet.open?sheet:document; root.querySelectorAll('[data-action="lib-filter"]').forEach(y=>y.setAttribute('aria-pressed',libFilter[y.dataset.k]===y.dataset.v)); paintGrid(); return true; }
+  if (a==='lib-filter'){ libFilter[b.dataset.k]=b.dataset.v; const root=sheet.open?sheet:document; if (b.dataset.k==='g'){ const c=b.dataset.v==='cardio'; libFilter.cg=''; if (c) libFilter.eq=''; [['lib-cg',!c],['lib-eq',c]].forEach(([i,h])=>{ const e=document.getElementById(i); if (e) e.hidden=h; }); } root.querySelectorAll('[data-action="lib-filter"]').forEach(y=>y.setAttribute('aria-pressed',(libFilter[y.dataset.k]||'')===y.dataset.v)); paintGrid(); return true; }
   if (a==='add-to-day'){ const d=STATE.program.find(d=>d.day===b.dataset.day), en=newEntry(x); d.exercises.push(en); noteBig(x,en.name); focus.day=null; touch(); render(); detailSheet(x); toast(L(`${x.n} er lagt ind ${dayDisplayName(d.day).toLowerCase()}.`,`${x.n} added to ${dayDisplayName(d.day)}.`)); return true; }
   if (a==='swap-mode'){ swapMode=b.dataset.v; const y=sheet.scrollTop; swapSheet(); sheet.scrollTop=y; return true; }
   if (a==='swap-undo'){ undoSwap(dayNow()); touch(); render(); return true; }
@@ -3831,7 +3872,7 @@ const cTarget = (n,v) => v>=60?Number(v):cardioOf(n).min*60;                 // 
 const unitOf = n => cardioOf(n)?'c':isTimed(n)?'s':'r';                      // mål følger kun med ved bytte, når enheden er den samme
 /* Målet i programmet: 3 × 8 reps, 3 × 30 sek. eller 30 min */
 const planTxt = e => { const n=e.sets||3; return cardioOf(e.name)?(n>1?`${n} × `:'')+minTxt(goalOf(e)):`${n} × ${isTimed(e.name)?`${goalOf(e)} ${SEK()}`:`${e.target||1} reps`}`; };
-const cPace = x => x.hard?L('Hårdt tempo','Hard pace'):L('Roligt tempo','Easy pace');
+const cPace = x => x.hard===2?L('Dit eget tempo','Your own pace'):x.hard?L('Hårdt tempo','Hard pace'):L('Roligt tempo','Easy pace');
 const cSum = E => { const C=E.filter(e=>cardioOf(e.ex)&&e.u==='s'); return {C,n:new Set(C.map(e=>e.w+'|'+e.day+'|'+(e.date||'')+'|'+e.ex)).size,sec:C.reduce((a,e)=>a+e.r,0),km:round2(C.reduce((a,e)=>a+(e.km||0),0))}; };
 const cSumTxt = E => { const s=cSum(E); return minTxt(s.sec)+(s.km?`, ${kmTxt(s.km)}`:''); };
 const badKm = k => isNaN(k)||k<0||k>KM_MAX?L(`Tjek km. Det skal være mellem 0 og ${KM_MAX}.`,`Check the km. It must be between 0 and ${KM_MAX}.`):'';
@@ -3844,7 +3885,7 @@ function cardioPast(name,day){
 /* Cardio har intet, der skal stige af sig selv: målet er tiden i programmet, og teksten siger, hvordan det skal føles */
 function cardioSuggestion(name,day){
   const x=cardioOf(name), last=cardioPast(name,day).pop()||[];
-  return {weight:null,trend:'new',status:'new',detail:x.hard?L('Giv den gas, og hold pause, når du har brug for det.','Go hard and rest when you need to.'):L('Hold et tempo, hvor du kan tale i korte sætninger.','Keep a pace where you can speak in short sentences.'),last,goal:[]};
+  return {weight:null,trend:'new',status:'new',detail:x.hard===2?L('Skriv tiden for det hele, også pauserne.','Enter the time for all of it, breaks included.'):x.hard?L('Giv den gas, og hold pause, når du har brug for det.','Go hard and rest when you need to.'):L('Hold et tempo, hvor du kan tale i korte sætninger.','Keep a pace where you can speak in short sentences.'),last,goal:[]};
 }
 /* Felterne på Træning. f-reps er minutter og f-kg er km, så tastede tal huskes som ved de andre øvelser */
 function cardioEntry(d,ex,cur,km,min,chips,tools){
@@ -3864,7 +3905,7 @@ function cardioWeek(w){
 function cardioHist(n){
   const E=exerciseLog(n).filter(e=>e.u==='s'), x=cardioOf(n), G=cardioPast(n,null).reverse(), m=new Map(); E.forEach(e=>m.set(e.w,(m.get(e.w)||0)+e.r));
   const P=[...m].sort((a,b)=>a[0]-b[0]).map(([w,r])=>({w,v:Math.round(r/6)/10,s:r,e:{ex:n,w,k:0,r,u:'s'}})), far=Math.max(0,...G.map(S=>S.reduce((a,e)=>a+(e.km||0),0))), long=Math.max(0,...G.map(S=>S.reduce((a,e)=>a+e.r,0)));
-  const pace=S=>{ const k=S.reduce((a,e)=>a+(e.km||0),0), r=S.filter(e=>e.km>0).reduce((a,e)=>a+e.r,0); return !k||!/run|walk|hik|sprint/i.test(n)?'':` · ${fmtSeconds(Math.round(r/k))} ${L('pr. km','per km')}`; };
+  const pace=S=>{ const k=S.reduce((a,e)=>a+(e.km||0),0), r=S.filter(e=>e.km>0).reduce((a,e)=>a+e.r,0); return !k||!/run|walk|hik|sprint|treadmill/i.test(n)?'':` · ${fmtSeconds(Math.round(r/k))} ${L('pr. km','per km')}`; };
   const row=S=>`<li><span>${S[0].date?shortDate(S[0].date):''}<br><span class="muted">${t('weekHeading',S[0].w)}${pace(S)}</span></span><b>${setsShort(S)}</b></li>`;
   sheetMode='hist';
   openSheet(escHtml(n), `${E.length?`<div class="nums" style="margin-top:0"><div><b>${fmtLoad(Math.round(long/6)/10)}</b><span>${L('minutter, længste tid','minutes, longest time')}</span></div>${far?`<div><b>${fmtLoad(round2(far))}</b><span>${L('km, længste tur','km, longest distance')}</span></div>`:''}<div><b>${G.length}</b><span>${G.length===1?L('gang','time'):L('gange','times')}</span></div></div>
@@ -3878,12 +3919,26 @@ function cardioHist(n){
    cd = {to:'plan'|'log', x: øvelsen, days: valgte dage, min, km, date} */
 let cd=null;
 const cLast = x => exerciseLog(ownName(x)).filter(e=>e.u==='s').pop();
-function cardioOpen(to,name){ cd={to,x:null,days:[],min:'',km:'',date:todayISO()}; if (name) cardioTake(name); else cardioPick(); }
+function cardioOpen(to,name){ cd={to,x:null,q:'',g:'',days:[],min:'',km:'',date:todayISO()}; if (name) cardioTake(name); else cardioPick(); }
 function cardioTake(name){ const x=cardioOf(name), l=cLast(x); cd.x=x; cd.days=[]; cd.km=''; cd.min=fmtLoad(cd.to==='log'&&l?Math.round(l.r/60)||1:x.min); cardioSheet(); }
+/* Cardio i grupper med overskrift. Uden søgning vises grupperne, med søgning vises alt, der passer, i én liste */
+const cardioWords = x => ['cardio kondition konditionstræning',x.da,...CGRP.find(c=>c[0]===x.grp).slice(1,3)];
+const groupBtns = (action,cur) => [['',L('Alle','All')],...CGRP.map(c=>[c[0],L(c[1],c[2])])].map(([v,l])=>`<button type="button" data-action="${action}" data-k="cg" data-v="${v}" aria-pressed="${(cur||'')===v}">${l}</button>`).join('');
+const cardioGroups = (M,action,g) => CGRP.filter(c=>!g||c[0]===g).map(c=>[c,M.filter(x=>x.grp===c[0])]).filter(([,A])=>A.length).map(([c,A])=>`<h3>${L(c[1],c[2])}</h3>${A.map(x=>cardHtml(x,action)).join('')}`).join('');
+function cardioFind(q){
+  const Q=q.trim().toLowerCase().split(/\s+/).filter(Boolean), nm=x=>[x.n,...x.al].join(' ').toLowerCase(), all=x=>[nm(x),...cardioWords(x),...x.eqn,...x.m1.flatMap(m=>MUS[m])].join(' ').toLowerCase(), hit=(f,x)=>Q.every(w=>f(x).includes(w));
+  const rank=x=>{ const N=[x.n,...x.al].map(k=>k.toLowerCase()), s=Q.join(' '); return N.includes(s)?0:N.some(k=>k.startsWith(s))?1:hit(nm,x)?2:3; };   // navnet præcist, begyndelsen af det, et sted i det, og til sidst muskler og udstyr
+  return CARDIO.filter(x=>hit(all,x)).sort((a,b)=>rank(a)-rank(b));
+}
+function cardioGrid(){
+  if (cd.q.trim()){ const M=cardioFind(cd.q); return M.length?M.map(x=>cardHtml(x,'cd-take')).join(''):`<p class="muted">${L('Ingen cardio passer. Prøv et andet ord.','No cardio matches. Try another word.')}</p>`; }
+  const own=cd.to==='log'&&!cd.g?[...new Set(STATE.log.filter(e=>e.u==='s').map(e=>cardioOf(e.ex)).filter(Boolean).reverse())].slice(0,4):[];
+  return (own.length?`<h3>${L('Dem, du plejer','Your usual')}</h3>${own.map(x=>cardHtml(x,'cd-take')).join('')}`:'')+cardioGroups(CARDIO,'cd-take',cd.g);
+}
+function cardioPaint(){ document.getElementById('cd-grid').innerHTML=cardioGrid(); sheet.querySelectorAll('[data-action="cd-group"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cd.g)); }
 function cardioPick(){
-  sheetMode='cd'; const f=STATE.settings.planner, own=[...new Set(STATE.log.filter(e=>e.u==='s').map(e=>cardioOf(e.ex)).filter(Boolean))].slice(-4), card=x=>cardHtml(x,'cd-take'), part=(ti,A)=>A.length?`<h3>${ti}</h3><div class="lib">${A.map(card).join('')}</div>`:'';
-  const M=part(L('På maskine','On a machine'),CARDIO.filter(x=>x.mask)), U=part(L('Uden maskine','Without a machine'),CARDIO.filter(x=>!x.mask));
-  openSheet(cd.to==='log'?L('Hvad har du lavet?','What did you do?'):L('Vælg cardio','Choose cardio'),`<div class="cdpick">${cd.to==='log'?part(L('Dem, du plejer','Your usual'),own):''}${f&&f.eq!=='gym'?U+M:M+U}</div>`);
+  sheetMode='cd';
+  openSheet(cd.to==='log'?L('Hvad har du lavet?','What did you do?'):L('Vælg cardio','Choose cardio'),`<div class="cdpick"><input class="field" id="cd-q" type="search" autocomplete="off" placeholder="${L('Søg efter cardio','Search cardio')}" aria-label="${L('Søg','Search')}" value="${escAttr(cd.q)}"><div class="opts">${groupBtns('cd-group',cd.g)}</div><div class="lib" id="cd-grid">${cardioGrid()}</div></div>`);
 }
 function cardioSheet(){
   const x=cd.x, y=sheet.scrollTop, P=weekSorted(STATE.program), free=ALL_WEEKDAYS.filter(d=>!STATE.program.some(p=>p.day===d)), again=sheetMode==='cdset'; sheetMode='cdset';
@@ -3926,6 +3981,7 @@ function handleCardio(e){
   else if (a==='cd-log') cardioOpen('log',b.dataset.name);
   else if (!cd) return true;
   else if (a==='cd-take') cardioTake(b.dataset.name);
+  else if (a==='cd-group'){ cd.g=v; cd.q=''; document.getElementById('cd-q').value=''; cardioPaint(); }
   else if (a==='cd-back'){ cd.x=null; cardioPick(); }
   else if (a==='cd-min'){ cd.min=v; cardioSheet(); }
   else if (a==='cd-day'){ cd.days=cd.days.includes(v)?cd.days.filter(d=>d!==v):ALL_WEEKDAYS.filter(d=>d===v||cd.days.includes(d)); cardioSheet(); }
@@ -3934,7 +3990,7 @@ function handleCardio(e){
   return true;
 }
 sheet.addEventListener('click',handleCardio);
-sheet.addEventListener('input',e=>{ if (!cd) return; const k={'cd-min':'min','cd-km':'km','cd-date':'date'}[e.target.id]; if (!k) return; cd[k]=e.target.value; if (k==='min') sheet.querySelectorAll('[data-action="cd-min"]').forEach(b=>b.setAttribute('aria-pressed',num(cd.min)===Number(b.dataset.v))); });
+sheet.addEventListener('input',e=>{ if (!cd) return; if (e.target.id==='cd-q'){ cd.q=e.target.value; cd.g=''; cardioPaint(); return; } const k={'cd-min':'min','cd-km':'km','cd-date':'date'}[e.target.id]; if (!k) return; cd[k]=e.target.value; if (k==='min') sheet.querySelectorAll('[data-action="cd-min"]').forEach(b=>b.setAttribute('aria-pressed',num(cd.min)===Number(b.dataset.v))); });
 const cardioToday = () => `<button type="button" class="btn-ghost addtoday" data-action="cd-log">${L('+ Log cardio for sig selv','+ Log cardio on its own')}</button>`;
 /* Km og minutter i rettelser fra Kalender: k-feltet er km, og r-feltet er minutter */
 const fixK = e => cardioOf(e.ex)?(e.km>0?fmtLoad(e.km):''):fmtLoad(e.k), fixR = e => cardioOf(e.ex)&&e.u==='s'?fmtLoad(cMin(e.r)):fmtLoad(e.r);
@@ -4384,7 +4440,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='42';
+const APPV='43';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -4619,7 +4675,7 @@ function renderSettingsPanel(){
     <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
 
     ${Profiles.del()}
-    <p class="credit">${L('Indhold: version','Content: version')} 42</p>
+    <p class="credit">${L('Indhold: version','Content: version')} 43</p>
     ${Profiles.update()}
   </section>`;
 }
