@@ -115,10 +115,11 @@
     C.now();
   }
   const statusText=plain=>{ const x=C.status(), at=x.last?new Date(x.last).toLocaleString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
-    if (x.s==='signin'&&plain) return T('Log ind igen for at synkronisere','Log in again to sync'); if (x.s==='offline'&&plain) return T('Ingen forbindelse','No connection'); if (x.s==='error'&&plain) return T('Ikke synkroniseret','Not synced');
+    if (x.s==='signin'&&plain) return T('Du skal logge ind igen','You need to log in again'); if (x.s==='offline'&&plain) return T('Ingen forbindelse','No connection'); if (x.s==='error'&&plain) return T('Ikke synkroniseret','Not synced');
     if (x.s==='signin') return `${T('Du skal logge ind igen, før loggen kan synkroniseres.','Log in again to sync your log.')} <button type="button" class="link-btn" data-app="again">${T('Log ind','Log in')}</button>`;
     if (x.s==='sync') return T('Synkroniserer…','Syncing…'); if (x.s==='offline') return T('Ingen forbindelse. Loggen er gemt på telefonen og sendes senere.','No connection. Your log is saved on this phone and will be sent later.');
     if (x.s==='error') return T('Synkroniseringen lykkedes ikke. Loggen er gemt på telefonen, og appen prøver igen.','Sync failed. Your log is saved on this phone and the app will try again.');
+    if (plain&&at){ const d=new Date(x.last), same=d.toDateString()===new Date().toDateString(), f=o=>d.toLocaleString(en()?'en-GB':'da-DK',o); return same?T('Synkroniseret kl. ','Synced at ')+f({hour:'2-digit',minute:'2-digit'}):T('Synkroniseret ','Synced ')+f({day:'numeric',month:'short'}); }
     return at?T('Sidst synkroniseret ','Last synced ')+at:T('Venter på at synkronisere.','Waiting to sync.'); };
   let opened=Date.now(); document.addEventListener('visibilitychange',()=>{ if (!document.hidden) opened=Date.now(); });
   let begin=null, upNext=false;   // upNext: der blev trykket Upload under testdata
