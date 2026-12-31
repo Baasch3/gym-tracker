@@ -99,7 +99,7 @@
   function add(p){ if (!writeP([...readP(),p])) throw new Error('save'); sel=p; enter(); }
   /* Skyen: hvad den må se, og hvad der sker, når der kommer noget nyt fra en anden telefon. */
   const typing=()=>{ const a=document.activeElement; return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#app')&&!/^f-(kg|reps)$/.test(a.id)&&a.type!=='checkbox'); };
-  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||sheetMode==='fix'||typing()), changed:()=>{ const e=$('#cloud-status'); if (e) e.innerHTML=statusText(); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); else autoWeek(); if (window.appFile) appFile(); },
+  const hooks={ state:()=>STATE, busy:()=>!!(editDraft||noteDraft||importPending||sheetMode==='fix'||typing()), changed:()=>{ const e=$('#cloud-status'), r=$('.cloud-row'); if (e) e.innerHTML=statusText(); if (r) r.textContent=statusText(true); if (me&&me.fresh&&C.status().joined){ delete me.fresh; upd(me); } if (setupShown==='wait') render(); else autoWeek(); if (window.appFile) appFile(); },
     applied(){
       ensureDefaults(STATE); const top=STATE.log.reduce((m,e)=>Math.max(m,e.w),0); if (top>STATE.currentWeek) STATE.currentWeek=top; const n=STATE.settings.profileName; if (n&&n!==me.name){ me.name=n; delete me.auto; upd(me); }
       persistAsync(); if (hooks.busy()) return; if (setupShown&&!setupMode()) currentTab=defaultTabForToday();   // programmet kom fra kontoen
@@ -113,7 +113,8 @@
     if (!N.load(me.id+'-cloud')){ if (!me.auto&&!STATE.settings.profileName) STATE.settings.profileName=me.name; if (good) N.save(me.id+'-foerkonto',raw); C.saved(JSON.stringify(STATE)); }
     C.now();
   }
-  const statusText=()=>{ const x=C.status(), at=x.last?new Date(x.last).toLocaleString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const statusText=plain=>{ const x=C.status(), at=x.last?new Date(x.last).toLocaleString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+    if (x.s==='signin'&&plain) return T('Log ind igen for at synkronisere','Log in again to sync'); if (x.s==='offline'&&plain) return T('Ingen forbindelse','No connection'); if (x.s==='error'&&plain) return T('Ikke synkroniseret','Not synced');
     if (x.s==='signin') return `${T('Du skal logge ind igen, før loggen kan synkroniseres.','Log in again to sync your log.')} <button type="button" class="link-btn" data-app="again">${T('Log ind','Log in')}</button>`;
     if (x.s==='sync') return T('Synkroniserer…','Syncing…'); if (x.s==='offline') return T('Ingen forbindelse. Loggen er gemt på telefonen og sendes senere.','No connection. Your log is saved on this phone and will be sent later.');
     if (x.s==='error') return T('Synkroniseringen lykkedes ikke. Loggen er gemt på telefonen, og appen prøver igen.','Sync failed. Your log is saved on this phone and the app will try again.');
@@ -143,6 +144,14 @@
     enter(); toast(T('Din log er tilbage.','Your log is back.'));
   }
   function enter(){ if (sel.recNew&&!sel.uid&&freshRec(sel)) return go('rec'); me=sel; if (me.lock){ me.lock=false; upd(me); } N.setSession(me.id); N.save('last',me.id); if (newest()) return; if (!demo&&broken()) return; if (box){ box.remove(); box=null; } opened=Date.now(); begin(); if (blank===me.id){ blank=''; touch(); } if (!demo) link(); if (window.appFile) appFile(); if (refetch){ refetch=false; openSheet(T('Loggen på telefonen kunne ikke læses','The log on this phone could not be read'),`<p>${T('Den bliver hentet fra din konto i stedet. Det, du har logget siden sidste synkronisering, kan mangle.','It is fetched from your account instead. Anything you logged since the last sync may be missing.')}</p><button type="button" class="btn-primary" data-action="close-sheet">OK</button>`); } if (upNext&&!demo){ upNext=false; currentTab='Indstillinger'; render(); N.openBackup(); } }
+  /* Ruderne bag linjerne på Mere (version 56) */
+  function accountSheet(){
+    const row=(k,l)=>`<button type="button" data-app="${k}"><b>${l}</b></button>`, out=row('logout',T('Log ud eller skift profil','Log out or switch profile')); sheetMode='mere';
+    if (me.uid&&C) openSheet(esc(me.name),`<p class="macc">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="optlist">${row('sync',T('Synkronisér nu','Sync now'))}${row('code',T('Skift adgangskode','Change password'))}${out}</div>`);
+    else openSheet(esc(me.name),`${C?`<p>${T('Vil du bruge samme log på flere telefoner? Flyt profilen over på en konto. Hele din log følger med.','Want the same log on several phones? Move this profile to an account. Your whole log comes along.')}</p><div class="opts mopt"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`:''}<div class="optlist">${row('code',T('Skift kode','Change code'))}${row('rec',T('Ny gendannelseskode','New recovery code'))}${out}</div>`);
+  }
+  function copiesSheet(){ sheetMode='mere'; openSheet(T('Automatiske kopier','Automatic copies'),`<p>${T('Appen gemmer en kopi på telefonen for hver dag, du har brugt den. Vælg en dag for at hente den. Du bliver spurgt, før noget bliver skiftet ud.','The app saves a copy on this phone for each day you used it. Choose a day to bring it back. You are asked before anything is replaced.')}</p><div class="optlist">${Profiles.copies().map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}"><b>${esc(dayTxt(b))}</b></button>`).join('')}</div>`); }
+  function demoSheet(){ sheetMode='mere'; openSheet(T('Testdata','Test data'),`<p>${T('Se appen med fem ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with five weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><button type="button" class="btn-primary" data-app="demo-on">${T('Vis testdata','Show test data')}</button>`); }
   window.Profiles={
     inside:()=>!!me&&!box,
     start(cb){
@@ -158,13 +167,13 @@
     fetching:()=>!!(C&&me&&me.uid&&!me.fresh&&!C.status().joined),
     fetchState:()=>C.status().s,
     banner(){ return !demo?'':`<div class="demo-bar" role="status"><span>${T('Testdata. Din egen log er ikke rørt.','Test data. Your own log is untouched.')}</span><button type="button" data-app="demo-off">${T('Afslut','Exit')}</button></div>`; },
-    demoBtn(){ return demo?'':`<h2 class="settings-subhead">${T('Testdata','Test data')}</h2><p class="lede-small">${T('Se appen med fem ugers eksempler. Din egen log bliver ikke ændret, og testdata forsvinder, når du trykker Afslut eller lukker appen helt.','See the app with five weeks of examples. Your own log is not changed, and the test data disappears when you tap Exit or fully close the app.')}</p><div class="opts"><button type="button" data-app="demo-on">${T('Vis testdata','Show test data')}</button></div>`; },
+    demoBtn(){ return demo?'':mRow('data-app="demo"','demo',T('Vis testdata','Show test data')); },
+    copies:()=>demo?[]:JSON.parse(N.backups(me.id)||'[]'),
     /* Download og upload står øverst i Indstillinger og bliver stående under testdata. Download giver altid den rigtige log. */
     data(){
-      const B=demo?[]:JSON.parse(N.backups(me.id)||'[]'), btn=(k,p,l)=>`<button type="button" data-app="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`;
-      return `<h2>${T('Dine data','Your data')}</h2><p class="lede-small">${demo?T('Download gemmer din rigtige log, ikke testdata. Upload afslutter testdata først.','Download saves your real log, not the test data. Upload exits the test data first.'):T('Download gemmer log, program og mål i én fil, fx i Google Drev. Upload henter dem ind igen.','Download saves your log, program and goals in one file, for example in Google Drive. Upload brings them back.')}</p>
-        <div class="dbtns">${btn('save','M12 4v11M7 10.5l5 5 5-5M5 20h14',T('Download data','Download data'))}${btn('open','M12 16V5M7 9.5l5-5 5 5M5 20h14',T('Upload data','Upload data'))}</div>
-        ${B.length?`<details class="picker copies"><summary><span>${T('Automatiske kopier på telefonen','Automatic copies on this phone')}<small>${T('Én for hver dag, du har brugt appen','One for each day you used the app')}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="opts">${B.map(b=>`<button type="button" data-app="auto" data-v="${esc(b)}">${esc(dayTxt(b))}</button>`).join('')}</div></details>`:''}`;
+      const btn=(k,p,l)=>`<button type="button" data-app="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`;
+      return `<h2 class="mhead">${T('Dine data','Your data')}</h2><p class="lede-small">${demo?T('Download gemmer din rigtige log, ikke testdata. Upload afslutter testdata først.','Download saves your real log, not the test data. Upload exits the test data first.'):T('Gem alt i én fil, eller hent det ind igen.','Save everything in one file, or bring it back.')}</p>
+        <div class="dbtns">${btn('save','M12 4v11M7 10.5l5 5 5-5M5 20h14',T('Download data','Download data'))}${btn('open','M12 16V5M7 9.5l5-5 5 5M5 20h14',T('Upload data','Upload data'))}</div>`;
     },
     /* Før upload: vis, hvad der er i kopien, og hvad der er i appen nu */
     askReset(){
@@ -175,19 +184,17 @@
       const info=s=>{ const L=s.log||[], d=L.map(e=>e.date||'').sort().pop(); return `${L.length} ${T('sæt','sets')}${d?`, ${T('senest','latest')} ${new Date(d+'T12:00').toLocaleDateString(en()?'en-GB':'da-DK',{day:'numeric',month:'short',year:'numeric'})}`:''}`; };
       return `<dl class="cmp"><div><dt>${T('Kopien','The copy')}</dt><dd>${esc(info(p))}</dd></div><div><dt>${T('I appen nu','In the app now')}</dt><dd>${esc(info(STATE))}</dd></div></dl>`;
     },
-    html(){
-      if (demo) return '';
-      return `<h2 class="settings-subhead">${T('Profil','Profile')}: ${esc(me.name)}</h2><div class="opts"><button type="button" data-app="logout">${T('Log ud eller skift profil','Log out or switch profile')}</button><button type="button" data-app="code">${me.uid?T('Skift adgangskode','Change password'):T('Skift kode','Change code')}</button>${me.uid?'':`<button type="button" data-app="rec">${T('Ny gendannelseskode','New recovery code')}</button>`}</div>
-        ${!C?'':me.uid?`<h2 class="settings-subhead">${T('Konto','Account')}</h2><p class="lede-small" style="overflow-wrap:anywhere">${esc(me.email)}<br><span id="cloud-status" role="status">${statusText()}</span></p><div class="opts"><button type="button" data-app="sync">${T('Synkronisér nu','Sync now')}</button></div>`:`<h2 class="settings-subhead">${T('Brug samme log på flere telefoner','Use the same log on several phones')}</h2><p class="lede-small">${T('Flyt profilen over på en konto. Hele din log følger med.','Move this profile to an account. Your whole log comes along.')}</p><div class="opts"><button type="button" data-app="link-new">${T('Opret konto','Create account')}</button><button type="button" data-app="link-old">${T('Jeg har en konto','I have an account')}</button></div>`}`;
-    },
+    /* Linjen med profilen på Mere. Resten ligger i ruden bag den (accountSheet) */
+    row(){ return mRow('data-app="account"','user',esc(me.name),{sub:me.uid&&C?`<span class="cloud-row">${statusText(true)}</span>`:T('Kun på denne telefon','Only on this phone')}); },
     /* Skriv et forslag til den, der laver appen. Kræver en konto, så ingen udefra kan fylde databasen */
-    feedback(){ return demo||!C?'':`<h2 class="settings-subhead">${T('Forslag til appen','Ideas for the app')}</h2><p class="lede-small">${T('Mangler der noget, eller er der noget, der driller? Skriv det her.','Is something missing or not working? Write it here.')}</p><div class="opts"><button type="button" data-app="feedback">${T('Skriv et forslag','Write a suggestion')}</button></div>`; },
+    feedback(){ return demo||!C?'':mRow('data-app="feedback"','idea',T('Skriv et forslag','Write a suggestion')); },
     /* Kun app 1.3 og nyere kan selv lede efter nyt og skifte uden genstart. */
-    update(){ return !N.checkUpdate?'':`<div class="opts"><button type="button" data-app="update">${N.updateReady()?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates')}</button></div>`; },
+    update(){ return !N.checkUpdate?'':mRow('data-app="update"','upd',N.updateReady()?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates')); },
     logout(){ N.setSession(''); N.remove('last'); location.reload(); }
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-app]'); if (!b) return; const a=b.dataset.app;
+    if (a==='account') accountSheet(); if (a==='copies') copiesSheet(); if (a==='demo') demoSheet();
     if (a==='logout') Profiles.logout();
     if (a==='reset-no') sheet.close();
     if (a==='reset-yes'&&!demo){ sheet.close(); resetLog(); }
@@ -195,9 +202,9 @@
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
     if (a==='save'){ savingSheet=false; shSaving=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
     if (a==='open'){ shPick=false; if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
-    if (a==='auto') window.onBackupFile(N.backup(me.id,b.dataset.v));
+    if (a==='auto'){ const raw=N.backup(me.id,b.dataset.v); sheet.close(); window.onBackupFile(raw); }
     if (a==='sync') C.now();
-    if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; b.textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
+    if (a==='update'){ if (N.updateReady()) N.applyUpdate(); else { asked=true; ($('b',b)||b).textContent=T('Søger…','Checking…'); N.checkUpdate(); } }
     if (['link-new','link-old','again','code'].includes(a)&&(a!=='code'||me.uid)){
       const pw=(id,l,ac)=>field(id,l,'password',ac), cur=pw('x-old',T('Din adgangskode','Your password'),'current-password'), em=field('x-m',T('E-mail','Email'),'email','username');
       const two=pw('x-1',T('Ny adgangskode, mindst 8 tegn','New password, at least 8 characters'),'new-password')+pw('x-2',T('Gentag adgangskoden','Repeat the password'),'new-password');
@@ -239,7 +246,7 @@
     if (!x){ $('#fb-t',f).focus(); return er(T('Skriv dit forslag først.','Write your suggestion first.')); }
     net(er,async()=>{
       try { await C.feedback(me,x,APPV); }
-      catch(e){ if (e&&e.code==='signin') return er(T('Du skal logge ind igen under Konto, før du kan sende. Din tekst bliver her så længe.','Log in again under Account before you can send. Your text stays here meanwhile.')); if (navigator.onLine===false) return er(T('Ingen forbindelse. Din tekst bliver her, så prøv igen senere.','No connection. Your text stays here, so try again later.')); throw e; }
+      catch(e){ if (e&&e.code==='signin') return er(T('Du skal logge ind igen under Mere, før du kan sende. Din tekst bliver her så længe.','Log in again under More before you can send. Your text stays here meanwhile.')); if (navigator.onLine===false) return er(T('Ingen forbindelse. Din tekst bliver her, så prøv igen senere.','No connection. Your text stays here, so try again later.')); throw e; }
       fbText=''; if (f.isConnected) sheet.close(); toast(T('Tak! Dit forslag er sendt.','Thanks! Your suggestion is sent.'));
     });
   });
@@ -250,7 +257,7 @@
   };
   let asked=false;
   window.updateState=s=>{
-    const b=$('[data-app="update"]'), mine=asked; asked=false; if (b) b.textContent=s==='ready'?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates');
+    const b=$('[data-app="update"] b'), mine=asked; asked=false; if (b) b.textContent=s==='ready'?T('Brug den nye version nu','Use the new version now'):T('Søg efter opdatering','Check for updates');
     if (s==='ready'&&!working&&untouched()){ N.applyUpdate(); return; }
     if (!me) return; if (s==='ready') toast(mine?T('Der er en ny version.','There is a new version.'):T('Ny version klar. Skift til den under Mere.','New version ready. Switch to it under More.'));
     else if (mine) toast(s==='none'?T('Du har den nyeste version.','You have the latest version.'):T('Kunne ikke søge. Tjek din forbindelse, og prøv igen.','Could not check. Check your connection and try again.'));

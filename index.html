@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-PStuBZiaHipC1KAZpoJ1CbQRXqLZl5H52KVF1bTIZIA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-KbtZ8yItUj/LdgK/WGF1sEHdKjpoGGKX44Vc8o0SeNc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1165,6 +1165,15 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 /* Version 55: listen med kopier kan ses at kunne foldes ud, og skærmen, når loggen ikke kan læses */
 .copies summary{list-style:none;justify-content:space-between;gap:12px;color:var(--ink);padding:0 2px}.copies{margin:14px 0 18px}.copies[open] .opts{margin-top:10px}.copies summary::-webkit-details-marker{display:none}.copies summary svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}.copies[open] summary svg{transform:rotate(180deg)}.copies summary small{display:block;font-weight:450;font-size:1rem;color:var(--ink-soft)}
 .gate h2{font-size:1.6rem;line-height:1.15;margin:0 0 10px}.gate .olds{display:grid;gap:8px;margin:0 0 14px}.gate .olds button{min-height:52px;border:0;border-radius:12px;padding:8px 14px;text-align:left;font:inherit;font-weight:650;color:#fff;background:rgba(255,255,255,.12)}.gate .olds small{display:block;font-weight:450;opacity:.88}
+/* Version 56: Mere som rolige lister */
+.settings-panel h2.mhead{font-size:1rem!important;font-stretch:100%;font-weight:650!important;letter-spacing:0;color:var(--ink-soft);margin:26px 0 8px}.settings-panel h1+h2.mhead{margin-top:0}
+.mlist{border-radius:16px;background:var(--fill);overflow:hidden}.dbtns+.mlist,.import-confirm+.mlist,.mlist+.mlist{margin-top:14px}.settings-panel .import-confirm{margin:14px 0 0}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 12px 8px 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;position:relative}
+.mrow+.mrow::before{content:"";position:absolute;top:0;left:50px;right:0;height:1px;background:var(--border)}
+.mrow .mt{flex:1 1 auto;min-width:min-content;overflow-wrap:break-word}.mrow[data-app=account] .mt{min-width:0;overflow-wrap:anywhere}.mrow b{font-weight:600;font-size:1.1rem}.mrow small{display:block;font-size:1rem;color:var(--ink-soft)}.mrow .mv{flex:0 1 auto;min-width:0;overflow-wrap:break-word;text-align:right;color:var(--ink-soft)}
+.mrow .mc{width:18px;height:18px;margin-left:-6px;color:var(--ink-soft)}.mrow .mwarn,.mdel{color:var(--bad)}.mdel .mc{display:none}.mrow:focus-visible{outline-offset:-3px;border-radius:16px}.mrow:not(:disabled):active{transform:none;background:var(--border)}
+.settings-panel .credit{text-align:center;margin:20px 0 0}
+.sheet .mopt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}.sheet .mopt.three{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet .mopt.one{grid-template-columns:1fr}.macc{overflow-wrap:anywhere}.sheet .optlist button[data-app]{min-height:56px}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -3494,7 +3503,7 @@ function askAlarm(){
 }
 const noAlarm=()=>toast(L('Du får ingen alarm på låst telefon. Du kan slå den til under Mere.','You get no alarm on a locked phone. You can turn it on under More.'));
 sheet.addEventListener('click',e=>{ const b=e.target.closest('[data-action^=notify-]'); if (!b) return; sheet.close(); if (b.dataset.action==='notify-on') Native.notifyAsk(); else noAlarm(); });
-window.appNotify=(ok,asked)=>{ if (!STATE) return; if (currentTab==='Indstillinger'&&!sheet.open&&!!document.querySelector('.alarmoff')===ok) render(); if (asked) ok?toast(L('Alarmen er slået til.','The alarm is on.')):noAlarm(); };
+window.appNotify=(ok,asked)=>{ if (!STATE) return; if (currentTab==='Indstillinger'&&!sheet.open&&!!document.querySelector('.mwarn')===ok) render(); if (asked) ok?toast(L('Alarmen er slået til.','The alarm is on.')):noAlarm(); };
 /* 5: med stor skrift gøres dagenes navne kun så små, at de kan være der */
 function fitDays(){
   fitNums();
@@ -4437,7 +4446,6 @@ function oldUse(){
   const before=JSON.stringify(STATE), R=oldPlan(STATE,oldFound.state), to=oldApply(STATE,oldFound.state,R); oldUndo=before; oldText=''; oldFound=null; ensureDefaults(STATE); applyTheme(); oldShow(to);
   sheetMode='old'; openSheet(L('Din log er hentet','Your log is here'),`<p>${R.sets?L(`${oldN(R.sets,'sæt','sæt')} er lagt ind, og dine vægtforslag bygger videre på dem.`,`${oldN(R.sets,'','','set','sets')} added, and your weight suggestions build on ${R.sets===1?'it':'them'}.`):L('Det er lagt ind.','It has been added.')} ${L('Log fra nu af kun i denne app.','From now on, log only in this app.')}</p><button type="button" class="btn-primary" data-action="old-done">${L('Færdig','Done')}</button><button type="button" class="btn-secondary olds-b" data-action="old-undo">${L('Fortryd','Undo')}</button>`);
 }
-const oldBtn=()=>Profiles.demo()?'':`<button type="button" class="btn-secondary olds-m" data-action="old-open">${L('Hent fra den gamle app','Get from the old app')}</button>`;
 function handleOld(e){
   const b=e.target.closest('[data-action^="old-"]'); if (!b) return false; const a=b.dataset.action;
   if (a==='old-open') oldSheet(); else if (a==='old-check') oldCheck(); else if (a==='old-back') oldSheet(); else if (a==='old-use') oldUse(); else if (a==='old-done') sheet.close();
@@ -4845,7 +4853,7 @@ function handleHistClick(e){
   return false;
 }
 
-sheet.addEventListener('click',e=>handle54(e)||handleShare(e)||handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
+sheet.addEventListener('click',e=>handleMere(e)||handle54(e)||handleShare(e)||handleOld(e)||handleFx(e)||handleAskClick(e)||handle23(e)||handle22(e)||handleFixClick(e)||handleStrengthClick(e)||handleHistClick(e)||handleMoreClick(e)||handlePlanClick(e));
 /* ---------- Datoer og missede dage ---------- */
 const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateOf = s => new Date(s+'T12:00');
@@ -5162,7 +5170,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='55';
+const APPV='56';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5356,20 +5364,25 @@ function renderDayPanelEdit(dayObj){
   </section>`;
 }
 
+/* ---------- Version 56: Mere som rolige lister ----------
+   Siden viser kun navne og det, der er valgt nu. Knapper og forklaringer ligger i en rude bag hver linje.
+   mRow laver en linje: act er hele attributten (data-action eller data-app), val er det valgte, sub er en linje under navnet. */
+const MI={
+  user:'M12 12a4 4 0 100-8 4 4 0 000 8M4.5 20.5a7.5 7.5 0 0115 0', copy:'M9 8h11v12H9zM15 8V4H4v12h5', old:'M3 12a9 9 0 109-9 9 9 0 00-7 3.4M4 3v4h4M12 7.5V12l3 2',
+  sheet:'M4 4h16v16H4zM4 10h16M10 10v10', rest:'M12 21a8 8 0 100-16 8 8 0 000 16M12 9v4l2.5 2M9.5 2.5h5', look:'M12 3a9 9 0 100 18zM12 3a9 9 0 010 18', lang:'M12 21a9 9 0 100-18 9 9 0 000 18M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',
+  idea:'M4 5h16v11H10l-5 4v-4H4z', demo:'M5 20v-7M12 20V4M19 20v-10', upd:'M20 11a8 8 0 00-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0014 4.5l2-2.5M20 20v-5h-5', del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'
+};
+const mRow=(act,icon,name,{val='',sub='',cls=''}={})=>`<button type="button" class="mrow${cls?' '+cls:''}" ${act}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${MI[icon]}"/></svg><span class="mt"><b>${name}</b>${sub?`<small>${sub}</small>`:''}</span>${val?`<span class="mv">${val}</span>`:''}<svg class="i mc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+const mGroup=(title,rows)=>{ const R=rows.filter(Boolean); return R.length?`${title?`<h2 class="mhead">${title}</h2>`:''}<div class="mlist">${R.join('')}</div>`:''; };
+const restVal=()=>restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto';
+const restName=v=>v==='off'?L('Slået fra','Off'):v==='auto'?L('Automatisk','Automatic'):fmtSeconds(v);
+const themeName=v=>v==='light'?t('themeLight'):v==='dark'?t('themeDark'):t('themeSystem');
 function renderSettingsPanel(){
-  const exportBtn = STATE.log.length ? `<button type="button" class="btn-ghost export-btn" data-action="toggle-csv-export">${Native.saveFile?L('Gem loggen som regneark','Save the log as a spreadsheet'):t('exportLogBtn')}</button>` : '';
-  const theme = STATE.settings.theme || 'system';
-  const themeToggle = ['system','light','dark'].map(th => `
-    <button type="button" class="${theme===th ? 'active' : ''}" data-action="set-theme" data-theme-value="${th}">${th==='system'?t('themeSystem'):(th==='light'?t('themeLight'):t('themeDark'))}</button>`).join('');
-  const curLang = lang();
-  const langToggle = ['da','en'].map(l => `
-    <button type="button" class="${curLang===l ? 'active' : ''}" data-action="set-language" data-lang-value="${l}">${l==='da'?t('langDanish'):t('langEnglish')}</button>`).join('');
-
+  const demo=Profiles.demo(), noBell=!demo&&!restOff()&&alarmOff();
   return `
   <section class="settings-panel">
     <h1 class="ptitle">${L('Mere','More')}</h1>
-    ${Profiles.data()}${oldBtn()}
-    ${Profiles.demo()?'':exportBtn}
+    ${Profiles.data()}
     ${importPending ? `
     <div class="import-confirm">
       <p><strong>${t('importConfirmTitle')}</strong> ${t('importConfirmBody')}</p>${Profiles.compare(importPending.parsed)}${importPending.lost?`<p>${L(`${importPending.lost} ${importPending.lost===1?'linje':'linjer'} i filen er ødelagt og kommer ikke med.`,`${importPending.lost} broken ${importPending.lost===1?'line':'lines'} in the file will be left out.`)}</p>`:''}
@@ -5378,27 +5391,38 @@ function renderSettingsPanel(){
         <button type="button" class="btn-primary" data-action="confirm-import">${t('confirmImportBtn')}</button>
       </div>
     </div>` : ''}
-    ${Profiles.html()}
-    ${Profiles.feedback()}
-    ${Profiles.demoBtn()}
-    ${Profiles.demo()?'':`
-    <h2 class="settings-subhead">${t('dataHeading')}</h2>
-    <button type="button" class="btn-danger-ghost" data-action="reset-all">${t('resetBtn')}</button>
-    `}
-
-    <h2 class="settings-subhead">${t('appearanceHeading')}</h2>
-    <div class="seg-toggle">${themeToggle}</div>
-
-    <h2 class="settings-subhead">${t('languageHeading')}</h2>
-    <div class="seg-toggle">${langToggle}</div>
-
-    <h2 class="settings-subhead">${t('restHeading')}</h2>
-    <p class="lede-small">${t('restLede')}</p>${alarmNote()}
-    <div class="opts">${[['off',L('Slået fra','Off')],['auto',L('Automatisk','Automatic')],...[30,45,60,90,120,150,180,240,300].map(x=>[x,fmtSeconds(x)])].map(([v,l])=>`<button type="button" data-action="rest-mode" data-v="${v}" aria-pressed="${v===(restOff()?'off':STATE.settings.restMode==='fixed'?STATE.settings.restSecs:'auto')}">${l}</button>`).join('')}</div>
-
-    <p class="credit">${L('Indhold: version','Content: version')} 55</p>
-    ${Profiles.update()}
+    ${mGroup('',demo?[]:[
+      Profiles.copies().length?mRow('data-app="copies"','copy',L('Automatiske kopier','Automatic copies')):'',
+      mRow('data-action="old-open"','old',L('Hent fra den gamle app','Get from the old app')),
+      STATE.log.length?mRow('data-action="toggle-csv-export"','sheet',Native.saveFile?L('Gem loggen som regneark','Save the log as a spreadsheet'):t('exportLogBtn')):''])}
+    ${demo?'':mGroup(L('Profil','Profile'),[Profiles.row()])}
+    ${mGroup(L('Indstillinger','Settings'),[
+      mRow('data-action="m-rest"','rest',t('restHeading'),{val:restName(restVal()),sub:noBell?`<span class="mwarn">${L('Ingen alarm på låst telefon','No alarm on a locked phone')}</span>`:''}),
+      mRow('data-action="m-theme"','look',t('appearanceHeading'),{val:themeName(STATE.settings.theme||'system')}),
+      mRow('data-action="m-lang"','lang',t('languageHeading'),{val:lang()==='en'?t('langEnglish'):t('langDanish')})])}
+    ${mGroup(L('Om appen','About the app'),[Profiles.feedback(),Profiles.demoBtn(),Profiles.update()])}
+    ${demo?'':mGroup('',[mRow('data-action="reset-all"','del',L('Slet hele loggen','Delete the whole log'),{cls:'mdel'})])}
+    <p class="credit">${L('Indhold: version','Content: version')} 56</p>
   </section>`;
+}
+/* Ruderne. Et valg lukker ruden, og linjen på siden viser det nye */
+const mPick=(act,key,v,on,name)=>`<button type="button" data-action="${act}" data-${key}="${v}" aria-pressed="${on}">${name}</button>`;
+function setTheme(v){ STATE.settings.theme=v; applyTheme(); STATE.updatedAt=new Date().toISOString(); render(); persistAsync(); }
+function setLanguage(v){ if (lang()!==v) swapLang(v); STATE.settings.language=v; document.documentElement.lang=v; STATE.updatedAt=new Date().toISOString(); render(); persistAsync(); }
+function handleMere(e){
+  const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action;
+  if (a==='m-rest'){
+    const now=restVal(), o=v=>mPick('rest-mode','v',v,v===now,restName(v)); sheetMode='mere';
+    openSheet(t('restHeading'),`${alarmNote()}<p class="lede-small">${t('restLede')}</p><div class="opts mopt">${o('auto')+o('off')}</div><div class="opts mopt three">${[30,45,60,90,120,150,180,240,300].map(o).join('')}</div>`); return true; }
+  if (a==='m-theme'){ const now=STATE.settings.theme||'system'; sheetMode='mere';
+    openSheet(t('appearanceHeading'),`<div class="opts mopt one">${['system','light','dark'].map(v=>mPick('set-theme','theme-value',v,v===now,themeName(v))).join('')}</div>`); return true; }
+  if (a==='m-lang'){ sheetMode='mere';
+    openSheet(t('languageHeading'),`<div class="opts mopt one">${['da','en'].map(v=>mPick('set-language','lang-value',v,v===lang(),v==='da'?t('langDanish'):t('langEnglish'))).join('')}</div>`); return true; }
+  if (sheetMode!=='mere') return false;
+  if (a==='rest-mode'){ handle23(e); sheet.close(); return true; }
+  if (a==='set-theme'){ setTheme(b.dataset.themeValue); sheet.close(); return true; }
+  if (a==='set-language'){ setLanguage(b.dataset.langValue); sheet.close(); return true; }
+  return false;
 }
 
 function buildChartSVG(seriesList, title){
@@ -5619,7 +5643,7 @@ function syncNoteDraftFromDOM(){
 function handleInput(e){ if (KEEP.test(e.target.id)) kept[keepKey(e.target.id)]=e.target.value; if (editDraft&&e.target.closest('.day-panel')){ syncDraftFromDOM(); syncNoteDraftFromDOM(); } if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } if (e.target.id==='f-kg') paintBar(); if (e.target.id==='f-kg'||e.target.id==='f-reps') rememberTyped(); }
 
 function handleClick(e){
-  if (handleUnsaved(e) || handleShare(e) || handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
+  if (handleUnsaved(e) || handleMere(e) || handleShare(e) || handleOld(e) || handleFx(e) || handleCardio(e) || handleAskClick(e) || handle28(e) || handle23(e) || handle22(e) || handleFixClick(e) || handleStrengthClick(e) || handleHistClick(e) || handleMoreClick(e) || handleProgClick(e) || handleSetupClick(e) || handleProgramClick(e) || handlePlanClick(e) || handleFocusClick(e)) return;
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn&&editDraft){ const to=tabBtn.dataset.tab; leaveEdit(()=>{ progView='mine'; progDay=null; if (to&&(PAGES.includes(to)||STATE.program.some(d=>d.day===to))) currentTab=to; else if (!PAGES.includes(currentTab)||to) currentTab=defaultTabForToday(); focus.day=null; if (STATE.program.some(d=>d.day===currentTab)) lastDay=currentTab; render(); scrollTo(0,0); }); return; }
   if (tabBtn){ mkView=null; svView=null; progView='mine'; progDay=null; currentTab = tabBtn.dataset.tab || currentTab; focus.day = null; if (STATE.program.some(d=>d.day===currentTab)) lastDay = currentTab; render(); scrollTo(0,0); return; }
@@ -5746,24 +5770,9 @@ function handleClick(e){
     return;
   }
   const themeBtn = e.target.closest('[data-action="set-theme"]');
-  if (themeBtn){
-    STATE.settings.theme = themeBtn.dataset.themeValue;
-    applyTheme();
-    STATE.updatedAt = new Date().toISOString();
-    render();
-    persistAsync();
-    return;
-  }
+  if (themeBtn){ setTheme(themeBtn.dataset.themeValue); return; }
   const langBtn = e.target.closest('[data-action="set-language"]');
-  if (langBtn){
-    if (lang()!==langBtn.dataset.langValue) swapLang(langBtn.dataset.langValue);
-    STATE.settings.language = langBtn.dataset.langValue;
-    document.documentElement.lang = STATE.settings.language;
-    STATE.updatedAt = new Date().toISOString();
-    render();
-    persistAsync();
-    return;
-  }
+  if (langBtn){ setLanguage(langBtn.dataset.langValue); return; }
   const bwBtn = e.target.closest('[data-action="log-bodyweight"]');
   if (bwBtn){
     const kg = readBw('bw-input'); if (kg == null) return; dropKept(/^bw-/);
