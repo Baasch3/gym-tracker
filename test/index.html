@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-U1VMQxOlUKcH5Hs75oskWZRQEi2G02vHaq/olJO9PnI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-Vt41rAlpSGgOPyMSy1sf/k2IzQ6PMMbLrtprZeSvGqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1186,6 +1186,10 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .szlist{margin:8px 0 12px}.szlist button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--ink);font:inherit;font-weight:650;text-align:left}.szlist small{display:block;font-weight:400;font-size:1rem;color:var(--ink-soft)}.szlist i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--ink-soft)}.szlist [aria-pressed=true] i{background:var(--ink);color:var(--bg);box-shadow:none}.szlist svg{width:20px;height:20px}
 .cal.ln button,.cal.ln div{flex-direction:column;justify-content:flex-start;min-height:67px;padding:5px 0 2px}.cal.ln em{height:16px;margin-top:4px;font-style:normal;font-size:0.875rem;line-height:16px;font-weight:650;color:var(--ink)}.cal .sk b{background:none;box-shadow:inset 0 0 0 2.5px var(--c);background:linear-gradient(0deg,rgba(var(--cr),.28),rgba(var(--cr),.28));color:var(--ink)}.szd{color:var(--ink)}
 .su-ask .szflex{width:100%;margin:12px 0 0;background:rgba(255,255,255,.12);color:#fff}
+/* 2.0 test 4: mærket Kort eller Lang er en knap. Det ser ud som før, men kan trykkes i 48 px højde */
+.stage-head .szb{display:inline-block;position:relative;min-height:0;margin:0 4px 0 0;padding:2px 9px;border:0;font:inherit;font-weight:750;letter-spacing:inherit;line-height:inherit}.stage-head .szb::after{content:"";position:absolute;inset:-9px -4px -9px -16px}
+.szmenu em{margin-left:10px;font-style:normal;font-weight:400;color:var(--ink-soft)}.szmenu button{min-height:68px}.szmenu i{border-radius:50%}
+.szn{white-space:nowrap}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -3314,7 +3318,7 @@ function handle28(e){
   return false;
 }
 function barsHtml(d){ return `<div class="bars" aria-hidden="true">${trackIx.map(i=>[d.exercises[i],i]).filter(x=>x[0]).map(([ex,i])=>`<i class="${i===focus.ex?'at':''}"><b style="width:${daySets(d.day,ex.name).length/(setTotal(d.day,ex)||1)*100}%"></b></i>`).join('')}</div>`; }
-const placeText=d=>`${sizeOf(d.day)?`<b class="szb">${sizeName(sizeOf(d.day))}</b> `:''}${escHtml(d.title)}, ${L('øvelse','exercise')} ${trackPos()+1} ${L('af','of')} ${trackIx.length}`;
+const placeText=d=>`${sizeOf(d.day)?`<button type="button" class="szb" data-action="size-open" aria-haspopup="dialog" aria-label="${sizeName(sizeOf(d.day))}. ${L('Skift længde','Change length')}">${sizeName(sizeOf(d.day))}</button> `:''}${escHtml(d.title)}, ${sizeOf(d.day)?'':L('øvelse','exercise')+' '}<span class="szn">${trackPos()+1} ${L('af','of')} ${trackIx.length}</span>`;
 function renderDayPanel(d){
   if (editingDay === d.day) return renderDayPanelEdit(d);
   syncFocus(d);
@@ -4886,6 +4890,12 @@ function moveLen(from,to,swap){ const l=wk().len; if (!l) return; const a=l[from
 const sizeCard=(d,v)=>{ const k=v==='k', E=k?shortOf(d):d.exercises; return `<button type="button" data-action="size-set" data-v="${v}"><span class="szh"><b>${sizeName(v)}</b><span>${L('ca.','about')} ${sizeMins(E,k)} min</span></span><span class="szt">${k?E.map(e=>escHtml(e.name)).join(', '):L(`Alle ${E.length} øvelser: ${groupText(E).toLowerCase()}`,`All ${E.length} exercises: ${groupText(E).toLowerCase()}`)}</span></button>`; };
 const sizeAsk=d=>`<div class="szask"><p>${nextWord(d)}</p><h2>${escHtml(d.title)||t('dayFallback')}</h2><p class="why">${L('Hvor meget overskud har du i dag?','How much energy do you have today?')}</p>${sizeCard(d,'k')}${sizeCard(d,'l')}</div>`;
 const nextWord=d=>flexOn()&&d.day===defaultTabForToday()?L('Næste træning','Next session'):dayName(d.day);
+/* Mærket Kort eller Lang øverst er en knap, der åbner denne menu */
+function sizeSheet(d){
+  const v=sizeOf(d.day), row=x=>{ const k=x==='k', E=k?shortOf(d):d.exercises, on=v===x; return `<button type="button" data-action="size-pick" data-v="${x}" aria-pressed="${on}"><span><b>${sizeName(x)}<em>${L('ca.','about')} ${sizeMins(E,k)} min</em></b><small>${k?E.map(e=>escHtml(e.name)).join(', '):L(`Alle ${E.length} øvelser`,`All ${E.length} exercises`)}</small></span><i>${on?I_OK:''}</i></button>`; };
+  sheetMode='size';
+  openSheet(L('Kort eller lang?','Short or long?'),`<div class="szlist szmenu">${row('k')}${row('l')}</div>${isLogged(d.day)?`<p class="muted">${L('De sæt, du har lavet, bliver i loggen.','The sets you have done stay in the log.')}</p>`:''}`);
+}
 /* Knappen under listen: fra kort til lang og omvendt */
 function sizeMore(d){
   const v=sizeOf(d.day); if (!v) return '';
@@ -4910,6 +4920,8 @@ function howBox(){
 function handleSize(e){
   const b=e.target.closest('[data-action]'); if (!b) return false; const a=b.dataset.action, v=b.dataset.v;
   if (a==='size-set'){ const d=dayNow(); if (d) setSize(d,v); return true; }
+  if (a==='size-open'){ const d=dayNow(); if (d) sizeSheet(d); return true; }
+  if (a==='size-pick'){ const d=dayNow(); sheet.close(); if (d&&sizeOf(d.day)!==v) setSize(d,v); return true; }
   if (a==='how-set'){ STATE.settings[b.dataset.k]=!!v; if (b.dataset.k==='flex') wk().moves={}; lastDay=null; focus.day=null; touch(); render(); return true; }
   if (a==='short-open'){ shortDay=b.dataset.day; shortSheet(); return true; }
   if (a==='short-set'||a==='short-auto'){
@@ -5303,7 +5315,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='2.0-t3';
+const APPV='2.0-t4';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5535,7 +5547,7 @@ function renderSettingsPanel(){
       mRow('data-action="m-lang"','lang',t('languageHeading'),{val:lang()==='en'?t('langEnglish'):t('langDanish')})])}
     ${mGroup(L('Om appen','About the app'),[Profiles.feedback(),Profiles.demoBtn(),Profiles.update()])}
     ${demo?'':mGroup('',[mRow('data-action="reset-all"','del',L('Slet hele loggen','Delete the whole log'),{cls:'mdel'})])}
-    <p class="credit">Version 2.0 test 3</p>
+    <p class="credit">Version 2.0 test 4</p>
   </section>`;
 }
 /* Ruderne. Et valg lukker ruden, og linjen på siden viser det nye */
