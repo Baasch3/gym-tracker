@@ -3,7 +3,7 @@
   if (!window.Native){   // siden er åbnet i en browser og ikke i appen: sig det, og stop, før resten af appen læses
     const da=/^(da|nb|nn|no)/i.test(navigator.language||''), a=document.getElementById('app');
     document.documentElement.lang=da?'da':'en'; a.className='noapp';
-    a.innerHTML='<h1>Workoutmaxing</h1><p>'+(da?'Workoutmaxing er en app til Android. Åbn den på din telefon.':'Workoutmaxing is an Android app. Open it on your phone.')+'</p><p>'+(da?'Denne side bruges kun af appen til at hente nyt indhold.':'This page is only used by the app to get new content.')+'</p>';
+    a.innerHTML='<h1>Workouts</h1><p>'+(da?'Workouts er en app til Android. Åbn den på din telefon.':'Workouts is an Android app. Open it on your phone.')+'</p><p>'+(da?'Denne side bruges kun af appen til at hente nyt indhold.':'This page is only used by the app to get new content.')+'</p>';
     window.stop(); return;
   }
   const N=window.Native, C=window.Cloud||null, $=(q,r)=>(r||document).querySelector(q), en=()=>{ try { if (me&&STATE&&STATE.settings&&STATE.settings.language) return STATE.settings.language==='en'; } catch(e){} try { return N.lang()==='en'; } catch(e){ return false; } };   // i appen gælder det sprog, man har valgt
@@ -41,7 +41,7 @@
     removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
   const field=(id,l,type,ac)=>`<label for="${id}">${l}</label><input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`;
-  function show(html){ if (!box){ box=document.createElement('div'); box.className='gate'; document.body.appendChild(box); box.addEventListener('submit',e=>{ e.preventDefault(); act(e.target.dataset.do); }); box.addEventListener('click',e=>{ const b=e.target.closest('button[data-go]'); if (b){ e.preventDefault(); go(b.dataset.go,b.dataset.id); } }); } box.innerHTML=`<div class="gate-in"><h1>Workoutmaxing</h1>${html}<p class="err" role="alert"></p></div>`; scrollTo(0,0); const f=box.querySelectorAll('input'); if (f.length===1) f[0].focus(); }  // tastaturet må ikke dække en lang formular
+  function show(html){ if (!box){ box=document.createElement('div'); box.className='gate'; document.body.appendChild(box); box.addEventListener('submit',e=>{ e.preventDefault(); act(e.target.dataset.do); }); box.addEventListener('click',e=>{ const b=e.target.closest('button[data-go]'); if (b){ e.preventDefault(); go(b.dataset.go,b.dataset.id); } }); } box.innerHTML=`<div class="gate-in"><h1>Workouts</h1>${html}<p class="err" role="alert"></p></div>`; scrollTo(0,0); const f=box.querySelectorAll('input'); if (f.length===1) f[0].focus(); }  // tastaturet må ikke dække en lang formular
   const err=m=>{ $('.err',box).textContent=m; }, val=id=>$('#'+id,box).value;
   const mail=v=>v.trim().toLowerCase(), PW=8;
   const why=e=>{ const c=String(e&&e.code||e); return /invalid-credential|wrong-password|user-not-found/.test(c)?T('Forkert e-mail eller adgangskode.','Wrong email or password.'):/already-in-use/.test(c)?T('Der findes allerede en konto med den e-mail. Log ind i stedet.','An account with that email already exists. Log in instead.'):/invalid-email|missing-email/.test(c)?T('E-mailen ser ikke rigtig ud.','That email does not look right.'):/weak-password|password-does-not/.test(c)?T('Vælg en stærkere adgangskode.','Choose a stronger password.'):/too-many/.test(c)?T('For mange forsøg. Prøv igen lidt senere.','Too many attempts. Try again later.'):/network|unavailable/.test(c)?T('Ingen forbindelse til internettet.','No internet connection.'):T('Det lykkedes ikke. Prøv igen.','That did not work. Please try again.'); };
@@ -67,7 +67,7 @@
     if (v==='broken'){ const K=copies(), sets=n=>`${n} ${T('sæt','sets')}`;
       show(`<h2>${T('Din log kunne ikke læses','Your log could not be read')}</h2><p>${K.length?T('Filen på telefonen er ødelagt. Appen gemmer en kopi for hver dag, så du kan fortsætte fra en af dem. Det, du har logget efter kopien, mangler.','The file on your phone is damaged. The app keeps a copy for each day, so you can continue from one of them. Anything you logged after the copy is missing.'):T('Filen på telefonen er ødelagt, og der er ingen kopi på telefonen. Har du downloadet dine data, kan du starte tomt og uploade dem under Mere.','The file on your phone is damaged, and there is no copy on the phone. If you have downloaded your data, you can start empty and upload it under More.')}</p>${K.length?`<div class="olds">${K.map((k,i)=>`<button data-go="copy" data-id="${esc(k.d)}">${i?'':T('Fortsæt fra ','Continue from ')}${i?dayTxt(k.d):en()?dayTxt(k.d):dayTxt(k.d).toLowerCase()}<small>${sets(k.n)}${i?'':T(', den nyeste',', the latest')}</small></button>`).join('')}</div>`:''}${badRaw?`<button class="link-btn" data-go="keepbad">${T('Download den ødelagte fil','Download the damaged file')}</button>`:''}<button class="link-btn" data-go="empty">${T('Start med en tom log','Start with an empty log')}</button>`); }
     if (v==='copy') useCopy(id);
-    if (v==='keepbad') N.saveBackup('workoutmaxing-oedelagt.json',badRaw);
+    if (v==='keepbad') N.saveBackup('workouts-oedelagt.json',badRaw);
     if (v==='empty') show(`<h2>${T('Start med en tom log?','Start with an empty log?')}</h2><p>${T('Kopierne bliver på telefonen et par uger og kan hentes under Mere.','The copies stay on your phone for a couple of weeks and can be opened under More.')}</p><button class="btn-primary" data-go="broken">${T('Tilbage','Back')}</button><button class="link-btn" data-go="empty-yes">${T('Ja, start tomt','Yes, start empty')}</button>`);
     if (v==='empty-yes'){ N.remove(me.id+'-data'); blank=me.id; enter(); }
   }
@@ -205,7 +205,7 @@
     if (a==='reset-yes'&&!demo){ sheet.close(); resetLog(); }
     if (a==='demo-on'){ if (C) C.close(); N.setSession(me.id); if (N.save('testdata','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='demo-off'){ scrollTo(0,0); location.reload(); }
-    if (a==='save'){ savingSheet=false; shSaving=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workoutmaxing-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
+    if (a==='save'){ savingSheet=false; shSaving=false; const raw=demo?N.load(me.id+'-data'):JSON.stringify(STATE); if (!raw){ toast(T('Du har ikke logget noget endnu.','You have not logged anything yet.')); return; } N.saveBackup('workouts-'+me.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'-'+todayISO()+'.json',raw); }
     if (a==='open'){ shPick=false; if (!demo) N.openBackup(); else if (N.save('aabn-upload','1')){ scrollTo(0,0); location.reload(); } }
     if (a==='auto'){ const raw=N.backup(me.id,b.dataset.v); sheet.close(); window.onBackupFile(raw); }
     if (a==='sync') C.now();
