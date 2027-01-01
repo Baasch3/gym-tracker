@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hent Workouts</title>
+<meta name="description" content="Træningsapp til styrketræning. Gratis til Android og iPhone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15181C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hent Workouts">
+<meta property="og:description" content="Træningsapp til styrketræning. Gratis til Android og iPhone.">
+<meta property="og:url" content="https://baasch3.github.io/gym-tracker/hent/">
+<meta property="og:image" content="https://baasch3.github.io/gym-tracker/hent/forhaandsvisning.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="ikon.png">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#15181C;--felt:#22262D;--ink:#F4F5F7;--svag:#B4BAC4;--roed:#C81E2B;--blaa:#1450B8;--gul:#F7C21A;--groen:#0E7C43}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+h1,h2{font-stretch:118%;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,9vw,2.6rem);font-weight:800}
+h2{font-size:1.45rem;font-weight:750}
+p{margin:0}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:16px}
+.top img{width:64px;height:64px;border-radius:15px;flex:none}
+.intro{margin-top:16px;color:var(--svag);max-width:42ch}
+.valg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:24px;padding:4px;border-radius:14px;background:var(--felt)}
+.valg button{min-height:48px;border:0;border-radius:11px;background:none;color:var(--svag);font:650 1rem Archivo,system-ui,sans-serif;cursor:pointer}
+.valg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.knap{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:12px;padding:10px 18px;border:0;border-radius:14px;background:var(--ink);color:#15181C;font:750 1.15rem Archivo,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.knap:active{opacity:.85}
+:focus-visible{outline:3px solid var(--gul);outline-offset:3px}
+.lille{margin-top:10px;font-size:.94rem;color:var(--svag);text-align:center}
+.advar{margin-top:20px;padding:18px;border-radius:14px;background:var(--gul);color:#15181C}
+.advar b{display:block;font-size:1.1rem;font-weight:750}
+.advar .knap{background:#15181C;color:#fff}
+.advar #chrome:not([hidden])+.knap{background:none;color:#15181C;box-shadow:inset 0 0 0 2px #15181C}
+section>h2{margin-top:36px}
+ol{list-style:none;margin:16px -20px 0;padding:0;counter-reset:t}
+ol li{counter-increment:t;display:grid;grid-template-columns:44px 1fr;align-items:start;padding:16px 20px;color:#fff}
+ol li::before{content:counter(t);font-size:1.9rem;line-height:1;font-weight:800;font-stretch:118%}
+ol li:nth-child(1){background:var(--roed)}ol li:nth-child(2){background:var(--blaa)}
+ol li:nth-child(3){background:var(--gul);color:#15181C}ol li:nth-child(4){background:var(--groen)}
+ol b{font-weight:750}
+details{margin-top:12px;border-radius:14px;background:var(--felt)}
+summary{padding:15px 18px;font-weight:650;cursor:pointer}
+details p{padding:0 18px 16px;color:var(--svag)}
+.skaerme{display:flex;gap:12px;margin:16px -20px 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.skaerme::-webkit-scrollbar{display:none}
+.skaerme img{flex:none;width:200px;height:auto;border-radius:18px;border:1px solid #363C46}
+[hidden]{display:none!important}
+@media(min-width:620px){ol{margin-inline:0;border-radius:16px;overflow:hidden}.skaerme{margin-inline:0;padding:0}.skaerme img{width:calc((100% - 24px)/3)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><img src="ikon.png" alt=""><h1>Workouts</h1></div>
+  <p class="intro">Følg dit træningsprogram, skriv dine sæt ned, og se, hvor meget stærkere du bliver. Gratis.</p>
+
+  <div class="advar" id="inde" hidden>
+    <b id="inde-titel"></b>
+    <p id="inde-tekst"></p>
+    <a class="knap" id="chrome" hidden>Åbn i Chrome</a>
+    <button class="knap" id="kopi" type="button">Kopiér link</button>
+  </div>
+
+  <div class="valg" role="group" aria-label="Vælg telefon">
+    <button type="button" data-v="android" aria-pressed="true">Android</button>
+    <button type="button" data-v="iphone" aria-pressed="false">iPhone</button>
+  </div>
+
+  <section id="android">
+    <a class="knap" href="Workouts.apk" download>Hent til Android</a>
+    <p class="lille">3,9 MB. Kræver Android 8 eller nyere.</p>
+    <h2>Sådan gør du</h2>
+    <ol>
+      <li><span>Tryk på <b>Hent til Android</b>. Spørger telefonen, om du vil hente filen, så sig ja.</span></li>
+      <li><span>Åbn filen <b>Workouts.apk</b>, når den er hentet.</span></li>
+      <li><span>Giv browseren lov til at installere apps, hvis telefonen beder om det, og gå så tilbage.</span></li>
+      <li><span>Tryk <b>Installer</b>, og åbn appen.</span></li>
+    </ol>
+    <details><summary>Hvorfor advarer telefonen?</summary><p>Appen ligger ikke i Play Butik, så Google kender den ikke. Installer den kun, hvis du har fået linket af en, du stoler på. Så kan du vælge at installere alligevel under flere oplysninger.</p></details>
+    <details><summary>Samsung spærrer for appen</summary><p>Nyere Samsung-telefoner kan spærre for apps uden for Play Butik. Søg efter Automatisk blokering i Indstillinger, slå den fra, installer appen, og slå den til igen.</p></details>
+  </section>
+
+  <section id="iphone" hidden>
+    <a class="knap" href="../iphone/">Åbn på iPhone</a>
+    <p class="lille">Du lægger appen på hjemmeskærmen fra Safari.</p>
+    <h2>Sådan gør du</h2>
+    <ol>
+      <li><span>Tryk på <b>Åbn på iPhone</b>. Vent med at logge ind.</span></li>
+      <li><span>Tryk på Safaris <b>Del-knap</b>. Den kan ligge under ···</span></li>
+      <li><span>Vælg <b>Føj til hjemmeskærm</b>.</span></li>
+      <li><span>Åbn appen fra hjemmeskærmen, og log ind eller opret dig dér.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Sådan ser den ud</h2>
+    <div class="skaerme" tabindex="0" role="region" aria-label="Billeder af appen">
+      <img src="traening.webp" width="546" height="1092" alt="Dagens træning med vægt og reps til hvert sæt">
+      <img src="program.webp" width="546" height="1092" alt="Ugens program med en farve til hver dag">
+      <img src="styrke.webp" width="546" height="1092" alt="Graf over styrken i squat uge for uge">
+    </div>
+    <p class="lille">Øvelsestegninger: Everkinetic, CC BY-SA 4.0.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  const vis = v => {
+    for (const k of ['android', 'iphone']) $(k).hidden = k !== v;
+    for (const b of document.querySelectorAll('.valg button')) b.setAttribute('aria-pressed', b.dataset.v === v);
+  };
+  for (const b of document.querySelectorAll('.valg button')) b.onclick = () => vis(b.dataset.v);
+  vis(ios ? 'iphone' : 'android');
+
+  // Messenger, Facebook og Instagram åbner links i deres egen browser, hvor man ikke altid kan hente filer eller lægge noget på hjemmeskærmen
+  if (/FBAN|FBAV|FB_IAB|Messenger|Instagram/.test(ua)) {
+    $('inde').hidden = false;
+    $('inde-titel').textContent = ios ? 'Åbn siden i Safari først' : 'Åbn siden i Chrome først';
+    $('inde-tekst').textContent = ios
+      ? 'Du kan ikke lægge appen på hjemmeskærmen herfra. Kopiér linket, og sæt det ind i Safari.'
+      : 'Appen kan måske ikke hentes herfra.';
+    if (!ios) {
+      $('chrome').hidden = false;
+      $('chrome').href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
+    }
+  }
+  $('kopi').onclick = async () => {
+    const link = location.origin + location.pathname;
+    let ok = false;
+    try { await navigator.clipboard.writeText(link); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = link; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e) {} t.remove();
+    }
+    $('kopi').textContent = ok ? 'Linket er kopieret' : link;
+  };
+})();
+</script>
+</body>
+</html>
