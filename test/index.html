@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-0o7eRHKy2KM1LzdyagMvb1u/RbfLWpU+iZs6vfeqFhs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Workoutmaxing</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-E32qhwfq4slECT2NU8WfyGclFr/SxRvixa7RtP8W+7U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workouts</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
   :root {
@@ -1297,7 +1297,7 @@ const STRINGS = {
     newPr: names => `Ny PR i ${names}!`, dayLogged: (day,n) => `${day} logget — ${n} sæt gemt.`,
     weekStarted: w => `Uge ${w} startet.`,
     localSaveFailed: 'Det blev ikke gemt. Telefonen er måske fuld. Slet noget på den, og prøv igen.',
-    invalidBackupFile: 'Filen er ikke fra Workoutmaxing. Vælg en fil, du har lavet med Download data.',
+    invalidBackupFile: 'Filen er ikke fra Workouts. Vælg en fil, du har lavet med Download data.',
     couldNotReadFileJson: 'Kunne ikke læse den indsatte tekst — er det gyldig JSON?',
     logUndone: day => `${day} log fortrudt.`,
     weekdayTaken: wd => `${wd} er allerede en træningsdag — vælg en anden ugedag.`,
@@ -1398,7 +1398,7 @@ const STRINGS = {
     newPr: names => `New PR in ${names}!`, dayLogged: (day,n) => `${day} logged — ${n} sets saved.`,
     weekStarted: w => `Week ${w} started.`,
     localSaveFailed: 'It was not saved. Your phone may be full. Delete something on it and try again.',
-    invalidBackupFile: 'This file is not from Workoutmaxing. Choose a file you made with Download data.',
+    invalidBackupFile: 'This file is not from Workouts. Choose a file you made with Download data.',
     couldNotReadFileJson: 'Could not read the pasted text — is it valid JSON?',
     logUndone: day => `${day} log undone.`,
     weekdayTaken: wd => `${wd} is already a training day — pick a different weekday.`,
@@ -3525,7 +3525,7 @@ window.appLook=dark=>{ HOST_THEME=dark?'dark':'light'; applyTheme(); const again
 const alarmOff=()=>!!Native.notifyOk&&!Native.notifyOk();
 function alarmNote(){
   if (restOff()||Profiles.demo()) return '';
-  if (!Native.notifyOk) return `<p class="lede-small">${L('Alarmen på en låst telefon kræver, at Workoutmaxing må sende notifikationer.','The alarm on a locked phone needs notifications to be allowed for Workoutmaxing.')}</p>`;
+  if (!Native.notifyOk) return `<p class="lede-small">${L('Alarmen på en låst telefon kræver, at Workouts må sende notifikationer.','The alarm on a locked phone needs notifications to be allowed for Workouts.')}</p>`;
   return alarmOff()?`<div class="alarmoff"><p>${L('Notifikationer er slået fra. Du får derfor ingen alarm, når telefonen er låst.','Notifications are off, so you get no alarm when your phone is locked.')}</p><button type="button" class="btn-primary" data-action="notify-on">${L('Slå notifikationer til','Turn on notifications')}</button></div>`:'';
 }
 function askAlarm(){
@@ -3578,7 +3578,7 @@ function logXlsx(){
 let savingSheet=false;
 function exportLog(){
   if (!Native.saveFile){ copyLog(); return; }
-  savingSheet=true; shSaving=false; Native.saveFile(`workoutmaxing-log-${todayISO()}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',logXlsx());
+  savingSheet=true; shSaving=false; Native.saveFile(`workouts-log-${todayISO()}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',logXlsx());
 }
 /* Et langt tal eller stor skrift på telefonen: tallet i kg og reps gøres så lille, at det hele kan ses */
 function fitNums(){
@@ -4513,7 +4513,7 @@ function shLine(e){
 }
 function shText(P,name){
   const D=shDays(P), n=D.reduce((s,d)=>s+d.exercises.length,0);
-  return `Workoutmaxing split: ${shClean(name,60)}\n${shCount(D.length,n)}\n\n${D.map(d=>`${dayLabel(d.day).toUpperCase()}${shClean(d.title,40)?': '+shClean(d.title,40):''}\n${d.exercises.map(shLine).join('\n')}`).join('\n\n')}\n\n${L('Sådan får du det: Kopiér hele beskeden. Åbn Workoutmaxing, tryk på Program, Del eller hent split, Hent et split fra en ven og Indsæt tekst. Har du ikke appen, så bed den, der sendte dig splittet, om den.','How to get it: Copy the whole message. Open Workoutmaxing, tap Program, Share or get a split, Get a split from a friend and Paste text. If you do not have the app, ask the person who sent you the split for it.')}`;
+  return `Workouts split: ${shClean(name,60)}\n${shCount(D.length,n)}\n\n${D.map(d=>`${dayLabel(d.day).toUpperCase()}${shClean(d.title,40)?': '+shClean(d.title,40):''}\n${d.exercises.map(shLine).join('\n')}`).join('\n\n')}\n\n${L('Sådan får du det: Kopiér hele beskeden. Åbn Workouts, tryk på Program, Del eller hent split, Hent et split fra en ven og Indsæt tekst. Har du ikke appen, så bed den, der sendte dig splittet, om den.','How to get it: Copy the whole message. Open Workouts, tap Program, Share or get a split, Get a split from a friend and Paste text. If you do not have the app, ask the person who sent you the split for it.')}`;
 }
 /* Teksten -> {name, program, own} eller {err}. own = øvelser, appen ikke kender */
 function shRead(raw,inner){
@@ -4522,9 +4522,9 @@ function shRead(raw,inner){
   if (!s.trim()) return {err:L('Sæt teksten ind i feltet først.','Paste the text into the field first.')};
   if (/^\s*\{/.test(s)&&!inner){ let p=null; try { p=JSON.parse(s); } catch(e){} if (p&&typeof p.workoutmaxingSplit==='string') return shRead(p.workoutmaxingSplit,true); if (/workoutmaxingSplit/.test(s)) return {err:cut}; }
   if (/^\s*(\{|\[\s*\{)/.test(s)) return {err:L('Det er en kopi af en log og ikke et delt split. Den hentes under Mere.','That is a copy of a log, not a shared split. Bring it in under More.')};
-  const A=s.split(/\r\n|\r|\n|\u2028/).map(l=>l.trim()), at=A.reduce((m,l,i)=>/workoutmaxing[ -]split:/i.test(l)?i:m,-1);
-  if (at<0) return {err:L('Det ligner ikke et split fra Workoutmaxing.','That does not look like a split from Workoutmaxing.')};
-  const name=shClean(A[at].replace(/^.*?workoutmaxing[ -]split:/i,''),60), D=new Map(); let d=null, want=null, got=0;
+  const A=s.split(/\r\n|\r|\n|\u2028/).map(l=>l.trim()), at=A.reduce((m,l,i)=>/(?:workoutmaxing|workouts)[ -]split:/i.test(l)?i:m,-1);
+  if (at<0) return {err:L('Det ligner ikke et split fra Workouts.','That does not look like a split from Workouts.')};
+  const name=shClean(A[at].replace(/^.*?(?:workoutmaxing|workouts)[ -]split:/i,''),60), D=new Map(); let d=null, want=null, got=0;
   for (const l of A.slice(at+1)){
     let m=/^(\d{1,2}) (?:dage?|days?), (\d{1,3}) (?:øvelser?|exercises?)\b/i.exec(l); if (m&&!want){ want=[Number(m[1]),Number(m[2])]; continue; }
     m=/^\W*([a-zæøå]+)\W*?(?::\s*(.*))?$/i.exec(l); const i=m?SH_DAY[m[1].toLowerCase()]:undefined;
@@ -4555,8 +4555,8 @@ function shMenu(){
   if (!shDays(STATE.program).length) return shGet(); sheetMode='share'; const row=(a,b,s)=>`<button type="button" data-action="${a}"><b>${b}</b><small>${s}</small></button>`;
   openSheet(L('Del eller hent split','Share or get a split'),`<div class="optlist">${row('sh-send',L('Del dit split','Share your split'),L('Send det til en ven som en fil','Send it to a friend as a file'))}${row('sh-get',L('Hent et split fra en ven','Get a split from a friend'),L('Åbn den fil, du har fået','Open the file you received'))}</div>`);
 }
-const shFile=(P,name)=>JSON.stringify({workoutmaxingSplit:shText(P,name)});
-const shFileName=n=>`Split ${n.replace(/[^\p{L}\p{N}]+/gu,' ').trim().slice(0,40).trim()||'Workoutmaxing'}.json`;
+const shFile=(P,name)=>JSON.stringify({workoutmaxingSplit:shText(P,name).replace('Workouts split:','Workoutmaxing split:')});
+const shFileName=n=>`Split ${n.replace(/[^\p{L}\p{N}]+/gu,' ').trim().slice(0,40).trim()||'Workouts'}.json`;
 function shSend(P,name){
   sheetMode='share'; shOut=shText(P,name); shOutFile=[shFileName(shClean(name,60)),shFile(P,name)]; const D=shDays(P), direct=!!Native.share;
   openSheet(L('Del dit split','Share your split'),`<h3 class="sh-n">${escHtml(shClean(name,60))}</h3><p class="muted">${shCount(D.length,D.reduce((s,d)=>s+d.exercises.length,0))}</p>
@@ -4567,7 +4567,7 @@ const shSay=m=>{ const e=$o('sh-ok'); if (e){ e.textContent=m; e.scrollIntoView(
 /* Kaldes, når en fil er gemt med saveFile. true = det var et split */
 function shSaved(ok){ if (!shSaving) return false; shSaving=false; shSay(ok?L('Filen er gemt. Send den nu til din ven.','The file is saved. Now send it to your friend.'):L('Filen kunne ikke gemmes.','Could not save the file.')); return true; }
 function shGet(err){
-  sheetMode='share'; openSheet(L('Hent et split fra en ven','Get a split from a friend'),`<p>${Native.openedFile?L('Tryk på filen dér, hvor du fik den, og vælg Workoutmaxing. Eller gem den, og vælg den her.','Tap the file where you received it and choose Workoutmaxing. Or save it and choose it here.'):L('Gem filen fra din ven på telefonen, og vælg den her.','Save the file from your friend on your phone and choose it here.')}</p>
+  sheetMode='share'; openSheet(L('Hent et split fra en ven','Get a split from a friend'),`<p>${Native.openedFile?L('Tryk på filen dér, hvor du fik den, og vælg Workouts. Eller gem den, og vælg den her.','Tap the file where you received it and choose Workouts. Or save it and choose it here.'):L('Gem filen fra din ven på telefonen, og vælg den her.','Save the file from your friend on your phone and choose it here.')}</p>
     <p class="err" id="sh-e" role="alert">${err||''}</p><button type="button" class="btn-primary" data-action="sh-pick">${L('Vælg filen','Choose the file')}</button><button type="button" class="btn-secondary olds-b" data-action="sh-text">${L('Indsæt tekst i stedet','Paste text instead')}</button>`);
 }
 function shPaste(){
@@ -4577,7 +4577,7 @@ function shPaste(){
 }
 /* En fil valgt med openBackup. true = den er taget hånd om her. Et split genkendes også, når det vælges under Upload data */
 function shPicked(raw){
-  const mine=shPick||/workoutmaxingSplit"|^\s*workoutmaxing[ -]split:/i.test(String(raw).slice(0,400)); shPick=false; if (!mine) return false;
+  const mine=shPick||/workoutmaxingSplit"|^\s*(?:workoutmaxing|workouts)[ -]split:/i.test(String(raw).slice(0,400)); shPick=false; if (!mine) return false;
   const r=raw?shRead(raw):{err:L('Filen kunne ikke læses. Prøv at gemme den på telefonen først.','Could not read the file. Try saving it on your phone first.')}; if (r.err) shGet(r.err); else shShow(r); return true;
 }
 /* En fil, der er trykket på i en anden app. Den venter, til man er logget ind og kontoens log er hentet */
@@ -5323,7 +5323,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='2.0-t5';
+const APPV='2.0-t6';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5555,7 +5555,7 @@ function renderSettingsPanel(){
       mRow('data-action="m-lang"','lang',t('languageHeading'),{val:lang()==='en'?t('langEnglish'):t('langDanish')})])}
     ${mGroup(L('Om appen','About the app'),[Profiles.feedback(),Profiles.demoBtn(),Profiles.update()])}
     ${demo?'':mGroup('',[mRow('data-action="reset-all"','del',L('Slet hele loggen','Delete the whole log'),{cls:'mdel'})])}
-    <p class="credit">Version 2.0 test 5</p>
+    <p class="credit">Version 2.0 test 6</p>
   </section>`;
 }
 /* Ruderne. Et valg lukker ruden, og linjen på siden viser det nye */
