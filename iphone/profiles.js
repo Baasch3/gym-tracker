@@ -40,7 +40,22 @@
     setItem:(k,v)=>{ if (demo) return; if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
     removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
-  const field=(id,l,type,ac)=>`<label for="${id}">${l}</label><input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`;
+  /* Feltet, hvor man vælger en ny kode, har et øje i siden: koden kan læses, så længe man holder det inde (Jons ønske) */
+  const EYE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const field=(id,l,type,ac)=>{ const i=`<input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`; return `<label for="${id}">${l}</label>${type==='password'&&/^[px]-c?1$/.test(id)?`<div class="peek">${i}<button type="button" data-peek="${id}" aria-pressed="false" aria-label="${T('Hold inde for at vise koden','Hold to show the password')}">${EYE}</button></div>`:i}`; };
+  let peeking=null;
+  function peek(b,on){
+    const i=b&&document.getElementById(b.dataset.peek); if (!i||(i.type==='text')===on) return; const a=i.selectionStart, z=i.selectionEnd;
+    i.type=on?'text':'password'; b.setAttribute('aria-pressed',on); if (document.activeElement===i) try { i.setSelectionRange(a,z); } catch(e){}   // markøren bliver, hvor den var
+    peeking=on?b:null;
+  }
+  const peekBtn=e=>e.target.closest&&e.target.closest('[data-peek]'), unpeek=()=>peek(peeking,false);
+  document.addEventListener('pointerdown',e=>{ const b=peekBtn(e); if (!b||e.button) return; try { b.setPointerCapture(e.pointerId); } catch(x){} peek(b,true); });
+  document.addEventListener('mousedown',e=>{ if (peekBtn(e)) e.preventDefault(); });      // tastaturet bliver fremme
+  document.addEventListener('contextmenu',e=>{ if (peekBtn(e)) e.preventDefault(); });   // et langt tryk må ikke åbne en menu
+  ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,unpeek)); window.addEventListener('blur',unpeek); document.addEventListener('visibilitychange',unpeek);
+  document.addEventListener('submit',unpeek,true);
+  document.addEventListener('click',e=>{ const b=peekBtn(e); if (b&&!e.detail) peek(b,peeking!==b); });   // med tastatur kan man ikke holde inde: tryk viser og skjuler
   function show(html){ if (!box){ box=document.createElement('div'); box.className='gate'; document.body.appendChild(box); box.addEventListener('submit',e=>{ e.preventDefault(); act(e.target.dataset.do); }); box.addEventListener('click',e=>{ const b=e.target.closest('button[data-go]'); if (b){ e.preventDefault(); go(b.dataset.go,b.dataset.id); } }); } box.innerHTML=`<div class="gate-in"><h1>Workouts</h1>${html}<p class="err" role="alert"></p></div>`; scrollTo(0,0); const f=box.querySelectorAll('input'); if (f.length===1) f[0].focus(); }  // tastaturet må ikke dække en lang formular
   const err=m=>{ $('.err',box).textContent=m; }, val=id=>$('#'+id,box).value;
   const mail=v=>v.trim().toLowerCase(), PW=8;
