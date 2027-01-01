@@ -40,11 +40,12 @@
     setItem:(k,v)=>{ if (demo) return; if (!me||!N.save(key(k),v)) throw new Error('save'); if (C&&me.uid&&key(k).endsWith('-data')) C.saved(v); },
     removeItem:k=>{ if (demo) return; if (me) N.remove(key(k)); }
   };
-  /* Feltet, hvor man vælger en ny kode, har et øje i siden: koden kan læses, så længe man holder det inde (Jons ønske) */
+  /* Felterne, hvor man vælger og gentager en ny kode, har et øje i siden: koden kan læses, så længe man holder det inde (Jons ønske) */
   const EYE='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-  const field=(id,l,type,ac)=>{ const i=`<input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`; return `<label for="${id}">${l}</label>${type==='password'&&/^[px]-c?1$/.test(id)?`<div class="peek">${i}<button type="button" data-peek="${id}" aria-pressed="false" aria-label="${T('Hold inde for at vise koden','Hold to show the password')}">${EYE}</button></div>`:i}`; };
+  const field=(id,l,type,ac)=>{ const i=`<input class="field" id="${id}" name="${id}" type="${type}" autocomplete="${ac||'off'}" autocapitalize="off" spellcheck="false">`; return `<label for="${id}">${l}</label>${type==='password'&&/^[px]-c?[12]$/.test(id)?`<div class="peek">${i}<button type="button" data-peek="${id}" aria-pressed="false" aria-label="${T('Hold inde for at vise','Hold to show')}: ${l}">${EYE}</button></div>`:i}`; };
   let peeking=null;
   function peek(b,on){
+    if (on&&peeking&&peeking!==b) peek(peeking,false);   // kun ét felt ad gangen
     const i=b&&document.getElementById(b.dataset.peek); if (!i||(i.type==='text')===on) return; const a=i.selectionStart, z=i.selectionEnd;
     i.type=on?'text':'password'; b.setAttribute('aria-pressed',on); if (document.activeElement===i) try { i.setSelectionRange(a,z); } catch(e){}   // markøren bliver, hvor den var
     peeking=on?b:null;
