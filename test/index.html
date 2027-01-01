@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="da"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-Vt41rAlpSGgOPyMSy1sf/k2IzQ6PMMbLrtprZeSvGqE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZIGcn86jWCWi18vnM0Uki/23CBYDm5+DlYWJ+3Ag8D4=' 'sha256-0o7eRHKy2KM1LzdyagMvb1u/RbfLWpU+iZs6vfeqFhs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workoutmaxing</title>
 <script>if(window.Native)document.documentElement.setAttribute("data-theme",Native.theme&&Native.theme()!=="system"?Native.theme():Native.isDark()?"dark":"light")</script>
 <style id="app-style">
@@ -1190,6 +1190,9 @@ label[for=sv-name]{display:block;font-weight:600;margin-bottom:8px}
 .stage-head .szb{display:inline-block;position:relative;min-height:0;margin:0 4px 0 0;padding:2px 9px;border:0;font:inherit;font-weight:750;letter-spacing:inherit;line-height:inherit}.stage-head .szb::after{content:"";position:absolute;inset:-9px -4px -9px -16px}
 .szmenu em{margin-left:10px;font-style:normal;font-weight:400;color:var(--ink-soft)}.szmenu button{min-height:68px}.szmenu i{border-radius:50%}
 .szn{white-space:nowrap}
+
+/* 2.0 test 5: et tryk på en uge i grafen gav telefonens egen tykke ramme hen over tallene. Rammen vises kun med tastatur */
+.sh:focus:not(:focus-visible){outline:0}
 </style></head><body>
 <div id="app">Indlæser…</div>
 <script id="state-data" type="application/json">{"settings": {"compoundStep": 5, "otherStep": 2.5, "rangeWidth": 3, "compoundKeywords": ["squat", "bænk", "bench", "dødløft", "deadlift", "benpress", "leg press", "hip thrust"]}, "currentWeek": 1, "program": [{"day": "Mandag", "title": "Push", "subtitle": "Bryst, Skulder, Triceps", "exercises": [{"name": "Dips", "target": 8}, {"name": "Incline dumbbells", "target": 8}, {"name": "Chest flyes", "target": 12}, {"name": "Shoulder press", "target": 8}, {"name": "Triceps pushdown", "target": 10}, {"name": "Lateral raise", "target": 12}]}, {"day": "Tirsdag", "title": "Pull", "subtitle": "Ryg, Traps, Biceps", "exercises": [{"name": "Pullups", "target": 8}, {"name": "Bent over rows", "target": 8}, {"name": "Rear delt fly", "target": 12}, {"name": "Seated rows", "target": 10}, {"name": "Bicep curl cable", "target": 10}, {"name": "Hammer curls", "target": 10}]}, {"day": "Onsdag", "title": "Ben", "subtitle": "+ Core", "exercises": [{"name": "Adduktor", "target": 15}, {"name": "Abduktor", "target": 15}, {"name": "Squat", "target": 5}, {"name": "Romanian deadlift", "target": 8}, {"name": "Leg extension", "target": 12}, {"name": "Leg curl", "target": 12}, {"name": "Cable crunch", "target": 15, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}, {"day": "Torsdag", "title": "Overkrop", "subtitle": "Push/Pull", "exercises": [{"name": "Benchpress", "target": 8}, {"name": "Lat pulldown", "target": 10}, {"name": "Shoulder press", "target": 8}, {"name": "Face pull", "target": 15}, {"name": "Skullcrusher", "target": 10}, {"name": "Preacher curl", "target": 10}]}, {"day": "Fredag", "title": "Ben & Baglår", "subtitle": "+ Core", "exercises": [{"name": "Squat", "target": 6}, {"name": "single leg RDL", "target": 10}, {"name": "Hip thrust", "target": 10}, {"name": "Calf raise", "target": 15}, {"name": "Cable crunch", "target": 12, "core": true}, {"name": "Leg raise", "target": 15, "core": true}]}], "log": [], "bodyweight": [], "updatedAt": "2026-08-30T21:12:32.789904Z"}</script>
@@ -3406,6 +3409,11 @@ function weekSpan(w){
 }
 const shownWeek=()=>Math.min(STATE.currentWeek,Math.max(1,sumWeek||STATE.currentWeek));
 /* Vælger man en uge med pilene, skal kalenderen vise den */
+/* Det, man trykkede på, bliver samme sted på skærmen, også når siden over det bliver kortere eller længere */
+function stay(f,b){
+  const i=[...document.querySelectorAll(`[data-action="${b.dataset.action}"]`)].indexOf(b), find=()=>b.dataset.action==='cal-day'?document.querySelector(`[data-action="cal-day"][data-v="${b.dataset.v}"]`):document.querySelectorAll(`[data-action="${b.dataset.action}"]`)[i];
+  const y=scrollY, top=b.getBoundingClientRect().top; f(); scrollTo(0,y); const n=find(); if (n) scrollBy(0,n.getBoundingClientRect().top-top);
+}
 function showWeekMonth(){ const s=weekSpan(shownWeek()), ym=calMonth||todayISO().slice(0,7); if (s&&s.lo.slice(0,7)!==ym&&s.hi.slice(0,7)!==ym) calMonth=s.lo.slice(0,7); }
 function renderCalendar(){
   const ym=calMonth||todayISO().slice(0,7), first=ym+'-01', [y,m]=ym.split('-').map(Number), n=new Date(y,m,0).getDate(), rec=recordDates(), by={};
@@ -4991,8 +4999,8 @@ function handleHistClick(e){
     box.querySelectorAll('polygon[data-v]').forEach(p=>p.classList.toggle('sel',p.dataset.v===v));
     box.querySelector('.heatinfo').innerHTML=`<b>${svgName(v)}: ${fmtLoad(m.n)} ${L('sæt','sets')}</b><br>${m.ex.size?[...m.ex].map(([n,c])=>`${escHtml(n)} (${c})`).join(', '):L('Ikke trænet.','Not trained.')}`; return true; }
   if (a==='daymap'){ dayMapMode=v; render(); return true; }
-  if (a==='cal-month'){ calMonth=v; calDay=null; render(); return true; }
-  if (a==='cal-day'){ calDay=calDay===v?null:v; for (let w=STATE.currentWeek;w>0;w--){ const s=weekSpan(w); if (s&&v>=s.lo&&v<=s.hi){ sumWeek=w; break; } } render(); document.getElementById('cal-detail').scrollIntoView({block:'nearest'}); return true; }
+  if (a==='cal-month'){ stay(()=>{ calMonth=v; calDay=null; render(); },b); return true; }
+  if (a==='cal-day'){ calDay=calDay===v?null:v; for (let w=STATE.currentWeek;w>0;w--){ const s=weekSpan(w); if (s&&v>=s.lo&&v<=s.hi){ sumWeek=w; break; } } stay(()=>render(),b); return true; }
   if (a==='show-hist'){ histSheet(b.dataset.ex); return true; }
   return false;
 }
@@ -5293,7 +5301,7 @@ function handleMoreClick(e){
     const P=weeklyE1(n); STATE.goals=[...(STATE.goals||[]),{ex:n,kg,reps:r,date:todayISO(),start:bestNow(n)}];
     touch(); sheet.close(); render(); toast(L('Målet er gemt. Se det under Fremgang.','Goal saved. Find it under Progress.')); return true; }
   if (a==='goal-del'){ const g=STATE.goals[Number(b.dataset.idx)]; if (g) askDelete(L('Slet målet?','Delete the goal?'),`${escHtml(g.ex)}: ${goalText(g)}. ${L('Din log bliver.','Your log stays.')}`,L('Slet målet','Delete goal'),()=>{ STATE.goals=STATE.goals.filter(x=>x!==g); touch(); render(); toast(L('Målet er slettet.','Goal deleted.')); }); return true; }
-  if (a==='sum-week'){ sumWeek=Number(v); calDay=null; showWeekMonth(); render(); return true; }
+  if (a==='sum-week'){ stay(()=>{ sumWeek=Number(v); calDay=null; showWeekMonth(); render(); },b); return true; }
   if (a==='prog-tab'){ progTab=v; render(); scrollTo(0,0); return true; }
   if (a==='meas-pick'){ measPick=v; render(); return true; }
   if (a==='meas-del'){ askDelete(L('Slet målingen?','Delete the measurement?'),`${longDate(v)}. ${NOUNDO()}`,L('Slet målingen','Delete it'),()=>{ STATE.measures=STATE.measures.filter(m=>m.date!==v); touch(); render(); toast(L('Målingen er slettet.','Measurement deleted.')); },measSheet); return true; }
@@ -5315,7 +5323,7 @@ sheet.addEventListener('close',()=>{ if (sheetMode==='set') render(); sheetMode=
 sheet.addEventListener('input',e=>{ if (e.target.id==='lib-q'){ libFilter.q=e.target.value; paintGrid(); } });
 
 
-const APPV='2.0-t4';
+const APPV='2.0-t5';
 let currentTab = null;
 let editingDay = null;
 let editDraft = null;
@@ -5547,7 +5555,7 @@ function renderSettingsPanel(){
       mRow('data-action="m-lang"','lang',t('languageHeading'),{val:lang()==='en'?t('langEnglish'):t('langDanish')})])}
     ${mGroup(L('Om appen','About the app'),[Profiles.feedback(),Profiles.demoBtn(),Profiles.update()])}
     ${demo?'':mGroup('',[mRow('data-action="reset-all"','del',L('Slet hele loggen','Delete the whole log'),{cls:'mdel'})])}
-    <p class="credit">Version 2.0 test 4</p>
+    <p class="credit">Version 2.0 test 5</p>
   </section>`;
 }
 /* Ruderne. Et valg lukker ruden, og linjen på siden viser det nye */
